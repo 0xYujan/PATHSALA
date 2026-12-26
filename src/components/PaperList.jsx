@@ -52,7 +52,7 @@ export default function PaperList({ papers }) {
       <ul className="border-t border-line">
         {papers.map((paper) => (
           <li key={paper.slug} className="grid gap-x-10 gap-y-4 border-b border-line py-7 md:grid-cols-[5rem_minmax(0,1fr)_auto]">
-            <p className="font-display text-2xl font-semibold leading-snug text-pine">{paper.year}</p>
+            <p className="font-display text-2xl font-semibold leading-snug text-accent">{paper.year}</p>
             <div>
               <h3 className="max-w-[44ch]">{paper.title}</h3>
               <p className="mt-2 max-w-[68ch]">{paper.abstract}</p>

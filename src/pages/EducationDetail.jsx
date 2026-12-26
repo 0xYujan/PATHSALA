@@ -16,7 +16,7 @@ export default function EducationDetail() {
         <a href="#enquire" className="btn btn-primary">{detail.button}</a>
       </PageHeader>
 
-      <section className="bg-pine text-white">
+      <section className="bg-accent text-white">
         <dl className="wrap grid gap-x-12 gap-y-8 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div className="border-t border-white/30 pt-4">
             <dt className="text-lg text-mist">{detail.lengthLabel}</dt>

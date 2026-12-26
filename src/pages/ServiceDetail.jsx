@@ -17,7 +17,7 @@ export default function ServiceDetail() {
       <PageHeader title={service.title} lead={service.summary} nepali={service.nepali} path={`/services/${slug}`} crumbs={[['/services', header.title]]}>
         <a href="#enquire" className="btn btn-primary">{detail.button}</a>
       </PageHeader>
-      <Section tone="pine" className="!py-14">
+      <Section tone="accent" className="!py-14">
         <p className="max-w-4xl font-display text-[clamp(1.35rem,1rem+1.4vw,1.9rem)] leading-snug">{service.intro}</p>
       </Section>
       <Split

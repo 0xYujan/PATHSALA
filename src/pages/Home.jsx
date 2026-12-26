@@ -15,10 +15,10 @@ function Hero({ hero }) {
       <div className="wrap relative z-10 pb-4 pt-10 xl:pt-[clamp(3.25rem,5vw,7rem)]">
         <div className="xl:max-w-[45%]">
           <h1>{hero.title}</h1>
-          {hero.nepali && <p lang="ne" className="nepali mt-3 text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] text-brick">{hero.nepali}</p>}
+          {hero.nepali && <p lang="ne" className="nepali mt-3 text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] text-brand">{hero.nepali}</p>}
           <p className="lead mt-3 text-ink">{hero.lead}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Action button={hero.primary} />
+            <Action button={hero.primary} className="btn btn-marigold" />
             <Action button={hero.secondary} className="btn btn-white" />
           </div>
         </div>
@@ -45,7 +45,7 @@ function LatestPosts({ text }) {
       <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
         {posts.map((post) => (
           <li key={post.slug} className="border-t border-line pt-4">
-            <h3><Link to={`/blog/${post.slug}`} className="hover:text-pine hover:underline">{post.title}</Link></h3>
+            <h3><Link to={`/blog/${post.slug}`} className="hover:text-accent hover:underline">{post.title}</Link></h3>
             <p className="mt-2">{post.excerpt}</p>
             <p className="mt-3 text-ink">{formatDate(post.published_at)}</p>
           </li>
@@ -74,7 +74,7 @@ export default function Home() {
               <ul className="mt-5 border-t border-line">
                 {p.links.map(({ to, label }) => (
                   <li key={to} className="border-b border-line">
-                    <Go to={to} className="block py-3 font-semibold text-pine hover:text-ink hover:underline">{label}</Go>
+                    <Go to={to} className="block py-3 font-semibold text-accent hover:text-ink hover:underline">{label}</Go>
                   </li>
                 ))}
               </ul>

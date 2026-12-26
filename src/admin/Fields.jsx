@@ -84,7 +84,7 @@ function Field(props) {
     }
     case 'bool': return (
       <label className="flex min-h-11 items-center gap-3 font-medium text-ink">
-        <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5 accent-pine" />{f.label}
+        <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5 accent-accent" />{f.label}
       </label>
     )
     case 'color': return wrap(
@@ -97,7 +97,7 @@ function Field(props) {
       <div className="grid gap-1">
         {(choices.refs[f.collection] || []).map((o) => (
           <label key={o.value} className="flex items-start gap-3 py-1">
-            <input type="checkbox" checked={(value || []).includes(o.value)} onChange={(e) => onChange(e.target.checked ? [...(value || []), o.value] : value.filter((v) => v !== o.value))} className="mt-0.5 h-5 w-5 shrink-0 accent-pine" />
+            <input type="checkbox" checked={(value || []).includes(o.value)} onChange={(e) => onChange(e.target.checked ? [...(value || []), o.value] : value.filter((v) => v !== o.value))} className="mt-0.5 h-5 w-5 shrink-0 accent-accent" />
             {o.label}{o.published === false ? ' (hidden)' : ''}
           </label>
         ))}
@@ -228,7 +228,7 @@ function MediaField({ field: f, value, onChange, altError }) {
   const isImage = f.type === 'image'
   return (
     <div>
-      {value && isImage && <img src={mediaUrl(value.src)} alt="" className="mb-3 max-h-48 max-w-full rounded-md border border-line bg-[#e3eceb] object-contain" />}
+      {value && isImage && <img src={mediaUrl(value.src)} alt="" className="mb-3 max-h-48 max-w-full rounded-md border border-line bg-[#e2eaf5] object-contain" />}
       {value && !isImage && <p className="mb-2"><a className="link" href={mediaUrl(value.src)} target="_blank" rel="noreferrer">{value.name || 'Open the file'}</a></p>}
       <div className="flex gap-2">
         <button type="button" className="btn btn-plain" onClick={() => setPicking(true)}>{value ? 'Change' : isImage ? 'Choose a picture' : 'Choose a PDF'}</button>
@@ -270,7 +270,7 @@ function MarkdownField({ wrap, own, value, onChange }) {
   return (
     <>
       {wrap(
-        <div className="overflow-hidden rounded-md border border-[#83999b] bg-white">
+        <div className="overflow-hidden rounded-md border border-[#7f8da6] bg-white">
           <div className="flex flex-wrap items-center border-b border-line px-1">
             {tool(Heading2, 'Heading', () => insert(`${newLine()}### `, '\n\n', 'Heading'))}
             {tool(Bold, 'Bold', () => insert('**', '**', 'bold text'))}

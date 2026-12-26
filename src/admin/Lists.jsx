@@ -21,9 +21,9 @@ export function PagesScreen({ group }) {
   const lists = group === 'Settings' ? Object.entries(schema.collections).filter(([, c]) => c.group === 'Settings') : []
   const row = (to, label, text) => (
     <li key={to}>
-      <Link to={to} className="flex min-h-14 items-center gap-4 px-5 py-2.5 hover:bg-[#f7fafa]">
+      <Link to={to} className="flex min-h-14 items-center gap-4 px-5 py-2.5 hover:bg-[#f6f9fd]">
         <span className="min-w-0 flex-1"><span className="font-semibold text-ink">{label}</span>{text && <span className="hint block">{text}</span>}</span>
-        <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-pine" />
+        <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-accent" />
       </Link>
     </li>
   )
@@ -84,7 +84,7 @@ export function ListScreen() {
     <>
       <Title
         text={info.hint}
-        back={info.group === 'Settings' && <Link to="/admin/settings" className="mb-2 inline-block font-medium text-pine hover:underline">Settings</Link>}
+        back={info.group === 'Settings' && <Link to="/admin/settings" className="mb-2 inline-block font-medium text-accent hover:underline">Settings</Link>}
         actions={<Link to={`/admin/lists/${name}/new`} className="btn btn-primary"><Plus size={18} aria-hidden="true" />New {info.one}</Link>}
       >
         {info.label}
@@ -106,7 +106,7 @@ export function ListScreen() {
           )}
           <ul className="card divide-y divide-line">
             {found.map((item, i) => (
-              <li key={item.id} className="flex items-center gap-1 pr-2 hover:bg-[#f7fafa]">
+              <li key={item.id} className="flex items-center gap-1 pr-2 hover:bg-[#f6f9fd]">
                 <Link to={`/admin/lists/${name}/${item.id}`} className="flex min-h-14 min-w-0 flex-1 flex-wrap items-center gap-x-4 px-5 py-2.5">
                   <span className="min-w-0 flex-1 basis-60 font-semibold text-ink">{item.data[info.title]}</span>
                   <span className="hint line-clamp-1 min-w-0 basis-56">{shown(item)}</span>

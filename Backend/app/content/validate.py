@@ -89,7 +89,7 @@ class Checker:
             light = luminance(value)
             if f["rule"] == "dark" and 1.05 / (light + 0.05) < 4.5:
                 raise Invalid("Choose a darker color. White text would be hard to read on this one.")
-            if f["rule"] == "light" and (light + 0.05) / (luminance("#0f3538") + 0.05) < 4.5:
+            if f["rule"] == "light" and (light + 0.05) / (luminance("#0d1d3a") + 0.05) < 4.5:
                 raise Invalid("Choose a lighter color. Dark text would be hard to read on this one.")
             return value
         if kind == "select":

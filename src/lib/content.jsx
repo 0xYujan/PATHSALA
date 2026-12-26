@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { getContent } from './api'
 
 // All text, lists and settings come from the backend, where admins edit them.
@@ -40,7 +40,8 @@ export function ContentProvider({ children }) {
 
   const content = useMemo(() => raw && fillIn(raw, raw.pages.company.company), [raw])
 
-  useEffect(() => {
+  // Before the page is painted, so that the default colors never flash.
+  useLayoutEffect(() => {
     if (!content) return
     for (const [name, color] of Object.entries(content.pages.colors.colors)) document.documentElement.style.setProperty(`--color-${name}`, color)
   }, [content])

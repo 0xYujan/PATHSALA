@@ -10,7 +10,7 @@ function EventList({ events }) {
       {events.map((e) => (
         <li key={e.id} className="grid gap-x-10 gap-y-2 border-b border-line py-8 md:grid-cols-[14rem_minmax(0,1fr)]">
           <div>
-            <time dateTime={e.start} className="block font-display text-2xl font-semibold leading-tight text-pine">{formatDays(e.start, e.end)}</time>
+            <time dateTime={e.start} className="block font-display text-2xl font-semibold leading-tight text-accent">{formatDays(e.start, e.end)}</time>
             <p className="mt-1">{e.type}</p>
           </div>
           <div>
@@ -38,7 +38,7 @@ export default function Events() {
       {upcoming.length > 0 ? (
         <Section title={page.upcoming.title}><EventList events={upcoming} /></Section>
       ) : (
-        <Section tone="pine" className="!py-12">
+        <Section tone="accent" className="!py-12">
           <p className="font-display text-[clamp(1.35rem,1rem+1.4vw,1.9rem)] leading-snug">{page.upcoming.empty}</p>
         </Section>
       )}

@@ -11,7 +11,7 @@ export default function FutureVision() {
     <>
       <PageTop page={page} path="/future-vision" crumbs={crumbs} />
       {forecasts.length > 0 && (
-        <Section tone="pine">
+        <Section tone="accent">
           <ol>
             {forecasts.map((f) => (
               <li key={f.id} className="grid gap-x-12 gap-y-4 border-t border-white/30 py-9 last:pb-0 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)]">

@@ -102,7 +102,7 @@ function Form({ sections, start, saved, url, title, tag, back, view, intro, meta
   return (
     <div ref={box} className="pb-24">
       <Title
-        back={<Link to={back.to} className="mb-2 inline-flex min-h-8 items-center gap-1.5 font-medium text-pine hover:underline"><ArrowLeft size={18} aria-hidden="true" />{back.label}</Link>}
+        back={<Link to={back.to} className="mb-2 inline-flex min-h-8 items-center gap-1.5 font-medium text-accent hover:underline"><ArrowLeft size={18} aria-hidden="true" />{back.label}</Link>}
         text={intro}
         actions={(
           <>
@@ -263,7 +263,7 @@ export function ItemEditor() {
       meta={({ draft, setDraft, errors, fix }) => (
         <section className="card grid grid-cols-1 gap-4 p-5 sm:p-6">
           <label className="flex items-center gap-3 font-medium text-ink">
-            <input type="checkbox" role="switch" checked={draft.published} onChange={(e) => setDraft((d) => ({ ...d, published: e.target.checked }))} className="h-5 w-5 accent-pine" />
+            <input type="checkbox" role="switch" checked={draft.published} onChange={(e) => setDraft((d) => ({ ...d, published: e.target.checked }))} className="h-5 w-5 accent-accent" />
             Show on the website {!draft.published && <Tag>Hidden</Tag>}
           </label>
           {info.slug && (

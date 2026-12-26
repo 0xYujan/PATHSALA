@@ -9,7 +9,7 @@ export default function About() {
   return (
     <>
       <PageTop page={page} path="/about" />
-      <Section tone="pine">
+      <Section tone="accent">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
           <p className="font-display text-[clamp(1.5rem,1rem+2vw,2.4rem)] font-medium leading-snug">{page.intro.statement}</p>
           <div className="space-y-4 text-lg"><Paragraphs text={page.intro.text} className="" /></div>
@@ -23,7 +23,7 @@ export default function About() {
               <li key={m.id} className="border-t border-line pt-4">
                 <Picture image={m.photo} className="mb-4 aspect-square w-full rounded-md object-cover" />
                 <h3 className="text-[1.5rem] leading-tight">{m.title}</h3>
-                <p className="mt-1 font-medium text-pine">{m.role}</p>
+                <p className="mt-1 font-medium text-accent">{m.role}</p>
                 <p className="mt-2">{m.text}</p>
               </li>
             ))}
@@ -35,7 +35,7 @@ export default function About() {
           <ol className="border-t border-line">
             {timeline.map((t) => (
               <li key={t.id} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-6 border-b border-line py-6">
-                <p className="font-display text-3xl font-semibold leading-none text-pine">{t.year}</p>
+                <p className="font-display text-3xl font-semibold leading-none text-accent">{t.year}</p>
                 <div><h3 className="leading-tight">{t.title}</h3><p className="mt-1">{t.text}</p></div>
               </li>
             ))}

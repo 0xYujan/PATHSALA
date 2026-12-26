@@ -24,7 +24,7 @@ export function PageHeader({ title, nepali, lead, path, crumbs = [], seo, descri
             </nav>
           )}
           <h1 className="max-w-[24ch]">{title}</h1>
-          {nepali && <p lang="ne" className="nepali mt-1 text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] text-brick">{nepali}</p>}
+          {nepali && <p lang="ne" className="nepali mt-1 text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] text-brand">{nepali}</p>}
           {lead && <p className="lead mt-4 text-ink">{lead}</p>}
           {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
         </div>
@@ -48,8 +48,8 @@ export function Picture({ image, className = '' }) {
 }
 
 export function Section({ id, title, text, tone = 'white', children, className = '' }) {
-  const tones = { white: '', tint: 'bg-tint', pine: 'bg-pine text-mist', ink: 'bg-ink text-mist' }
-  const dark = tone === 'pine' || tone === 'ink'
+  const tones = { white: '', tint: 'bg-tint', accent: 'bg-accent text-mist', ink: 'bg-ink text-mist' }
+  const dark = tone === 'accent' || tone === 'ink'
   return (
     <section id={id} className={`band ${tones[tone]} ${className}`}>
       <div className="wrap">
@@ -103,10 +103,10 @@ export function LinkRows({ items }) {
         <li key={to} className="border-b border-line">
           <Link to={to} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5">
             <span className="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
-              <span className="font-display text-[1.3125rem] font-semibold leading-snug text-ink group-hover:text-pine">{title}</span>
+              <span className="font-display text-[1.3125rem] font-semibold leading-snug text-ink group-hover:text-accent">{title}</span>
               <span>{text}{note && <span className="block text-ink">{note}</span>}</span>
             </span>
-            <ArrowRight aria-hidden="true" className="text-pine transition-transform group-hover:translate-x-1" />
+            <ArrowRight aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-1" />
           </Link>
         </li>
       ))}
@@ -119,7 +119,7 @@ export function Checks({ items, cols = 1 }) {
     <ul className={`grid gap-x-10 gap-y-3 ${cols === 2 ? 'sm:grid-cols-2' : ''}`}>
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <Check size={22} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-pine" />
+          <Check size={22} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
           <span>{item}</span>
         </li>
       ))}
@@ -133,7 +133,7 @@ export function Steps({ items }) {
       {items.map(({ title, text }, i) => (
         <li key={title} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0">
           {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-line" />}
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine font-display text-lg font-semibold text-white">{i + 1}</span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-white">{i + 1}</span>
           <div className="pt-1.5">
             <h3>{title}</h3>
             <p className="mt-1">{text}</p>
@@ -149,9 +149,9 @@ export function Faqs({ items }) {
     <div className="border-t border-line">
       {items.map(({ question, answer }) => (
         <details key={question} className="border-b border-line">
-          <summary className="flex min-h-16 items-center justify-between gap-6 py-4 font-display text-xl font-semibold leading-snug text-ink hover:text-pine">
+          <summary className="flex min-h-16 items-center justify-between gap-6 py-4 font-display text-xl font-semibold leading-snug text-ink hover:text-accent">
             {question}
-            <ChevronDown aria-hidden="true" className="turn shrink-0 text-pine" />
+            <ChevronDown aria-hidden="true" className="turn shrink-0 text-accent" />
           </summary>
           <p className="max-w-[65ch] pb-6"><Inline text={answer} /></p>
         </details>
@@ -168,7 +168,7 @@ export function FaqSection({ items, title, line = false }) {
 
 export function Cta({ content: { title, text, button } }) {
   return (
-    <section className="bg-brick text-white">
+    <section className="bg-brand text-white">
       <div className="wrap flex flex-col items-start justify-between gap-7 py-14 lg:flex-row lg:items-center lg:py-16">
         <div className="max-w-2xl">
           <h2 className="text-white">{title}</h2>
@@ -210,7 +210,7 @@ export function Dialog({ title, onClose, children }) {
       <div className="p-6 sm:p-9">
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id="dialog-title" className="text-2xl">{title}</h2>
-          <button type="button" onClick={() => ref.current.close()} aria-label={labels.general.close} className="-mr-2 -mt-1 p-2 text-ink hover:text-pine"><X /></button>
+          <button type="button" onClick={() => ref.current.close()} aria-label={labels.general.close} className="-mr-2 -mt-1 p-2 text-ink hover:text-accent"><X /></button>
         </div>
         {children}
       </div>

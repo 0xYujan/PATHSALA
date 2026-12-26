@@ -25,7 +25,7 @@ export default function ResearchDetail() {
           {area.projects.map(({ title, text, status }) => (
             <li key={title} className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_11rem]">
               <div><h3>{title}</h3><p className="mt-1">{text}</p></div>
-              <p className="font-semibold text-pine sm:text-right">{status}</p>
+              <p className="font-semibold text-accent sm:text-right">{status}</p>
             </li>
           ))}
         </ul>

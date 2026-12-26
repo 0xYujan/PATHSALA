@@ -70,9 +70,9 @@ export function MessagesScreen() {
       ) : (
         <ul className="card divide-y divide-line">
           {data.items.map((m) => (
-            <li key={m.id} className="flex items-start gap-3 px-4 hover:bg-[#f7fafa]">
+            <li key={m.id} className="flex items-start gap-3 px-4 hover:bg-[#f6f9fd]">
               <input
-                type="checkbox" className="mt-4 h-5 w-5 shrink-0 accent-pine" aria-label={`Choose the message from ${m.name}`}
+                type="checkbox" className="mt-4 h-5 w-5 shrink-0 accent-accent" aria-label={`Choose the message from ${m.name}`}
                 checked={chosen.includes(m.id)} onChange={(e) => setChosen(e.target.checked ? [...chosen, m.id] : chosen.filter((id) => id !== m.id))}
               />
               <Link to={`/admin/messages/${m.id}`} className="grid min-w-0 flex-1 gap-x-5 gap-y-0.5 py-3 md:grid-cols-[13rem_minmax(0,1fr)_auto]">
@@ -117,7 +117,7 @@ export function MessageScreen() {
   return (
     <>
       <Title
-        back={<Link to="/admin/messages" className="mb-2 inline-flex min-h-8 items-center gap-1.5 font-medium text-pine hover:underline"><ArrowLeft size={18} aria-hidden="true" />Messages</Link>}
+        back={<Link to="/admin/messages" className="mb-2 inline-flex min-h-8 items-center gap-1.5 font-medium text-accent hover:underline"><ArrowLeft size={18} aria-hidden="true" />Messages</Link>}
         actions={<StatusTag status={m.status} />}
       >
         {m.subject}

@@ -46,11 +46,11 @@ export default function Blog() {
                 {found.map((p) => (
                   <li key={p.slug} className="grid gap-x-10 gap-y-2 border-b border-line py-8 md:grid-cols-[14rem_minmax(0,1fr)]">
                     <div>
-                      <p className="font-semibold text-pine">{p.category}</p>
+                      <p className="font-semibold text-accent">{p.category}</p>
                       <p>{formatDate(p.published_at)}</p>
                     </div>
                     <div>
-                      <h2 className="text-[1.75rem]"><Link to={`/blog/${p.slug}`} className="hover:text-pine hover:underline">{p.title}</Link></h2>
+                      <h2 className="text-[1.75rem]"><Link to={`/blog/${p.slug}`} className="hover:text-accent hover:underline">{p.title}</Link></h2>
                       <p className="mt-2 max-w-[62ch]">{p.excerpt}</p>
                       <p className="mt-2 text-ink">{p.read_time}</p>
                       <Picture image={p.cover} className="mt-5 aspect-video w-full max-w-md rounded-md object-cover" />

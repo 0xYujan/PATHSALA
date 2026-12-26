@@ -16,7 +16,7 @@ export default function Newsroom() {
             {news.map((item) => (
               <article key={item.id} className="grid gap-x-10 gap-y-3 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
                 <div>
-                  <time dateTime={item.date} className="block font-display text-2xl font-semibold leading-tight text-pine">{formatDate(item.date)}</time>
+                  <time dateTime={item.date} className="block font-display text-2xl font-semibold leading-tight text-accent">{formatDate(item.date)}</time>
                   <p className="mt-1">{item.category}</p>
                 </div>
                 <div className="max-w-[65ch]">

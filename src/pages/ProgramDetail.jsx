@@ -15,7 +15,7 @@ export default function ProgramDetail() {
       <PageHeader title={program.title} lead={program.intro} nepali={program.nepali} path={`/programs/${slug}`} description={program.summary} crumbs={[['/programs', header.title]]}>
         <a href="#enquire" className="btn btn-primary">{program.formTitle}</a>
       </PageHeader>
-      <Section tone="pine" title={program.offersTitle}>
+      <Section tone="accent" title={program.offersTitle}>
         <Columns items={program.offers} cols={program.offers.length % 3 === 0 ? 3 : 2} dark />
       </Section>
       <Split title={detail.stepsTitle}><Steps items={program.steps} /></Split>

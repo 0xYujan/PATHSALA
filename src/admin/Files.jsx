@@ -27,7 +27,7 @@ function UploadBox({ kind, onDone }) {
       onDragOver={(e) => { e.preventDefault(); setOver(true) }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); send([...e.dataTransfer.files]) }}
-      className={`mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border-2 border-dashed p-5 ${over ? 'border-pine bg-tint' : 'border-[#b9c9ca] bg-white'}`}
+      className={`mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border-2 border-dashed p-5 ${over ? 'border-accent bg-tint' : 'border-[#b8c6da] bg-white'}`}
     >
       <input id={id} type="file" multiple className="peer sr-only" accept={kind ? ACCEPT[kind] : `${ACCEPT.image},${ACCEPT.pdf}`} disabled={busy} onChange={(e) => { send([...e.target.files]); e.target.value = '' }} />
       <label htmlFor={id} className="btn btn-primary cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-marigold"><Upload size={18} aria-hidden="true" />{busy ? 'Uploading…' : 'Upload'}</label>
@@ -37,8 +37,8 @@ function UploadBox({ kind, onDone }) {
 }
 
 const Thumb = ({ file }) => file.kind === 'image'
-  ? <img src={mediaUrl(file.src)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-[#e3eceb] object-contain" />
-  : <span className="flex aspect-[4/3] w-full items-center justify-center bg-[#e3eceb] text-pine"><FileText size={40} aria-hidden="true" /></span>
+  ? <img src={mediaUrl(file.src)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-[#e2eaf5] object-contain" />
+  : <span className="flex aspect-[4/3] w-full items-center justify-center bg-[#e2eaf5] text-accent"><FileText size={40} aria-hidden="true" /></span>
 
 // Used by every picture or PDF field.
 export function FilePicker({ kind, onPick, onClose }) {
@@ -51,7 +51,7 @@ export function FilePicker({ kind, onPick, onClose }) {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {files.map((f) => (
             <li key={f.id}>
-              <button type="button" onClick={() => onPick(f)} className="card block w-full overflow-hidden text-left hover:border-pine">
+              <button type="button" onClick={() => onPick(f)} className="card block w-full overflow-hidden text-left hover:border-accent">
                 <Thumb file={f} /><span className="block truncate px-3 py-2 text-ink">{f.name}</span>
               </button>
             </li>

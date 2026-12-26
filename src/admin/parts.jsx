@@ -45,7 +45,7 @@ export function Title({ children, text, actions, back }) {
   )
 }
 
-const TAGS = { green: 'bg-[#dcefe6] text-[#14563a]', yellow: 'bg-[#ffeec7] text-[#6b4700]', gray: 'bg-[#e6ebeb] text-[#41585a]', red: 'bg-[#fbe3e1] text-[#8c241d]' }
+const TAGS = { green: 'bg-[#dcefe6] text-[#14563a]', yellow: 'bg-[#ffeec7] text-[#6b4700]', gray: 'bg-[#e5eaf2] text-[#435470]', red: 'bg-[#fbe3e1] text-[#8c241d]' }
 export const Tag = ({ color = 'gray', children }) => <span className={`tag ${TAGS[color]}`}>{children}</span>
 
 export function Labeled({ id, label, hint, error, optional, children }) {

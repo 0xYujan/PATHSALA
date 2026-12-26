@@ -86,7 +86,7 @@ export default function Navbar() {
                   aria-expanded={open}
                   onClick={() => setOpenMenu(open ? null : menu.label)}
                   className={`flex items-center gap-1 border-b-4 px-3.5 pt-1 font-medium xl:px-4 ${
-                    open || current ? 'border-pine text-pine' : 'border-transparent text-ink hover:text-pine'
+                    open || current ? 'border-accent text-accent' : 'border-transparent text-ink hover:text-accent'
                   }`}
                 >
                   {menu.label}
@@ -105,7 +105,7 @@ export default function Navbar() {
                           <ul>
                             {column.links.map((link) => (
                               <li key={link.to}>
-                                <Go to={link.to} className="block py-1 leading-snug hover:text-pine hover:underline">{link.label}</Go>
+                                <Go to={link.to} className="block py-1 leading-snug hover:text-accent hover:underline">{link.label}</Go>
                               </li>
                             ))}
                           </ul>
@@ -141,10 +141,10 @@ export default function Navbar() {
               <details key={menu.label} className="border-b border-line">
                 <summary className="flex min-h-14 items-center justify-between font-display text-xl font-semibold text-ink">
                   {menu.label}
-                  <ChevronDown aria-hidden="true" className="turn text-pine" />
+                  <ChevronDown aria-hidden="true" className="turn text-accent" />
                 </summary>
                 <ul className="pb-4">
-                  <li><Go to={menu.to} className="block py-2 font-semibold text-pine">{menu.all}</Go></li>
+                  <li><Go to={menu.to} className="block py-2 font-semibold text-accent">{menu.all}</Go></li>
                   {menu.columns.flatMap((c) => c.links).map((link) => (
                     <li key={link.to}><Go to={link.to} className="block py-2">{link.label}</Go></li>
                   ))}

@@ -123,8 +123,8 @@ PAGES = {
             text("title", "Headline"),
             nepali(label="Line in Nepali"),
             area("lead", "Introduction"),
-            button("primary", "Red button"),
-            button("secondary", "White button", optional=True),
+            button("primary", "Main button"),
+            button("secondary", "Second button", optional=True),
             nepali("sign", "Sign on the school", max=14, hint="Up to 14 letters fit on the sign."),
             image("image", "Picture instead of the drawing", hint="Leave empty to keep the drawing of the school. A wide picture works best."),
         ]),
@@ -166,7 +166,7 @@ PAGES = {
         SEO,
     ], lists=["serviceGroups", "services"]),
     "education": page("Education", "/education", [
-        header(button("primary", "Red button", optional=True), button("secondary", "Outline button", optional=True)),
+        header(button("primary", "Main button", optional=True), button("secondary", "Second button", optional=True)),
         titled("how", "How we teach", title_text(optional=True)),
         titled("programs", "List of programs", text("lengthLabel", "Label for length"), text("audienceLabel", "Label for audience")),
         enquiry(),
@@ -183,7 +183,7 @@ PAGES = {
         SEO,
     ], lists=["education"]),
     "research": page("Research", "/research", [
-        header(button("primary", "Red button", optional=True), button("secondary", "Outline button", optional=True)),
+        header(button("primary", "Main button", optional=True), button("secondary", "Second button", optional=True)),
         titled("areas", "Research areas"),
         titled("labs", "Labs", text("leadLabel", "Words before the name of the lab lead")),
         titled("papers", "Papers", area("text", "Text", optional=True)),
@@ -214,14 +214,14 @@ PAGES = {
         SEO,
     ], lists=["programs"]),
     "partnerships": page("Partnerships", "/partnerships", [
-        header(button("primary", "Red button", optional=True)),
+        header(button("primary", "Main button", optional=True)),
         titled("partners", "Who we partner with", text("link", "Link text")),
         titled("benefits", "What partners get", strings("items", "Benefits")),
         enquiry(),
         SEO,
     ], lists=["partnerships"]),
     "events": page("Events", "/events", [
-        header(button("primary", "Red button", optional=True)),
+        header(button("primary", "Main button", optional=True)),
         titled("upcoming", "Upcoming events", area("empty", "When no event is planned")),
         titled("past", "Past events"),
         enquiry(),
@@ -242,7 +242,7 @@ PAGES = {
         header(),
         section("forecasts", "Forecasts", [text("skillsLabel", "Words before the skills")]),
         titled("skills", "Skills worth building", area("text", "Text", optional=True), title_text("skill"),
-               button("primary", "Red button", optional=True), button("secondary", "Outline button", optional=True)),
+               button("primary", "Main button", optional=True), button("secondary", "Second button", optional=True)),
         enquiry(),
         SEO,
     ], lists=["forecasts"]),
@@ -282,7 +282,7 @@ PAGES = {
         SEO,
     ]),
     "notFound": page("Page not found", None, [
-        header(button("primary", "Red button"), button("secondary", "Outline button", optional=True)),
+        header(button("primary", "Main button"), button("secondary", "Second button", optional=True)),
     ]),
     # ── Settings: used on every page ─────────────────────────
     "company": page("Company details", "/contact", [
@@ -316,7 +316,7 @@ PAGES = {
                     rows("links", "Links", [text("label", "Text"), link("to", "Goes to")], item="link", optional=True),
                 ], item="column"),
             ], item="menu"),
-            button("button", "Red button"),
+            button("button", "Main button"),
         ]),
     ], group="Settings"),
     "footer": page("Footer", "/", [
@@ -327,8 +327,8 @@ PAGES = {
     ], group="Settings"),
     "colors": page("Colors", "/", [
         section("colors", "Colors", [
-            field("color", "brick", "Main buttons, Nepali titles and the bottom band", rule="dark"),
-            field("color", "pine", "Links, icons and green bands", rule="dark"),
+            field("color", "brand", "Main buttons, Nepali titles and the bottom band", rule="dark"),
+            field("color", "accent", "Links, icons and bands inside the page", rule="dark"),
             field("color", "ink", "Headings, footer and dark bands", rule="dark"),
             field("color", "marigold", "Yellow buttons and highlights", rule="light"),
             field("color", "sky", "Top of every page", rule="light"),

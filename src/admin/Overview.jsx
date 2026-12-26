@@ -47,7 +47,7 @@ export default function Overview() {
             <ul className="divide-y divide-line">
               {messages.items.slice(0, 6).map((m) => (
                 <li key={m.id}>
-                  <Link to={`/admin/messages/${m.id}`} className="flex items-start justify-between gap-3 py-2.5 hover:text-pine">
+                  <Link to={`/admin/messages/${m.id}`} className="flex items-start justify-between gap-3 py-2.5 hover:text-accent">
                     <span className="min-w-0"><span className="block truncate font-medium text-ink">{m.subject}</span><span className="hint block truncate">{m.name}, {when(m.created_at)}</span></span>
                     {m.status === 'new' && <Tag color="yellow">New</Tag>}
                   </Link>
@@ -61,7 +61,7 @@ export default function Overview() {
             <ul className="divide-y divide-line">
               {recent.map((r) => (
                 <li key={`${r.kind}-${r.key || r.id}`}>
-                  <Link to={toEdit(r)} className="block py-2.5 hover:text-pine"><span className="block truncate font-medium text-ink">{r.label}</span><span className="hint">{r.by}, {when(r.at)}</span></Link>
+                  <Link to={toEdit(r)} className="block py-2.5 hover:text-accent"><span className="block truncate font-medium text-ink">{r.label}</span><span className="hint">{r.by}, {when(r.at)}</span></Link>
                 </li>
               ))}
             </ul>

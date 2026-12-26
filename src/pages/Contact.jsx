@@ -16,7 +16,7 @@ export default function Contact() {
           <dl className="space-y-7">
             <div className="border-t border-line pt-4">
               <dt className="font-semibold text-ink">{labels.phone}</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold"><Go className="text-pine hover:underline" to={`tel:${company.phone}`}>{company.phone}</Go></dd>
+              <dd className="mt-1 font-display text-2xl font-semibold"><Go className="text-accent hover:underline" to={`tel:${company.phone}`}>{company.phone}</Go></dd>
             </div>
             <div className="border-t border-line pt-4">
               <dt className="font-semibold text-ink">{labels.email}</dt>

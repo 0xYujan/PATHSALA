@@ -977,12 +977,12 @@
     },
     "colors": {
       "colors": {
-        "brick": "#b5332a",
-        "pine": "#12595a",
-        "ink": "#0f3538",
-        "marigold": "#ffb224",
-        "sky": "#c4e8f6",
-        "tint": "#eef7fa"
+        "brand": "#1b5cc8",
+        "accent": "#1b5cc8",
+        "ink": "#0d1d3a",
+        "marigold": "#ffa51f",
+        "sky": "#d3eaff",
+        "tint": "#eaf5ff"
       }
     },
     "labels": {

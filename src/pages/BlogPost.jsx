@@ -41,7 +41,7 @@ export default function BlogPost() {
       <article className="border-t border-line">
         <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:py-20">
           <div className="lg:border-t lg:border-line lg:pt-4">
-            <p className="font-semibold text-pine">{post.category}</p>
+            <p className="font-semibold text-accent">{post.category}</p>
             <p>{formatDate(post.published_at)}</p>
             <p>{post.read_time}</p>
           </div>
