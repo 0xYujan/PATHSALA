@@ -1,31 +1,29 @@
-from fastapi import APIRouter
+import json
+from pathlib import Path
+from typing import List, Optional
 
-router = APIRouter(
-    prefix="/blog",
-    tags=["Blog"],
-)
+from fastapi import APIRouter, HTTPException, status
 
-dummy_blogs = [
-    {
-        "id": 1,
-        "title": "Welcome to AI Pathsala",
-        "author": "Shiva Regmi",
-        "description": "This is the first dummy blog.",
-    },
-    {
-        "id": 2,
-        "title": "AI in Education",
-        "author": "AI Pathsala",
-        "description": "How AI is changing the future of learning.",
-    },
-    {
-        "id": 3,
-        "title": "FastAPI + React",
-        "author": "Admin",
-        "description": "Building modern full-stack applications.",
-    },
-]
+from ...schemas.blog import BlogPost, BlogSummary
 
-@router.get("/")
-async def get_blogs():
-    return dummy_blogs
+router = APIRouter(prefix="/blogs")
+
+# Articles live in a JSON file until the site has an editor for them.
+POSTS_FILE = Path(__file__).resolve().parents[2] / "data" / "blog_posts.json"
+POSTS = [BlogPost(**post) for post in json.loads(POSTS_FILE.read_text(encoding="utf-8"))]
+POSTS.sort(key=lambda post: post.published_at, reverse=True)
+
+
+@router.get("", response_model=List[BlogSummary], summary="List blog posts, newest first")
+async def list_posts(category: Optional[str] = None):
+    if category:
+        return [post for post in POSTS if post.category.lower() == category.lower()]
+    return POSTS
+
+
+@router.get("/{slug}", response_model=BlogPost, summary="Get one blog post")
+async def get_post(slug: str):
+    for post in POSTS:
+        if post.slug == slug:
+            return post
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found.")

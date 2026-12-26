@@ -1,0 +1,15 @@
+import axios from 'axios'
+
+// Set VITE_API_URL in .env.local to point the site at another backend.
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
+const api = axios.create({ baseURL: API_URL, timeout: 15000 })
+
+export const sendMessage = ({ name, email, message }) =>
+  api.post('/contact', { name: name.trim(), email: email.trim(), message: message.trim() })
+
+export const subscribe = (email) => api.post('/subscribe', { email: email.trim() })
+
+export const getPosts = () => api.get('/blogs').then((r) => r.data)
+
+export const getPost = (slug) => api.get(`/blogs/${encodeURIComponent(slug)}`).then((r) => r.data)

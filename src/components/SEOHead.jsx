@@ -1,121 +1,63 @@
 import { useEffect } from 'react'
+import { site } from '../data/site'
 
-export default function SEOHead({ title, description, path = '', faqSchema = null }) {
-  const siteUrl = 'https://aipathshalaglobal.com'
-  const fullUrl = `${siteUrl}${path}`
+const setMeta = (attr, key, content) => {
+  let tag = document.head.querySelector(`meta[${attr}="${key}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute(attr, key)
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
+// Sets the title, description, canonical link and structured data for a page.
+export default function SEOHead({ title, description, path = '/', crumbs = [] }) {
+  const crumbKey = JSON.stringify(crumbs)
 
   useEffect(() => {
-    // 1. Update Document Title
-    const baseTitle = 'A and I Pathshala Global'
-    document.title = title ? `${title} - ${baseTitle}` : `${baseTitle} - Teach The World`
+    const fullTitle = title ? `${title} | ${site.name}` : site.name
+    const url = `${site.url}${path}`
+    document.title = fullTitle
+    setMeta('name', 'description', description)
+    setMeta('property', 'og:title', fullTitle)
+    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:url', url)
+    setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:site_name', site.name)
+    setMeta('name', 'twitter:card', 'summary')
 
-    // 2. Helper to manage meta tags
-    const updateMetaTag = (attrName, attrValue, contentValue) => {
-      let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`)
-      if (!tag) {
-        tag = document.createElement('meta')
-        tag.setAttribute(attrName, attrValue)
-        document.head.appendChild(tag)
-      }
-      tag.setAttribute('content', contentValue || '')
-    }
-
-    // 3. Update Standard Meta Tags
-    updateMetaTag('name', 'description', description || 'Empowering Innovation & Education – Globally. From AI workshops to digital solutions and language learning.')
-    updateMetaTag('property', 'og:title', title ? `${title} - ${baseTitle}` : baseTitle)
-    updateMetaTag('property', 'og:description', description)
-    updateMetaTag('property', 'og:url', fullUrl)
-    updateMetaTag('property', 'og:type', 'website')
-    updateMetaTag('name', 'twitter:card', 'summary_large_image')
-
-    // 4. Update Canonical Link
-    let canonical = document.querySelector('link[rel="canonical"]')
+    let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {
       canonical = document.createElement('link')
-      canonical.setAttribute('rel', 'canonical')
+      canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.setAttribute('href', fullUrl)
+    canonical.href = url
 
-    // 5. Build and Inject JSON-LD Schema
-    const schemas = []
-
-    // A. Organization Schema
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      'name': 'A and I Pathshala Global',
-      'url': siteUrl,
-      'logo': `${siteUrl}/logo.png`,
-      'description': 'Empowering innovation and education through IT services and technical training.',
-      'contactPoint': {
-        '@type': 'ContactPoint',
-        'telephone': '+977-9828249123',
-        'contactType': 'customer support',
-        'email': 'info@aipathshalaglobal.com',
-        'areaServed': 'Worldwide'
-      }
-    })
-
-    // B. Breadcrumb Schema
-    const breadcrumbs = [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': siteUrl }
-    ]
-    if (path && path !== '/') {
-      const parts = path.split('/').filter(Boolean)
-      let currentPath = ''
-      parts.forEach((part, index) => {
-        currentPath += `/${part}`
-        breadcrumbs.push({
-          '@type': 'ListItem',
-          'position': index + 2,
-          'name': part.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-          'item': `${siteUrl}${currentPath}`
-        })
-      })
-    }
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      'itemListElement': breadcrumbs
-    })
-
-    // C. FAQ Schema (If applicable)
-    if (faqSchema && faqSchema.length > 0) {
-      schemas.push({
+    const trail = [['/', 'Home'], ...JSON.parse(crumbKey), ...(path === '/' ? [] : [[path, title]])]
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.text = JSON.stringify([
+      {
         '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': faqSchema.map(faq => ({
-          '@type': 'Question',
-          'name': faq.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': faq.a
-          }
-        }))
-      })
-    }
-
-    // D. Inject all schemas as a single script
-    const scriptId = 'pathsala-seo-jsonld'
-    let script = document.getElementById(scriptId)
-    if (!script) {
-      script = document.createElement('script')
-      script.id = scriptId
-      script.type = 'application/ld+json'
-      document.head.appendChild(script)
-    }
-    script.text = JSON.stringify(schemas)
-
-    // Cleanup on unmount
-    return () => {
-      const activeScript = document.getElementById(scriptId)
-      if (activeScript) {
-        activeScript.remove()
-      }
-    }
-  }, [title, description, path, faqSchema])
+        '@type': 'Organization',
+        name: site.name,
+        url: site.url,
+        email: site.email,
+        telephone: site.phone,
+        address: { '@type': 'PostalAddress', streetAddress: 'Dhumbarahi', addressLocality: 'Kathmandu', addressCountry: 'NP' },
+        sameAs: site.social.map((s) => s.href),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map(([to, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}${to}` })),
+      },
+    ])
+    document.head.appendChild(script)
+    return () => script.remove()
+  }, [title, description, path, crumbKey])
 
   return null
 }

@@ -1,41 +1,27 @@
-export const futureForecasts = [
+export const forecasts = [
   {
-    trend: 'Neuromorphic Computing & Local LLMs',
-    timeline: '2027-2028',
-    skills: 'Quantization, ONNX compile scripts, edge GPU optimization',
-    description: 'We forecast that 80% of business AI workflows will migrate from expensive cloud API hubs to lightweight local models (under 10B parameters) deployed on neuromorphic microchips and corporate intranet networks.'
+    title: 'More AI will run locally',
+    when: '2027–2028',
+    text: 'Smaller models are getting good enough for everyday business tasks. We expect many organizations to run them on their own computers, which keeps data private and costs predictable.',
+    skills: 'Quantization, ONNX and running models on small GPUs',
   },
   {
-    trend: 'Decentralized ZK-Credential Registries',
-    timeline: '2028-2029',
-    skills: 'zk-SNARK mathematics, Rust/Circom scripting, L1/L2 ledger integration',
-    description: 'Global workforce databases will replace manual background checks with cryptographically secure, zero-knowledge credentials registries. Job seekers will instantly verify experience without exposing identity metadata.'
+    title: 'Credentials will be checked, not trusted',
+    when: '2028–2029',
+    text: 'Employers will be able to confirm a qualification in seconds, without seeing anything else about the person. The mathematics exists today. Agreeing on standards is the slow part.',
+    skills: 'Zero-knowledge proofs, Rust and Circom',
   },
   {
-    trend: 'Rule-Guided Machine Translation (Indology & Dialects)',
-    timeline: '2029-2030',
-    skills: 'Rule-based compiler parsers, multi-level semantic tokens, vector syntax trees',
-    description: 'Neural translation networks will incorporate rule-based compiler filters matching classical grammar structures. This hybrid architecture will eliminate AI translation hallucination in ancient or low-resource dialects.'
-  }
+    title: 'Grammar will return to translation',
+    when: '2029–2030',
+    text: 'For languages with little training data, written grammar rules can catch mistakes that a neural model misses. We think combining the two is the best route for Nepali, Sanskrit and their neighbors.',
+    skills: 'Parsing, computational linguistics and model evaluation',
+  },
 ]
 
-export const experimentalProjects = [
-  {
-    title: 'Neural Astadhyayi Morphological Parser',
-    objective: 'Co-processing Devanagari texts by embedding Astadhyayi grammar compiler rules into neural network attention layers.',
-    status: 'In Development',
-    metrics: '93.6% Grammatical accuracy verified'
-  },
-  {
-    title: 'Solana/ZK Verification Identity Adapter',
-    objective: 'Building a private student credential registry on Solana using zk-SNARK proofs to enable fraud-free transcript verification.',
-    status: 'Prototype Phase',
-    metrics: 'Sub-15ms validation speed'
-  },
-  {
-    title: 'Edge-compiled Nepali Translator (NepaliLlama)',
-    objective: 'Quantizing fine-tuned Llama weights into 3-bit GGUF parameters to allow offline translation on standard mobile phones.',
-    status: 'Testing Phase',
-    metrics: 'Runs on 4GB RAM mobile devices'
-  }
+export const futureSkills = [
+  ['Checking AI output', 'Writing safe prompts, testing them and spotting wrong answers.'],
+  ['Running small models', 'Compressing a model so that it works on ordinary hardware.'],
+  ['Searching by meaning', 'Setting up and tuning a vector database.'],
+  ['Proving without revealing', 'Building and verifying zero-knowledge proofs.'],
 ]

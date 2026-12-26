@@ -1,76 +1,41 @@
 export const learningPaths = [
   {
-    type: 'beginner',
-    title: 'Modern Software & Web Foundations',
-    milestones: [
-      { step: '01', topic: 'Python Programming', details: 'Variables, loops, functions, lists, and standard algorithms.' },
-      { step: '02', topic: 'Version Control (Git)', desc: 'Branching strategies, repository structure, pull requests.' },
-      { step: '03', topic: 'Web Development Basics', desc: 'Semantic HTML, CSS structures, and basic Javascript.' },
-      { step: '04', topic: 'Next.js & React frameworks', desc: 'Components, state, dynamic routing, and data fetching.' }
-    ]
+    id: 'foundations',
+    title: 'Software and web foundations',
+    text: 'Start here if you are new to programming.',
+    steps: [
+      ['Python', 'Variables, loops, functions, lists and simple algorithms.'],
+      ['Git', 'Branches, repositories and pull requests.'],
+      ['Web basics', 'HTML, CSS and a first look at JavaScript.'],
+      ['React and Next.js', 'Components, state, routing and loading data.'],
+    ],
   },
   {
-    type: 'advanced',
-    title: 'AI Engineering & Cryptography Track',
-    milestones: [
-      { step: '01', topic: 'Vector Databases', details: 'Semantic search indexing, pgvector, similarity metrics.' },
-      { step: '02', topic: 'LangChain & RAG Architectures', desc: 'Retrieval-Augmented Generation, document parsing, embeddings.' },
-      { step: '03', topic: 'Model Fine-Tuning (QLoRA)', desc: 'Quantized low-rank adaptation, datasets curation, hyperparameter tuning.' },
-      { step: '04', topic: 'Zero-Knowledge Proofs (zk-SNARKs)', desc: 'Circom circuits, cryptographic proofs validation, ledger registries.' }
-    ]
-  }
+    id: 'advanced',
+    title: 'AI engineering and cryptography',
+    text: 'For developers who are comfortable with Python and APIs.',
+    steps: [
+      ['Vector databases', 'Embeddings, similarity and search with pgvector.'],
+      ['Retrieval-augmented generation', 'Splitting documents, finding the right passage and answering from it.'],
+      ['Fine-tuning with QLoRA', 'Preparing data and training small adapter layers.'],
+      ['Zero-knowledge proofs', 'Writing Circom circuits and checking proofs.'],
+    ],
+  },
 ]
 
 export const glossary = [
-  {
-    term: 'Retrieval-Augmented Generation',
-    abbreviation: 'RAG',
-    definition: 'An architectural pattern where an LLM fetches relevant documents from a vector database before compiling a response, reducing model hallucination.',
-    category: 'AI & Machine Learning'
-  },
-  {
-    term: 'Zero-Knowledge Succinct Non-Interactive Argument of Knowledge',
-    abbreviation: 'zk-SNARK',
-    definition: 'A cryptographic proof protocol allowing a prover to demonstrate knowledge of a secret without exposing the secret parameters to the verifier.',
-    category: 'Cryptography'
-  },
-  {
-    term: 'Quantized Low-Rank Adaptation',
-    abbreviation: 'QLoRA',
-    definition: 'An efficient fine-tuning technique that loads base models in 4-bit precision and trains small, lightweight adapter layers, drastically lowering GPU memory requirements.',
-    category: 'AI & Machine Learning'
-  },
-  {
-    term: 'Sanskrit Morphological Parser',
-    abbreviation: 'Astadhyayi Parser',
-    definition: 'A rule-guided computer parser that processes Devanagari text structures based on Panini\'s Astadhyayi grammar rules to verify translation output.',
-    category: 'Digital Humanities'
-  },
-  {
-    term: 'Vector Indexing (pgvector)',
-    abbreviation: 'pgvector',
-    definition: 'An open-source extension for PostgreSQL allowing developers to store, index, and query vector embeddings directly within relational database schemas.',
-    category: 'SaaS & Databases'
-  },
-  {
-    term: 'Server-Side Rendering',
-    abbreviation: 'SSR',
-    definition: 'The process of rendering web pages on a backend server for each request before sending the HTML output to the browser, improving search engine crawlability.',
-    category: 'Web Development'
-  }
+  { term: 'Fine-tuning', definition: 'Training an existing model a little further on your own examples, so it does one job better.', category: 'AI' },
+  { term: 'pgvector', definition: 'A PostgreSQL extension that stores embeddings and searches them inside an ordinary database.', category: 'Databases' },
+  { term: 'QLoRA', full: 'Quantized Low-Rank Adaptation', definition: 'A way to fine-tune a large model on modest hardware. The model is loaded in 4-bit precision and only small adapter layers are trained.', category: 'AI' },
+  { term: 'RAG', full: 'Retrieval-Augmented Generation', definition: 'The model looks up relevant documents before it answers, so that the answer rests on real sources and is less likely to be made up.', category: 'AI' },
+  { term: 'SSR', full: 'Server-Side Rendering', definition: 'The server builds the page before sending it, so that visitors and search engines receive finished HTML.', category: 'Web' },
+  { term: 'Tokenizer', definition: 'The part of a language model that splits text into pieces. Poor splitting is a common reason models struggle with Nepali and Sanskrit.', category: 'Language' },
+  { term: 'Vector database', definition: 'A database that finds items by meaning instead of exact words.', category: 'Databases' },
+  { term: 'zk-SNARK', full: 'Zero-Knowledge Succinct Non-Interactive Argument of Knowledge', definition: 'A short proof that something is true, which reveals nothing else about it.', category: 'Cryptography' },
 ]
 
 export const toolDirectories = [
-  {
-    category: 'AI & Language Libraries',
-    tools: ['PyTorch', 'Hugging Face Transformers', 'LangChain', 'LlamaIndex', 'TensorFlow']
-  },
-  {
-    category: 'Databases & Vector Indices',
-    tools: ['pgvector (PostgreSQL)', 'Redis (Caching)', 'Pinecone', 'Qdrant', 'SQLite']
-  },
-  {
-    category: 'Web & API Backends',
-    tools: ['FastAPI (Python)', 'Next.js (React)', 'Vite (Javascript)', 'Docker', 'Kubernetes']
-  }
+  ['AI and language', ['PyTorch', 'Hugging Face Transformers', 'LangChain', 'LlamaIndex', 'TensorFlow']],
+  ['Databases', ['PostgreSQL with pgvector', 'Redis', 'Qdrant', 'Pinecone', 'SQLite']],
+  ['Web and backend', ['FastAPI', 'Next.js', 'Vite', 'Docker', 'Kubernetes']],
 ]

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "the-future-of-cognitive-computing-quantum-ai",
+    "title": "Quantum computing and brain interfaces: what is real today",
+    "category": "Future technologies",
+    "excerpt": "Two technologies that get a lot of attention, and what each can and cannot do yet.",
+    "published_at": "2026-01-10",
+    "read_time": "2 min read",
+    "content": "Chips are getting harder to shrink, so researchers are looking at very different ways to compute. Two ideas come up again and again: quantum computers and brain-computer interfaces. Both are real. Neither is about to replace your laptop.\n\n### Quantum computing\n\nA quantum computer uses qubits, which can hold a combination of states until they are measured. For a few kinds of problem, such as simulating molecules or factoring large numbers, that offers a large advantage in theory.\n\nTraining neural networks is not clearly one of those problems. Loading large amounts of data into a quantum computer is slow, and today's machines make frequent errors. It is an active research question, not a product.\n\n### Brain-computer interfaces\n\nThese devices read signals from the brain and turn them into commands. The most important work today is medical: helping people who are paralyzed to move a cursor, type or speak. Everyday use by healthy people is much further away, and it raises serious questions about privacy.\n\n### What to do now\n\n- If you work in security, learn about post-quantum cryptography. The first standards were published in 2024.\n- If you are a student, solid mathematics will serve you in either field.\n- If you read a bold claim, ask what was measured and on what machine."
+  },
+  {
+    "slug": "digital-pedagogy-hybrid-education-models",
+    "title": "How to design a hybrid course that students finish",
+    "category": "Education",
+    "excerpt": "Many online courses lose most of their students. Four design choices help people reach the end.",
+    "published_at": "2025-12-04",
+    "read_time": "1 min read",
+    "content": "Many people who start an online course never finish it. The videos are rarely the problem. Students drift away when there is no clear next step and nobody notices they have stopped.\n\nOur educational consulting work with schools and colleges keeps coming back to four choices.\n\n### Build the course around a project\n\nDecide what students will have made by the end, then teach what they need to make it. Watching a tutorial feels like progress. Building something is progress.\n\n### Give feedback quickly\n\nSimple automated checks, including AI tools, can respond to a coding exercise within seconds. Teachers can then spend their time on the questions a tool cannot answer.\n\n### Put people on the calendar\n\nA regular live call with a mentor is the strongest reason to keep going. Even 30 minutes a week makes a difference.\n\n### Let students work together\n\nA shared channel and a group project give students someone to ask, and someone who will notice when they go quiet.\n\nNone of this needs expensive software. It needs a plan, and a person responsible for each group."
+  },
+  {
+    "slug": "search-engine-optimization-meta-schema-strategies",
+    "title": "Structured data: helping search engines read your pages",
+    "category": "Digital marketing",
+    "excerpt": "What JSON-LD does, which types are worth adding and what no longer works.",
+    "published_at": "2025-11-15",
+    "read_time": "1 min read",
+    "content": "Search engines read your page as text. Structured data adds labels: this is an organization, this is an event, this is the author. It is usually written as JSON-LD, a small script in the page.\n\n### Types worth adding\n\n1. **Organization:** your name, logo, contact details and social profiles.\n2. **Article:** the headline, author and date of a post.\n3. **Event:** the name, date and place.\n4. **Breadcrumb:** where the page sits in your site.\n5. **Product:** price, availability and reviews, if you sell online.\n\n### What has changed\n\nFAQ markup used to put your questions and answers straight into Google's results. Since August 2023, Google has shown those only for well-known government and health websites. The questions still help your visitors, but do not add them just for search.\n\n### An example\n\n```\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"A and I Pathshala Global\",\n  \"url\": \"https://aipathshalaglobal.com\"\n}\n</script>\n```\n\nOnly describe what a visitor can see on the page. Test it with Google's Rich Results Test before you publish. Structured data can earn a richer listing, but it does not guarantee one and it will not rescue a page nobody finds useful."
+  },
+  {
+    "slug": "server-side-rendering-lighthouse-scores",
+    "title": "Client, server or static: choosing how to render a website",
+    "category": "Software development",
+    "excerpt": "CSR, SSR and SSG in plain terms, and when to use each one.",
+    "published_at": "2025-10-22",
+    "read_time": "2 min read",
+    "content": "React and Vue can build a page in three places: in the visitor's browser, on a server, or ahead of time. The choice affects speed, search visibility and cost.\n\n### The three options\n\n- **Client-side rendering (CSR):** the browser downloads an almost empty page, then JavaScript builds the rest. Good for dashboards behind a login. The first load is slower.\n- **Server-side rendering (SSR):** the server builds the page for every request. Good for pages that change often and need to be found in search. You need a server running.\n- **Static generation (SSG):** pages are built once, when you publish. Very fast and cheap to host. Best for content that does not change by the minute.\n\n### What about search engines?\n\nGoogle can run JavaScript, but it may take longer to index the page, and some other crawlers do not run it at all. If a page must be found, send finished HTML.\n\n### A sensible default\n\nUse static pages for your home, about and service pages. Use server rendering for content that changes through the day. Keep client-side rendering for tools people sign in to. Frameworks such as Next.js and Astro let you mix all three in one project.\n\nThen measure. A large image that nobody compressed will undo any rendering strategy."
+  },
+  {
+    "slug": "demystifying-zero-knowledge-proofs-blockchain",
+    "title": "Zero-knowledge proofs, explained with a diploma",
+    "category": "Blockchain",
+    "excerpt": "How to prove you graduated without showing anyone your transcript.",
+    "published_at": "2025-09-05",
+    "read_time": "2 min read",
+    "content": "An employer wants to know that you have a degree. Today you send a scan, which shows your grades, your date of birth and your student number. It can also be forged.\n\nA **zero-knowledge proof** lets you prove one statement, such as \"I hold a degree from this university\", and reveal nothing else.\n\n### How it could work\n\n1. The university signs a digital fingerprint of your diploma.\n2. You create a proof that you hold a signed diploma which meets the employer's requirement.\n3. The employer checks the proof. It takes a moment, and nobody has to phone the university.\n\nThe kind of proof often used for this is called a zk-SNARK. The proof is short and quick to check, which matters when it is stored on a public ledger.\n\n### What it does not solve\n\nThe proof is only as reliable as the university's signature. If a false record is signed, the proof will be valid and the record will still be false. Lost keys and revoked degrees need a process too.\n\n### Where we are\n\nOur research team is building a prototype student credential registry along these lines. It is not in use yet. If you work at a university and want to help test the idea, please contact us."
+  },
+  {
+    "slug": "fine-tuning-llms-low-resource-languages",
+    "title": "Fine-tuning a language model for Nepali on a small budget",
+    "category": "Artificial intelligence",
+    "excerpt": "Why big models stumble in Nepali, and how QLoRA makes fine-tuning affordable.",
+    "published_at": "2025-08-12",
+    "read_time": "2 min read",
+    "content": "Large language models write fluent English. In Nepali they mix up verb endings, borrow Hindi words and lose the level of politeness. The main reason is data: there is far less Nepali text for them to learn from.\n\nFine-tuning can help. It means training an existing model a little further on good examples. The obstacle used to be hardware.\n\n### What QLoRA changes\n\n**QLoRA** makes two savings. It loads the model in 4-bit precision instead of 16-bit, which cuts the memory needed for the weights by about three quarters. It then leaves the model frozen and trains only small added layers, called adapters.\n\nTogether, these let you fine-tune a model with around 8 billion parameters on a single good graphics card.\n\n### Our process\n\n1. **Clean the data.** We collect news, literature and dialogue, then fix spelling, encoding and duplicates. This takes longer than anything else.\n2. **Load the model.** We use an open model such as Llama 3 or Mistral in 4-bit form.\n3. **Train the adapter.** A few passes over the data are usually enough. More can make the model repeat its examples.\n4. **Evaluate.** Automatic scores give a rough idea. Native speakers give the real answer.\n\n### If you want to try it\n\nStart with a few thousand excellent examples rather than a large, messy set. Keep some aside for testing before you begin. And ask someone who writes Nepali well to read the results, because the scores will not tell you when a sentence sounds wrong."
+  },
+  {
+    "slug": "digital-matrix-mandala-wsc-2025",
+    "title": "Digital Matrix Mandala: our session at the World Sanskrit Conference",
+    "category": "Research",
+    "excerpt": "What we presented in Kathmandu, and why Sanskrit grammar is useful to AI.",
+    "published_at": "2025-07-01",
+    "read_time": "1 min read",
+    "content": "We presented our session, **Digital Matrix Mandala: structuring classical knowledge systems in the digital age**, at the 19th World Sanskrit Conference in Kathmandu, held from 26 to 30 June 2025.\n\n### What we showed\n\n1. **A Sanskrit tokenizer.** It uses grammar rules to split Devanagari text into roots and endings, instead of guessing from letter patterns.\n2. **Metadata for manuscripts.** A set of fields that lets archives describe, link and search digitized texts.\n3. **Grammar as a guide for AI.** How explicit rules can catch mistakes when a model translates a language it has seen little of.\n\n### Why Sanskrit?\n\nMore than two thousand years ago, Panini described Sanskrit in the Ashtadhyayi, a compact system of nearly 4,000 rules. It reads almost like a program. That makes Sanskrit an unusually good place to test how written rules and machine learning can work together.\n\nWhat we learn also applies to Nepali and other languages that have rich grammar but little training data.\n\n### What comes next\n\nWe are continuing to develop the tokenizer and plan to release it openly. If you work with Sanskrit or Nepali texts, we would like to hear from you."
+  },
+  {
+    "slug": "19th-wsc-kathmandu-nepal",
+    "title": "The 19th World Sanskrit Conference comes to Kathmandu",
+    "category": "Research",
+    "excerpt": "Scholars from around the world met in Kathmandu, and computing had a place on the program.",
+    "published_at": "2025-07-01",
+    "read_time": "1 min read",
+    "content": "The 19th World Sanskrit Conference took place in Kathmandu from 26 to 30 June 2025, organized by Nepal Sanskrit University. It opened at the Nepal Academy hall in Kamaladi and continued at a school campus in Jawalakhel.\n\nThe conference covers literature, philosophy, grammar and history. It also has a section on computational Sanskrit and digital humanities, which is where our own interests lie.\n\n### Three themes we took away\n\n- **Small languages need different tools.** Methods built for English do not transfer well to languages with long, compound words.\n- **Preservation is also a data problem.** Scanning a manuscript is the first step. Someone must describe it well enough for others to find it.\n- **Humanities and computing need each other.** Engineers can process text at scale. Scholars know when the result is wrong.\n\nWe presented our own work at the conference in a session called Digital Matrix Mandala."
+  }
+]

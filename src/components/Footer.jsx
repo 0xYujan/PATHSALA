@@ -1,142 +1,94 @@
-import React from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin, ArrowRight } from 'lucide-react'
-import logo from '../assets/logo.png'
+import { subscribe } from '../lib/api'
+import { site } from '../data/site'
 
-const SERVICES = [
-  { to: '/services/ai-ml-training', label: 'AI & ML Training' },
-  { to: '/services/web-development', label: 'Web Development' },
-  { to: '/services/saas-development', label: 'SaaS Development' },
-  { to: '/services/seo-services', label: 'SEO Optimization' },
-  { to: '/services/nepali-language-classes', label: 'Nepali Language Classes' }
+const COLUMNS = [
+  ['Learn', [
+    ['/education', 'Education programs'],
+    ['/education/certifications', 'Certifications'],
+    ['/services/nepali-language-classes', 'Nepali classes'],
+    ['/knowledge-hub', 'Knowledge hub'],
+    ['/blog', 'Articles'],
+  ]],
+  ['Work with us', [
+    ['/services', 'Services'],
+    ['/partnerships', 'Partnerships'],
+    ['/programs/startup-incubation', 'Startup incubation'],
+    ['/careers', 'Careers'],
+    ['/events', 'Events'],
+  ]],
+  ['About', [
+    ['/about', 'Our story'],
+    ['/research', 'Research'],
+    ['/research-library', 'Research library'],
+    ['/projects', 'Projects'],
+    ['/newsroom', 'News'],
+  ]],
 ]
 
-const EDUCATION = [
-  { to: '/education/ai-learning-programs', label: 'AI Learning Programs' },
-  { to: '/education/certifications', label: 'Technical Certifications' },
-  { to: '/education/professional-training', label: 'Professional Training' },
-  { to: '/education/student-programs', label: 'Student Programs' }
-]
+function Newsletter() {
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState({ busy: false, ok: null, text: '' })
 
-const RESEARCH = [
-  { to: '/research/ai-research', label: 'Cognitive Computing & NLP' },
-  { to: '/research/blockchain-research', label: 'Decentralized Ledgers' },
-  { to: '/research/publications', label: 'Research Publications' },
-  { to: '/research/innovation-labs', label: 'Innovation Labs' }
-]
-
-export default function Footer() {
-  const handleNavClick = () => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+  const submit = async (e) => {
+    e.preventDefault()
+    setState({ busy: true, ok: null, text: '' })
+    try {
+      const { data } = await subscribe(email)
+      setState({ busy: false, ok: true, text: data.message })
+      setEmail('')
+    } catch {
+      setState({ busy: false, ok: false, text: 'We could not sign you up. Check the address and try again.' })
+    }
   }
 
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-
-        {/* Brand Column */}
-        <div className="lg:col-span-2">
-          <img 
-            src={logo} 
-            alt="A and I Pathshala Global" 
-            className="h-10 w-auto object-contain brightness-100 opacity-90 mb-5" 
-          />
-          <p className="text-sm leading-relaxed mb-6 max-w-sm text-slate-400">
-            Empowering innovation and education globally. We build custom software solutions, run hands-on technical training, and conduct pioneering research in machine learning and blockchain.
-          </p>
-          <div className="flex gap-3">
-            {[
-              { href: 'https://facebook.com/aipathshalaglobal', Icon: Facebook },
-              { href: 'https://www.instagram.com/', Icon: Instagram },
-              { href: 'https://www.linkedin.com/company/a-and-i-pathshala-global', Icon: Linkedin },
-            ].map(({ href, Icon }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-200"
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Services Column */}
-        <div>
-          <h4 className="text-white text-xs font-bold tracking-widest uppercase mb-5">Our Services</h4>
-          <ul className="space-y-3">
-            {SERVICES.map(s => (
-              <li key={s.to}>
-                <Link to={s.to} onClick={handleNavClick} className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <ArrowRight size={12} className="shrink-0 text-slate-600" />
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Education Column */}
-        <div>
-          <h4 className="text-white text-xs font-bold tracking-widest uppercase mb-5">Education</h4>
-          <ul className="space-y-3">
-            {EDUCATION.map(e => (
-              <li key={e.to}>
-                <Link to={e.to} onClick={handleNavClick} className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <ArrowRight size={12} className="shrink-0 text-slate-600" />
-                  {e.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Research & Contact Column */}
-        <div>
-          <h4 className="text-white text-xs font-bold tracking-widest uppercase mb-5">Research Center</h4>
-          <ul className="space-y-3 mb-8">
-            {RESEARCH.map(r => (
-              <li key={r.to}>
-                <Link to={r.to} onClick={handleNavClick} className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-                  <ArrowRight size={12} className="shrink-0 text-slate-600" />
-                  {r.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <h4 className="text-white text-xs font-bold tracking-widest uppercase mb-4">Contact Global Office</h4>
-          <div className="space-y-2.5 text-xs">
-            <div className="flex items-start gap-2.5">
-              <Mail size={14} className="text-blue-500 shrink-0 mt-0.5" />
-              <a href="mailto:info@aipathshalaglobal.com" className="hover:text-white transition-colors">
-                info@aipathshalaglobal.com
-              </a>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Phone size={14} className="text-blue-500 shrink-0" />
-              <a href="tel:+9779828249123" className="hover:text-white transition-colors">+977 9828249123</a>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <MapPin size={14} className="text-blue-500 shrink-0 mt-0.5" />
-              <span>Dhumbarahi, Kathmandu, Nepal</span>
-            </div>
-          </div>
-        </div>
+    <form onSubmit={submit} className="max-w-md">
+      <label htmlFor="newsletter-email" className="font-display text-xl font-semibold text-white">Get new articles by email</label>
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <input id="newsletter-email" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
+        <button className="btn btn-marigold shrink-0" disabled={state.busy}>{state.busy ? 'Signing up…' : 'Sign up'}</button>
       </div>
+      <p role="status" className={`mt-2 min-h-6 ${state.ok === false ? 'text-marigold' : 'text-sky'}`}>{state.text}</p>
+    </form>
+  )
+}
 
-      <div className="border-t border-slate-900 bg-slate-950/80">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} A and I Pathshala Global. All rights reserved.</p>
-          <div className="flex gap-4 text-xs text-slate-500">
-            <Link to="/about" className="hover:text-slate-400">Privacy Policy</Link>
-            <span>•</span>
-            <Link to="/contact" className="hover:text-slate-400">Terms of Service</Link>
-          </div>
+export default function Footer() {
+  return (
+    <footer className="bg-ink text-[#c3d0e6]">
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:gap-20">
+        <div>
+          <p className="font-display text-2xl font-semibold text-white">{site.name}</p>
+          <address className="mt-3 not-italic leading-relaxed">
+            {site.address}<br />
+            <a href={site.phoneHref} className="hover:text-white hover:underline">{site.phone}</a><br />
+            <a href={`mailto:${site.email}`} className="break-words hover:text-white hover:underline">{site.email}</a>
+          </address>
+          <div className="mt-9"><Newsletter /></div>
         </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+          {COLUMNS.map(([title, links]) => (
+            <div key={title} className="border-t-4 border-sky pt-4">
+              <h2 className="text-lg font-semibold tracking-normal text-white">{title}</h2>
+              <ul className="mt-2">
+                {links.map(([to, label]) => (
+                  <li key={to}><Link to={to} className="block py-1.5 leading-snug hover:text-white hover:underline">{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
+      <div className="wrap"><div className="flex flex-col gap-3 border-t border-white/20 py-6 text-base sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.name}</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {site.social.map((s) => (
+            <li key={s.label}><a href={s.href} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">{s.label}</a></li>
+          ))}
+        </ul>
+      </div></div>
     </footer>
   )
 }

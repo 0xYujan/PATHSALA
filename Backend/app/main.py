@@ -11,7 +11,6 @@ from .database.base import Base
 from .database.models import ContactMessage, Subscriber  # noqa: F401
 
 from .api.router import api_router
-from app.api.routes.blog import router as blog_router   
 
 # ── Lifespan: create tables on startup ───────────────────────
 @asynccontextmanager
@@ -28,9 +27,10 @@ app = FastAPI(
     description=(
         "Backend API for aipathshalaglobal.com.\n\n"
         "Active endpoints:\n"
-        "- POST /contact — contact form (Contact.jsx + ContextualForm.jsx)\n"
+        "- POST /contact — contact form (every form on the website)\n"
         "- POST /subscribe — newsletter signup\n"
         "- DELETE /subscribe/{email} — unsubscribe\n"
+        "- GET /blogs, GET /blogs/{slug} — articles\n"
     ),
     version="1.0.0",
     lifespan=lifespan,

@@ -1,208 +1,98 @@
-# AI Pathsala — Full Stack Project
+# A and I Pathshala Global
 
-A SaaS-style corporate website for **AI Pathsala** — helping Nepali students master
-their interests. This repo contains a complete **React frontend**
-and a **FastAPI backend**,and **db** built as two independent services that talk to each other over HTTP.
+The company website for A and I Pathshala Global in Kathmandu: education programs, services, research, articles and enquiry forms.
 
----
+| Part | Built with |
+|---|---|
+| Website | React 18, Vite, Tailwind CSS 4, React Router |
+| Backend | FastAPI, SQLAlchemy (async) |
+| Database | PostgreSQL |
 
-## 1. Project Purpose
+## Run it locally
 
-AI Pathsala is **not** a learning platform itself actual lessons live in a separate
-dedicated mobile app. This website exists purely to:
+You need Node 18 or later, PostgreSQL, and Python 3.11 or 3.12. The pinned backend packages do not support Python 3.13.
 
-- Establish brand presence
-- Explain services (digital learning)
-- Build trust (story, values, testimonials, projects)
-- Generate leads via the **Contact** form and **Newsletter** subscription
+### 1. Database
 
----
-
-## 2. Tech Stack
-
-| Layer        | Technology                                      |
-|--------------|--------------------------------------------------|
-| Frontend     | React 18 + Vite + Tailwind CSS v4 + React Router |
-| HTTP client  | Axios                                            |
-| Backend      | FastAPI (async)                                  |
-| Database     | PostgreSQL (via SQLAlchemy async + asyncpg)      |
-| Email        | aiosmtplib         |
-
----
-
-## 3. Full Folder Structure
-
-```
-ai-pathsala-v2/
-├── README.md
-│
-├── src/                          ← React + Vite + Tailwind v4
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx                    ← BrowserRouter, flat Routes
-│       ├── index.css                  ← Tailwind import + design tokens
-│       ├── assets/
-│       │   └── logo.png
-│       ├── components/
-│       │   ├── Navbar.jsx             ← sticky, blur-on-scroll, mobile drawer
-│       │   └── Footer.jsx             ← links, contact info, socials
-│       └── pages/
-│           ├── Home.jsx               ← hero, rotating quotes, features, CTA
-│           ├── Services.jsx           ← 4 services, alternating layout
-│           ├── About.jsx              ← story, values, timeline, team
-│           ├── Projects.jsx           ← app + WSC 2025 initiatives
-│           ├── Blog.jsx               ← article grid + newsletter signup
-│           └── Contact.jsx            ← form → POST /api/contact
-│
-└── backend/                           ← FastAPI + SQLAlchemy async + PostgreSQL
-    ├── __init__.py                    ← exports settings, Base, get_db, engine
-    ├── main.py                        ← FastAPI app, CORS, lifespan (creates tables)
-    ├── config.py                      ← reads .env via pydantic-settings
-    ├── database.py                    ← async engine, session, Base, get_db
-    ├── .env                           ← DATABASE_URL, CORS_ORIGINS, SMTP creds
-    ├── requirements.txt
-    ├── models/
-    │   ├── __init__.py                ← exports ContactMessage, Subscriber, BlogPost
-    │   ├── contact.py                 ← contact_messages table
-    │   ├── subscriber.py              ← subscribers table
-    │   └── blog.py                    ← blog_posts table
-    ├── schemas/
-    │   ├── __init__.py                ← exports all Pydantic schemas
-    │   ├── contact.py
-    │   ├── subscriber.py
-    │   └── blog.py
-    ├── routes/
-    │   ├── __init__.py                ← exports all 3 routers
-    │   ├── contact.py                 ← POST / GET / DELETE /api/contact
-    │   ├── subscriber.py              ← POST / DELETE /api/subscribe
-    │   └── blog.py                    ← GET / POST / PUT / DELETE /api/blogs
-    └── services/
-        ├── __init__.py                ← exports send_contact_notification
-        └── email.py                   ← SMTP email on new contact submission
-```
-
----
-
-## 4. How the Two Sides Connect
-
-```
-┌─────────────────┐         HTTP / JSON         ┌──────────────────┐
-│   React (Vite)   │  ───────────────────────►   │   FastAPI         │
-│  localhost:5173  │   axios.post('/api/...')    │  localhost:8000   │
-└─────────────────┘  ◄───────────────────────    └──────────────────┘
-                          JSON response                    │
-                                                            ▼
-                                                   ┌──────────────────┐
-                                                   │   PostgreSQL      │
-                                                   │   aipathsala DB   │
-                                                   └──────────────────┘
-
----
-
-## 5. Setup — Backend
-
-### 5.1 Create the database
 ```bash
-psql -U postgres
-CREATE DATABASE aipathsala;
-\q
+psql -U postgres -c "CREATE DATABASE aipathsala"
 ```
 
-### 5.2 Configure environment
-Edit `backend/.env` and set your real PostgreSQL credentials:
+### 2. Backend
+
+Create `Backend/.env`:
+
 ```env
 DATABASE_URL=postgresql+asyncpg://YOUR_USER:YOUR_PASSWORD@localhost:5432/aipathsala
+CORS_ORIGINS=http://localhost:5173
+
+# Optional. Fill in all three to get an email for each new message.
+SMTP_USER=
+SMTP_PASS=
+NOTIFY_EMAIL=
 ```
 
-### 5.3 Install & run
+Then, from the project folder:
+
 ```bash
-cd ai-pathsala-v2
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-
-pip install -r backend/requirements.txt
-
-# Run from the PROJECT ROOT (not from inside backend/) — relative imports require this
-uvicorn backend.main:app --reload --port 8000
+python3.12 -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r Backend/requirements.txt
+cd Backend
+uvicorn app.main:app --reload --port 8000
 ```
 
-Tables are created automatically on first startup (no manual migrations needed for dev).
+The tables are created on the first start. API docs are at http://localhost:8000/docs.
 
-- API base: **http://localhost:8000**
-- Interactive docs: **http://localhost:8000/docs**
-- Health check: **http://localhost:8000/health**
+### 3. Website
 
----
-
-## 6. Setup — Frontend
+In a second terminal, from the project folder:
 
 ```bash
-cd frontend
 npm install
 npm run dev
 ```
 
-- App: **http://localhost:5173**
+Open http://localhost:5173.
 
----
+If the backend runs somewhere other than `http://localhost:8000`, create `.env.local` in the project folder:
 
-## 7. API Reference
-
-| Method | Endpoint               | Description                          |
-|--------|--------------------------|----------------------------------------|
-| GET    | `/health`                | Health check                          |
-| POST   | `/api/contact`           | Submit contact form                   |
-| GET    | `/api/contact`           | List all messages (admin)             |
-| DELETE | `/api/contact/{id}`      | Delete a message (admin)              |
-| POST   | `/api/subscribe`         | Subscribe to newsletter               |
-| DELETE | `/api/subscribe/{email}` | Unsubscribe                           |
-| GET    | `/api/blogs`              | List blog posts (filter `?category=`) |
-| GET    | `/api/blogs/{slug}`      | Get a single post                     |
-| POST   | `/api/blogs`              | Create a post (admin)                 |
-| PUT    | `/api/blogs/{slug}`      | Update a post (admin)                 |
-| DELETE | `/api/blogs/{slug}`      | Delete a post (admin)                 |
-
-### Example — Submit Contact Form
-```json
-POST /api/contact
-{
-  "name": "Anika Shrestha",
-  "email": "anika@example.com",
-  "message": "I'd like to know more about your Japanese courses."
-}
-```
-**Response**
-```json
-{
-  "success": true,
-  "message": "Thank you! We'll get back to you within one business day."
-}
+```env
+VITE_API_URL=http://localhost:8001
 ```
 
----
+## Change the content
 
-## 8. Pages Overview
+You do not need to edit any page to change its text.
 
-| Page          | Route       | Purpose                                                    |
-|---------------|-------------|--------------------------------------------------------------|
-| Home          | `/`         | Hero, rotating testimonial quotes, features, why-us, CTA     |
-| Services      | `/services` | 4 core services with alternating image/text layout           |
-| About Us      | `/about`    | Mission, vision, values, company timeline, team               |
-| Projects      | `/projects` | The AI Pathsala app + WSC 2025 initiatives                    |
-| Blog          | `/blog`     | Article grid + newsletter subscribe (not yet wired to API)    |
-| Contact Us    | `/contact`  | Form with validation → posts to backend                       |
+| To change | Edit |
+|---|---|
+| Phone, email, address, social links | `src/data/site.js` |
+| Services | `src/data/servicesData.js` |
+| Education programs | `src/data/educationData.js` |
+| Research areas, labs and papers | `src/data/researchData.js` |
+| Incubation, internships, partnerships | `src/data/programsData.js` |
+| Events, jobs, news | `src/data/communityData.js` |
+| Team, timeline, projects | `src/data/companyData.js` |
+| Learning paths, glossary | `src/data/knowledgeData.js` |
+| Articles | `Backend/app/data/blog_posts.json`, then restart the backend |
 
----
+Shared layout is in `src/components/ui.jsx`, forms in `src/components/EnquiryForm.jsx`, and colors and type in `src/index.css`.
 
-## 9. Known TODOs
+## API
 
-- [ ] Fix `Contact.jsx` URL: `/contact` → `/api/contact`
-- [ ] Wire `Blog.jsx` newsletter input to `POST /api/subscribe`
-- [ ] Replace hardcoded blog posts in `Blog.jsx` with `GET /api/blogs`
-- [ ] Add authentication before exposing admin routes (`GET /api/contact`, blog write routes) in production
-- [ ] Set `CORS_ORIGINS` to production domain before deploying
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Health check |
+| POST | `/contact` | Save a message from any form |
+| POST | `/subscribe` | Join the newsletter |
+| DELETE | `/subscribe/{email}` | Leave the newsletter |
+| GET | `/blogs` | List articles, with optional `?category=` |
+| GET | `/blogs/{slug}` | Get one article |
 
----
+## Before going live
+
+- Set `CORS_ORIGINS` and `VITE_API_URL` to the real addresses.
+- Add a privacy policy. The forms store names, email addresses and messages.
+- `DELETE /subscribe/{email}` has no authentication, so anyone can unsubscribe any address.
+- Run `npm audit` and update the packages it lists.
