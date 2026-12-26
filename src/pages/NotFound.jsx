@@ -1,9 +1,13 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { PageHeader } from '../components/ui'
+import { useLocation } from 'react-router-dom'
+import { PageTop } from '../components/ui'
+import { useContent, usePage } from '../lib/content'
 
-export default function NotFound({ what = 'page', to = '/', label = 'Go to the home page' }) {
+export default function NotFound() {
   const { pathname } = useLocation()
+  const page = usePage('notFound')
+  // A page that was added since the last visit may still be on its way.
+  const { checked } = useContent()
   useEffect(() => {
     const tag = document.createElement('meta')
     tag.name = 'robots'
@@ -11,10 +15,6 @@ export default function NotFound({ what = 'page', to = '/', label = 'Go to the h
     document.head.appendChild(tag)
     return () => tag.remove()
   }, [])
-  return (
-    <PageHeader title={`We could not find that ${what}`} nepali="भेटिएन" path={pathname} lead="The link may be old, or the address may have a typo.">
-      <Link to={to} className="btn btn-primary">{label}</Link>
-      <Link to="/contact" className="btn btn-outline">Contact us</Link>
-    </PageHeader>
-  )
+  if (!checked) return <p role="status" className="wrap min-h-[60vh] py-24">Loading…</p>
+  return <PageTop page={page} path={pathname} />
 }

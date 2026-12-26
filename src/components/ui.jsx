@@ -1,14 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown, X } from 'lucide-react'
+import { mediaUrl } from '../lib/api'
+import { useLabels } from '../lib/content'
+import { Action } from './Go'
+import { Inline } from './Markdown'
 import { Hills } from './Scene'
 import SEOHead from './SEOHead'
 
 // Top of every inner page. `nepali` is the same title in Nepali.
-export function PageHeader({ title, nepali, lead, path, crumbs = [], description, children }) {
+export function PageHeader({ title, nepali, lead, path, crumbs = [], seo, description, children }) {
   return (
     <>
-      <SEOHead title={title} description={description || lead} path={path} crumbs={crumbs} />
+      <SEOHead title={title} seoTitle={seo?.title} description={seo?.description || description || lead} path={path} crumbs={crumbs} />
       <div className="relative overflow-hidden bg-sky pb-20 lg:pb-24">
         <Hills />
         <div className="wrap relative pb-8 pt-10 lg:pt-14">
@@ -27,6 +31,20 @@ export function PageHeader({ title, nepali, lead, path, crumbs = [], description
       </div>
     </>
   )
+}
+
+// The same, filled from a page in the admin panel.
+export function PageTop({ page, path, crumbs }) {
+  const { title, nepali, lead, primary, secondary } = page.header
+  return (
+    <PageHeader title={title} nepali={nepali} lead={lead} path={path} crumbs={crumbs} seo={page.seo}>
+      {(primary || secondary) && <><Action button={primary} /><Action button={secondary} className="btn btn-outline" /></>}
+    </PageHeader>
+  )
+}
+
+export function Picture({ image, className = '' }) {
+  return image ? <img src={mediaUrl(image.src)} alt={image.alt} loading="lazy" className={className} /> : null
 }
 
 export function Section({ id, title, text, tone = 'white', children, className = '' }) {
@@ -67,7 +85,7 @@ export function Columns({ items, cols = 3, dark = false }) {
   const grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols]
   return (
     <ul className={`grid gap-x-10 gap-y-9 ${grid}`}>
-      {items.map(([title, text]) => (
+      {items.map(({ title, text }) => (
         <li key={title} className={`border-t pt-4 ${dark ? 'border-white/30' : 'border-line'}`}>
           <h3 className={dark ? 'text-white' : ''}>{title}</h3>
           <p className="mt-1.5">{text}</p>
@@ -112,7 +130,7 @@ export function Checks({ items, cols = 1 }) {
 export function Steps({ items }) {
   return (
     <ol>
-      {items.map(([title, text], i) => (
+      {items.map(({ title, text }, i) => (
         <li key={title} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0">
           {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-line" />}
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine font-display text-lg font-semibold text-white">{i + 1}</span>
@@ -129,24 +147,26 @@ export function Steps({ items }) {
 export function Faqs({ items }) {
   return (
     <div className="border-t border-line">
-      {items.map(([q, a]) => (
-        <details key={q} className="border-b border-line">
+      {items.map(({ question, answer }) => (
+        <details key={question} className="border-b border-line">
           <summary className="flex min-h-16 items-center justify-between gap-6 py-4 font-display text-xl font-semibold leading-snug text-ink hover:text-pine">
-            {q}
+            {question}
             <ChevronDown aria-hidden="true" className="turn shrink-0 text-pine" />
           </summary>
-          <p className="max-w-[65ch] pb-6">{a}</p>
+          <p className="max-w-[65ch] pb-6"><Inline text={answer} /></p>
         </details>
       ))}
     </div>
   )
 }
 
-export function FaqSection({ items }) {
-  return <Split title="Common questions"><Faqs items={items} /></Split>
+export function FaqSection({ items, title, line = false }) {
+  const labels = useLabels()
+  if (!items.length) return null
+  return <div className={line ? 'border-t border-line' : ''}><Split title={title || labels.general.faqs}><Faqs items={items} /></Split></div>
 }
 
-export function Cta({ title, text, to = '/contact', label = 'Contact us' }) {
+export function Cta({ content: { title, text, button } }) {
   return (
     <section className="bg-brick text-white">
       <div className="wrap flex flex-col items-start justify-between gap-7 py-14 lg:flex-row lg:items-center lg:py-16">
@@ -154,7 +174,7 @@ export function Cta({ title, text, to = '/contact', label = 'Contact us' }) {
           <h2 className="text-white">{title}</h2>
           {text && <p className="mt-2 text-lg">{text}</p>}
         </div>
-        <Link to={to} className="btn btn-marigold shrink-0">{label}</Link>
+        <Action button={button} className="btn btn-marigold shrink-0" />
       </div>
     </section>
   )
@@ -174,6 +194,7 @@ export function Filters({ options, value, onChange, label }) {
 
 export function Dialog({ title, onClose, children }) {
   const ref = useRef(null)
+  const labels = useLabels()
   useEffect(() => {
     const dialog = ref.current
     if (!dialog.open) dialog.showModal()
@@ -189,7 +210,7 @@ export function Dialog({ title, onClose, children }) {
       <div className="p-6 sm:p-9">
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id="dialog-title" className="text-2xl">{title}</h2>
-          <button type="button" onClick={() => ref.current.close()} aria-label="Close" className="-mr-2 -mt-1 p-2 text-ink hover:text-pine"><X /></button>
+          <button type="button" onClick={() => ref.current.close()} aria-label={labels.general.close} className="-mr-2 -mt-1 p-2 text-ink hover:text-pine"><X /></button>
         </div>
         {children}
       </div>

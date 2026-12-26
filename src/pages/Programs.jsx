@@ -1,17 +1,16 @@
-import { Cta, LinkRows, PageHeader, Split } from '../components/ui'
-import { programsData } from '../data/programsData'
-
-const rows = (group) => programsData.filter((p) => p.group === group).map((p) => ({ to: `/programs/${p.slug}`, title: p.title, text: p.summary }))
+import { Cta, LinkRows, PageTop, Split } from '../components/ui'
+import { useList, usePage } from '../lib/content'
 
 export default function Programs() {
+  const page = usePage('programs')
+  const programs = useList('programs')
+  const rows = (group) => programs.filter((p) => p.group === group).map((p) => ({ to: `/programs/${p.slug}`, title: p.title, text: p.summary }))
   return (
     <>
-      <PageHeader title="Programs" nepali="कार्यक्रमहरू" path="/programs" lead="Ways to join us or work with us, for founders, students, universities and companies." />
-      <div className="border-t border-line">
-        <Split title="Join us" text="For people who want to learn, build or start something." tone="tint"><LinkRows items={rows('Join')} /></Split>
-        <Split title="Partner with us" text="For organizations that want to work together."><LinkRows items={rows('Partner')} /></Split>
-      </div>
-      <Cta title="Looking for a course?" text="Our training programs are listed under Education." to="/education" label="See education programs" />
+      <PageTop page={page} path="/programs" />
+      <Split title={page.join.title} text={page.join.text} tone="tint"><LinkRows items={rows('join')} /></Split>
+      <Split title={page.partner.title} text={page.partner.text}><LinkRows items={rows('partner')} /></Split>
+      <Cta content={page.cta} />
     </>
   )
 }

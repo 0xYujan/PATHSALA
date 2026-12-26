@@ -1,29 +1,38 @@
-import json
-from pathlib import Path
-from typing import List, Optional
+import math
+from typing import Optional
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from ...schemas.blog import BlogPost, BlogSummary
+from ...database.models import ContentItem
+from ...database.session import get_db
+from ...services.content_service import get_items
 
 router = APIRouter(prefix="/blogs")
 
-# Articles live in a JSON file until the site has an editor for them.
-POSTS_FILE = Path(__file__).resolve().parents[2] / "data" / "blog_posts.json"
-POSTS = [BlogPost(**post) for post in json.loads(POSTS_FILE.read_text(encoding="utf-8"))]
-POSTS.sort(key=lambda post: post.published_at, reverse=True)
+WORDS_PER_MINUTE = 200
 
 
-@router.get("", response_model=List[BlogSummary], summary="List blog posts, newest first")
-async def list_posts(category: Optional[str] = None):
+def summary(item: ContentItem) -> dict:
+    minutes = max(1, math.ceil(len(item.data["content"].split()) / WORDS_PER_MINUTE))
+    fields = ("title", "category", "excerpt", "published_at", "cover")
+    return {"slug": item.slug, **{f: item.data.get(f) for f in fields}, "read_time": f"{minutes} min read"}
+
+
+@router.get("", summary="List articles, newest first")
+async def list_posts(category: Optional[str] = None, db: AsyncSession = Depends(get_db)) -> list[dict]:
+    posts = [summary(item) for item in await get_items(db, "articles", published_only=True)]
     if category:
-        return [post for post in POSTS if post.category.lower() == category.lower()]
-    return POSTS
+        posts = [p for p in posts if p["category"].lower() == category.lower()]
+    return posts
 
 
-@router.get("/{slug}", response_model=BlogPost, summary="Get one blog post")
-async def get_post(slug: str):
-    for post in POSTS:
-        if post.slug == slug:
-            return post
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Post not found.")
+@router.get("/{slug}", summary="Get one article")
+async def get_post(slug: str, db: AsyncSession = Depends(get_db)) -> dict:
+    item = await db.scalar(
+        select(ContentItem).where(ContentItem.collection == "articles", ContentItem.slug == slug, ContentItem.published)
+    )
+    if not item:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Article not found.")
+    return {**summary(item), "content": item.data["content"]}

@@ -1,0 +1,3477 @@
+{
+  "pages": {
+    "home": {
+      "hero": {
+        "title": "Learn AI and build software in Kathmandu",
+        "nepali": "सिकौँ, बनाऔँ, अनुसन्धान गरौँ",
+        "lead": "We teach practical technology skills, build digital products and research how computers can understand Nepali.",
+        "primary": {
+          "label": "Find a course",
+          "to": "/education"
+        },
+        "secondary": {
+          "label": "See our services",
+          "to": "/services"
+        },
+        "sign": "पाठशाला",
+        "image": null
+      },
+      "pillars": {
+        "items": [
+          {
+            "title": "Teach",
+            "text": "Courses in AI, software and Nepali, for students, working developers and whole teams.",
+            "links": [
+              {
+                "label": "AI learning programs",
+                "to": "/education/ai-learning-programs"
+              },
+              {
+                "label": "Corporate training",
+                "to": "/services/corporate-training"
+              },
+              {
+                "label": "Nepali language classes",
+                "to": "/services/nepali-language-classes"
+              }
+            ]
+          },
+          {
+            "title": "Build",
+            "text": "Websites, cloud products and mobile apps for organizations in Nepal and abroad.",
+            "links": [
+              {
+                "label": "Web development",
+                "to": "/services/web-development"
+              },
+              {
+                "label": "SaaS development",
+                "to": "/services/saas-development"
+              },
+              {
+                "label": "AI consulting",
+                "to": "/services/ai-consulting"
+              }
+            ]
+          },
+          {
+            "title": "Research",
+            "text": "Tools that help computers understand Nepali and Sanskrit, and certificates that are hard to forge.",
+            "links": [
+              {
+                "label": "Language and AI",
+                "to": "/research/ai-research"
+              },
+              {
+                "label": "Digital identity",
+                "to": "/research/blockchain-research"
+              },
+              {
+                "label": "Research library",
+                "to": "/research-library"
+              }
+            ]
+          }
+        ]
+      },
+      "programs": {
+        "title": "Find the right program",
+        "text": "Practical courses, with engineers reviewing your work."
+      },
+      "language": {
+        "title": "Nepali packs a lot into one word",
+        "text": "“The students read the book” takes five words in English and three in Nepali, because the grammar is built into the endings. Tools designed for English often split those endings in the wrong place.\n\nOur researchers combine written grammar rules with machine learning to get this right.",
+        "button": {
+          "label": "See our research",
+          "to": "/research"
+        },
+        "sentence": "विद्यार्थीहरूले किताब पढे",
+        "translation": "The students read the book",
+        "partsTitle": "The first word has three parts:",
+        "parts": [
+          {
+            "part": "विद्यार्थी",
+            "meaning": "student"
+          },
+          {
+            "part": "हरू",
+            "meaning": "more than one"
+          },
+          {
+            "part": "ले",
+            "meaning": "marks who did it"
+          }
+        ]
+      },
+      "articles": {
+        "title": "From our articles",
+        "link": "All articles"
+      },
+      "faqs": {
+        "title": "Common questions",
+        "items": [
+          {
+            "question": "Is AI Pathshala the same as A and I Pathshala Global?",
+            "answer": "AI Pathshala is our learning app, which is still in development. A and I Pathshala Global is the company behind it, and it also runs the training, software and research work."
+          },
+          {
+            "question": "Do I need a technical background to join a course?",
+            "answer": "No. Some courses start from the beginning, and we check your level before you join so that you land in the right one."
+          },
+          {
+            "question": "Do you work with clients outside Nepal?",
+            "answer": "Yes. We teach online and arrange project hours to overlap with your time zone."
+          },
+          {
+            "question": "Where are you?",
+            "answer": "Our office is in {address}."
+          }
+        ]
+      },
+      "cta": {
+        "title": "Not sure where to start?",
+        "text": "Tell us what you want to learn or build. {replyTime}",
+        "button": {
+          "label": "Contact us",
+          "to": "/contact"
+        }
+      },
+      "seo": {
+        "title": "AI training, software and language research",
+        "description": "A and I Pathshala Global teaches practical AI and software skills, builds digital products and researches Nepali language technology in Kathmandu."
+      }
+    },
+    "services": {
+      "header": {
+        "title": "Services",
+        "nepali": "सेवाहरू",
+        "lead": "AI, software, training and marketing from one team. Choose a service to see what you get and how we work."
+      },
+      "clients": {
+        "title": "Who we work with",
+        "items": [
+          {
+            "title": "Education",
+            "text": "Learning platforms, student records and digital course material."
+          },
+          {
+            "title": "Finance",
+            "text": "Secure databases, customer dashboards and transaction records."
+          },
+          {
+            "title": "Commerce",
+            "text": "Online shops built for speed and easy checkout."
+          },
+          {
+            "title": "Health and science",
+            "text": "Data management, analysis and research tools."
+          },
+          {
+            "title": "Public services",
+            "text": "Public portals, municipal databases and registries."
+          }
+        ]
+      },
+      "cta": {
+        "title": "Not sure which service fits?",
+        "text": "Describe the problem and we will suggest the simplest way to solve it.",
+        "button": {
+          "label": "Contact us",
+          "to": "/contact"
+        }
+      },
+      "detail": {
+        "button": "Ask about this service",
+        "getsTitle": "What you get",
+        "toolsTitle": "Tools we use",
+        "stepsTitle": "How it works",
+        "formTitle": "Tell us what you need",
+        "formText": "A few details are enough. We will reply with questions or a suggested next step.",
+        "relatedTitle": "Related services"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "education": {
+      "header": {
+        "title": "Education",
+        "nepali": "शिक्षा",
+        "lead": "Practical programs in AI and software, from a first line of Python to senior engineering skills.",
+        "primary": {
+          "label": "Ask about a program",
+          "to": "#enquire"
+        },
+        "secondary": {
+          "label": "Free learning resources",
+          "to": "/knowledge-hub"
+        }
+      },
+      "how": {
+        "title": "How we teach",
+        "items": [
+          {
+            "title": "You build things",
+            "text": "Each program is organized around projects and exercises, not lectures."
+          },
+          {
+            "title": "People review your work",
+            "text": "Engineers and mentors read your code and tell you how to improve it."
+          },
+          {
+            "title": "You finish with proof",
+            "text": "You leave with a certificate and work you can show an employer."
+          }
+        ]
+      },
+      "programs": {
+        "title": "Programs",
+        "lengthLabel": "Length",
+        "audienceLabel": "Good for"
+      },
+      "enquiry": {
+        "title": "Ask about a program",
+        "text": "Tell us your level and goal. We will suggest where to start, with dates and fees.",
+        "form": "training"
+      },
+      "detail": {
+        "button": "Ask about this program",
+        "lengthLabel": "Length",
+        "certificateLabel": "You finish with",
+        "curriculumTitle": "What you will learn",
+        "audienceTitle": "Who it is for",
+        "careersTitle": "Roles it prepares you for",
+        "formTitle": "Ask about this program",
+        "formText": "We will reply with the next start date, the fee and anything you need to prepare."
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "research": {
+      "header": {
+        "title": "Research",
+        "nepali": "अनुसन्धान",
+        "lead": "We study how computers can understand Nepali and Sanskrit, how records can be checked without giving up privacy, and how organizations take up new technology.",
+        "primary": {
+          "label": "Propose a project",
+          "to": "#enquire"
+        },
+        "secondary": {
+          "label": "Research library",
+          "to": "/research-library"
+        }
+      },
+      "areas": {
+        "title": "What we work on"
+      },
+      "labs": {
+        "title": "Our labs",
+        "leadLabel": "Led by"
+      },
+      "papers": {
+        "title": "Papers and working notes",
+        "text": "Ask for a copy and we will email it to you."
+      },
+      "study": {
+        "title": "Study with our researchers",
+        "items": [
+          {
+            "title": "Research programs",
+            "text": "Supervised projects for postgraduates and developers.",
+            "to": "/education/research-programs"
+          },
+          {
+            "title": "Academic collaborations",
+            "text": "Joint studies and new courses with universities.",
+            "to": "/programs/academic-collaborations"
+          }
+        ]
+      },
+      "enquiry": {
+        "title": "Propose a project",
+        "text": "We work with universities, scholars and language organizations. Tell us what you are working on.",
+        "form": "research"
+      },
+      "detail": {
+        "button": "Work with us on this",
+        "projectsTitle": "Current and recent projects",
+        "papersTitle": "Papers and working notes",
+        "formTitle": "Work with us on this",
+        "formText": "Tell us about your research or the problem you want studied.",
+        "otherTitle": "Other research"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "library": {
+      "header": {
+        "title": "Research library",
+        "nepali": "अनुसन्धान पुस्तकालय",
+        "lead": "Papers and working notes from our labs. Ask for a copy and we will email it to you."
+      },
+      "search": {
+        "label": "Search by title, topic or author",
+        "empty": "Nothing matches.",
+        "reset": "Show all papers"
+      },
+      "method": {
+        "title": "How we work",
+        "items": [
+          {
+            "title": "Collect",
+            "text": "We gather, scan and clean texts or records, and note where they came from."
+          },
+          {
+            "title": "Describe",
+            "text": "We mark up grammar, structure and metadata so that others can check our reading."
+          },
+          {
+            "title": "Test",
+            "text": "We train or build a small version and compare it with existing tools."
+          },
+          {
+            "title": "Share",
+            "text": "We write up what worked and what did not."
+          }
+        ]
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "programs": {
+      "header": {
+        "title": "Programs",
+        "nepali": "कार्यक्रमहरू",
+        "lead": "Ways to join us or work with us, for founders, students, universities and companies."
+      },
+      "join": {
+        "title": "Join us",
+        "text": "For people who want to learn, build or start something."
+      },
+      "partner": {
+        "title": "Partner with us",
+        "text": "For organizations that want to work together."
+      },
+      "cta": {
+        "title": "Looking for a course?",
+        "text": "Our training programs are listed under Education.",
+        "button": {
+          "label": "See education programs",
+          "to": "/education"
+        }
+      },
+      "detail": {
+        "stepsTitle": "How it works"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "partnerships": {
+      "header": {
+        "title": "Partnerships",
+        "nepali": "साझेदारी",
+        "lead": "We work with universities, NGOs, companies and government on training, research and software.",
+        "primary": {
+          "label": "Propose a partnership",
+          "to": "#enquire"
+        }
+      },
+      "partners": {
+        "title": "Who we partner with",
+        "link": "Find out more"
+      },
+      "benefits": {
+        "title": "What partners get",
+        "items": [
+          "Time on our GPU servers for approved projects",
+          "Help collecting and cleaning Nepali and regional language data",
+          "Introductions to our graduates and interns when you are hiring",
+          "An agreement written around your own data and privacy rules"
+        ]
+      },
+      "enquiry": {
+        "title": "Propose a partnership",
+        "text": "Tell us about your organization and what you would like to do. We will arrange a video call.",
+        "form": "partner"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "events": {
+      "header": {
+        "title": "Events",
+        "nepali": "कार्यशाला र गोष्ठी",
+        "lead": "Workshops, hackathons and research talks in Kathmandu and online.",
+        "primary": {
+          "label": "Hear about the next one",
+          "to": "#enquire"
+        }
+      },
+      "upcoming": {
+        "title": "Upcoming events",
+        "empty": "No public event is scheduled right now. Leave your email and we will tell you when the next date is set."
+      },
+      "past": {
+        "title": "Past events"
+      },
+      "enquiry": {
+        "title": "Hear about the next event",
+        "text": "We only write when there is a date to share.",
+        "form": "event"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "careers": {
+      "header": {
+        "title": "Careers",
+        "nepali": "रोजगारीका अवसर",
+        "lead": "Join a small team of engineers, researchers and teachers working on AI, software and Nepali language technology."
+      },
+      "roles": {
+        "title": "Open roles",
+        "button": "Apply",
+        "empty": "No role is open right now. You can still write to us and tell us what you do.",
+        "form": "job"
+      },
+      "internships": {
+        "title": "Internships",
+        "text": "12 weeks on real projects, for students and recent graduates.",
+        "items": [
+          "Work on active projects with a mentor",
+          "Code review every week",
+          "Help with your portfolio and career plans",
+          "A reference letter at the end"
+        ],
+        "button": {
+          "label": "About internships",
+          "to": "/programs/internship-programs"
+        }
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "newsroom": {
+      "header": {
+        "title": "News",
+        "nepali": "समाचार",
+        "lead": "Announcements from A and I Pathshala Global."
+      },
+      "press": {
+        "title": "Press questions",
+        "text": "Write to [{email}](mailto:{email}) or call [{phone}](tel:{phone})."
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "futureVision": {
+      "header": {
+        "title": "Future vision",
+        "nepali": "भविष्यको दृष्टि",
+        "lead": "Three changes we expect in the next few years, and the skills to learn now. These are our opinions, not predictions to bet on."
+      },
+      "forecasts": {
+        "skillsLabel": "Learn:"
+      },
+      "skills": {
+        "title": "Skills worth building",
+        "text": "We are adding these to our courses.",
+        "items": [
+          {
+            "title": "Checking AI output",
+            "text": "Writing safe prompts, testing them and spotting wrong answers."
+          },
+          {
+            "title": "Running small models",
+            "text": "Compressing a model so that it works on ordinary hardware."
+          },
+          {
+            "title": "Searching by meaning",
+            "text": "Setting up and tuning a vector database."
+          },
+          {
+            "title": "Proving without revealing",
+            "text": "Building and verifying zero-knowledge proofs."
+          }
+        ],
+        "primary": {
+          "label": "See our programs",
+          "to": "/education"
+        },
+        "secondary": {
+          "label": "Start with free resources",
+          "to": "/knowledge-hub"
+        }
+      },
+      "enquiry": {
+        "title": "Plan ahead with us",
+        "text": "We advise companies and universities on what to teach and what to build next.",
+        "form": "consulting"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "knowledgeHub": {
+      "header": {
+        "title": "Knowledge hub",
+        "nepali": "ज्ञान केन्द्र",
+        "lead": "Free learning paths, plain explanations of technical terms and the tools we recommend."
+      },
+      "paths": {
+        "title": "Learning paths",
+        "text": "Follow the steps in order. Each one builds on the last."
+      },
+      "glossary": {
+        "title": "Glossary",
+        "text": "What the terms mean, without the jargon.",
+        "label": "Search terms",
+        "placeholder": "For example, RAG",
+        "empty": "No term matches.",
+        "reset": "Show all terms"
+      },
+      "tools": {
+        "title": "Tools we recommend"
+      },
+      "enquiry": {
+        "title": "Ask for a syllabus",
+        "text": "Tell us which course interests you and we will email the outline.",
+        "form": "training"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "about": {
+      "header": {
+        "title": "About us",
+        "nepali": "हाम्रो बारेमा",
+        "lead": "We are a team of teachers, engineers and researchers in Kathmandu. We teach technology, build it and study it."
+      },
+      "intro": {
+        "statement": "Many technical courses stop before the skills an employer needs. We started A and I Pathshala Global to teach the rest.",
+        "text": "We began as a small group of engineers and teachers building a learning platform for students in Nepal. Clients then asked us to build software for them, and a research team followed.\n\nThe three parts help each other. Our trainers work on real projects, and our researchers test their ideas on real problems."
+      },
+      "values": {
+        "title": "What we value",
+        "items": [
+          {
+            "title": "Students first",
+            "text": "Every change to a course starts with one question: will people learn more?"
+          },
+          {
+            "title": "AI as a tool",
+            "text": "We use AI where it helps someone learn or work better, and leave it out where it does not."
+          },
+          {
+            "title": "Built for people",
+            "text": "We design software around how people actually work."
+          },
+          {
+            "title": "Open by default",
+            "text": "We want our datasets, tools and findings to be useful to other researchers."
+          }
+        ]
+      },
+      "team": {
+        "title": "Team"
+      },
+      "timeline": {
+        "title": "Our story so far"
+      },
+      "plans": {
+        "title": "What we want to do next",
+        "items": [
+          {
+            "title": "Translation that works offline",
+            "text": "Smaller Nepali translation models that run on ordinary phones."
+          },
+          {
+            "title": "Checkable certificates",
+            "text": "Academic records that can be verified without exposing private details."
+          },
+          {
+            "title": "More languages",
+            "text": "Open tools for more of the languages spoken across Nepal and Asia."
+          }
+        ]
+      },
+      "cta": {
+        "title": "Come and work with us",
+        "text": "See open roles, or apply for a 12-week internship.",
+        "button": {
+          "label": "See open roles",
+          "to": "/careers"
+        }
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "projects": {
+      "header": {
+        "title": "Projects",
+        "nepali": "परियोजनाहरू",
+        "lead": "What we are building and researching, and how far along each one is."
+      },
+      "cta": {
+        "title": "Have something to build?",
+        "text": "Tell us about it. We can plan the first version together.",
+        "button": {
+          "label": "Contact us",
+          "to": "/contact"
+        }
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "blog": {
+      "header": {
+        "title": "Articles",
+        "nepali": "लेखहरू",
+        "lead": "Short, practical pieces on AI, software, education and language, written by our team."
+      },
+      "search": {
+        "label": "Search articles",
+        "empty": "No articles match.",
+        "reset": "Show all articles"
+      },
+      "detail": {
+        "moreTitle": "More articles"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "contact": {
+      "header": {
+        "title": "Contact us",
+        "nepali": "सम्पर्क गर्नुहोस्",
+        "lead": "Ask about a course, a project or a partnership. {replyTime}"
+      },
+      "details": {
+        "phone": "Phone",
+        "email": "Email",
+        "support": "Existing clients:",
+        "office": "Office",
+        "map": "Find us on Google Maps",
+        "social": "Social"
+      },
+      "form": {
+        "title": "Send a message",
+        "form": "general"
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
+    "notFound": {
+      "header": {
+        "title": "We could not find that page",
+        "nepali": "भेटिएन",
+        "lead": "The link may be old, or the address may have a typo.",
+        "primary": {
+          "label": "Go to the home page",
+          "to": "/"
+        },
+        "secondary": {
+          "label": "Contact us",
+          "to": "/contact"
+        }
+      }
+    },
+    "company": {
+      "company": {
+        "name": "A and I Pathshala Global",
+        "logo": null,
+        "phone": "+977 9828249123",
+        "email": "info@aipathshalaglobal.com",
+        "supportEmail": "support@aipathshalaglobal.com",
+        "address": "Dhumbarahi, Kathmandu, Nepal",
+        "map": "https://www.google.com/maps/search/?api=1&query=Dhumbarahi%2C%20Kathmandu%2C%20Nepal",
+        "replyTime": "We reply within one business day.",
+        "url": "https://aipathshalaglobal.com"
+      },
+      "social": {
+        "items": [
+          {
+            "label": "Facebook",
+            "href": "https://www.facebook.com/aipathshalaglobal"
+          },
+          {
+            "label": "Instagram",
+            "href": "https://www.instagram.com/sonic_edu"
+          },
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/company/a-and-i-pathshala-global/"
+          }
+        ]
+      }
+    },
+    "navigation": {
+      "menu": {
+        "items": [
+          {
+            "label": "Services",
+            "to": "/services",
+            "all": "All services",
+            "columns": [
+              {
+                "title": "",
+                "source": "services",
+                "links": []
+              }
+            ]
+          },
+          {
+            "label": "Education",
+            "to": "/education",
+            "all": "All education programs",
+            "columns": [
+              {
+                "title": "Programs",
+                "source": "education",
+                "links": []
+              },
+              {
+                "title": "Free resources",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Knowledge hub",
+                    "to": "/knowledge-hub"
+                  },
+                  {
+                    "label": "Articles",
+                    "to": "/blog"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Research",
+            "to": "/research",
+            "all": "Research overview",
+            "columns": [
+              {
+                "title": "Areas",
+                "source": "researchAreas",
+                "links": []
+              },
+              {
+                "title": "Findings",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Research library",
+                    "to": "/research-library"
+                  },
+                  {
+                    "label": "Future vision",
+                    "to": "/future-vision"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Programs",
+            "to": "/programs",
+            "all": "All programs",
+            "columns": [
+              {
+                "title": "Join us",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Startup incubation",
+                    "to": "/programs/startup-incubation"
+                  },
+                  {
+                    "label": "Internships",
+                    "to": "/programs/internship-programs"
+                  },
+                  {
+                    "label": "Innovation hub",
+                    "to": "/programs/innovation-hub"
+                  },
+                  {
+                    "label": "Community programs",
+                    "to": "/programs/community-programs"
+                  }
+                ]
+              },
+              {
+                "title": "Work with us",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Partnerships",
+                    "to": "/partnerships"
+                  },
+                  {
+                    "label": "Events",
+                    "to": "/events"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Company",
+            "to": "/about",
+            "all": "About us",
+            "columns": [
+              {
+                "title": "Who we are",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Team",
+                    "to": "/about#team"
+                  },
+                  {
+                    "label": "Projects",
+                    "to": "/projects"
+                  },
+                  {
+                    "label": "News",
+                    "to": "/newsroom"
+                  }
+                ]
+              },
+              {
+                "title": "Get involved",
+                "source": "links",
+                "links": [
+                  {
+                    "label": "Careers",
+                    "to": "/careers"
+                  },
+                  {
+                    "label": "Contact",
+                    "to": "/contact"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "button": {
+          "label": "Contact us",
+          "to": "/contact"
+        }
+      }
+    },
+    "footer": {
+      "links": {
+        "columns": [
+          {
+            "title": "Learn",
+            "links": [
+              {
+                "label": "Education programs",
+                "to": "/education"
+              },
+              {
+                "label": "Certifications",
+                "to": "/education/certifications"
+              },
+              {
+                "label": "Nepali classes",
+                "to": "/services/nepali-language-classes"
+              },
+              {
+                "label": "Knowledge hub",
+                "to": "/knowledge-hub"
+              },
+              {
+                "label": "Articles",
+                "to": "/blog"
+              }
+            ]
+          },
+          {
+            "title": "Work with us",
+            "links": [
+              {
+                "label": "Services",
+                "to": "/services"
+              },
+              {
+                "label": "Partnerships",
+                "to": "/partnerships"
+              },
+              {
+                "label": "Startup incubation",
+                "to": "/programs/startup-incubation"
+              },
+              {
+                "label": "Careers",
+                "to": "/careers"
+              },
+              {
+                "label": "Events",
+                "to": "/events"
+              }
+            ]
+          },
+          {
+            "title": "About",
+            "links": [
+              {
+                "label": "Our story",
+                "to": "/about"
+              },
+              {
+                "label": "Research",
+                "to": "/research"
+              },
+              {
+                "label": "Research library",
+                "to": "/research-library"
+              },
+              {
+                "label": "Projects",
+                "to": "/projects"
+              },
+              {
+                "label": "News",
+                "to": "/newsroom"
+              }
+            ]
+          }
+        ]
+      },
+      "newsletter": {
+        "title": "Get new articles by email",
+        "placeholder": "you@example.com",
+        "button": "Sign up"
+      }
+    },
+    "colors": {
+      "colors": {
+        "brick": "#b5332a",
+        "pine": "#12595a",
+        "ink": "#0f3538",
+        "marigold": "#ffb224",
+        "sky": "#c4e8f6",
+        "tint": "#eef7fa"
+      }
+    },
+    "labels": {
+      "forms": {
+        "name": "Your name",
+        "email": "Email",
+        "optional": "(optional)",
+        "choose": "Choose one",
+        "sending": "Sending…",
+        "sentTitle": "Thank you. We have your message.",
+        "again": "Send another message",
+        "failed": "Your message was not sent. Please try again, or email [{email}](mailto:{email}).",
+        "talk": "Prefer to talk? Call [{phone}](tel:{phone}) or see our [contact page](/contact)."
+      },
+      "errors": {
+        "name": "Enter your name",
+        "email": "Enter a valid email address",
+        "choose": "Choose an option",
+        "empty": "Fill in this field",
+        "url": "Enter a full link, starting with https://",
+        "message": "Write a few words"
+      },
+      "papers": {
+        "request": "Request a copy",
+        "download": "Download PDF",
+        "send": "Request copy",
+        "sentTitle": "Request received",
+        "sentText": "Thank you. We will email the paper to you. {replyTime}"
+      },
+      "general": {
+        "faqs": "Common questions",
+        "all": "All",
+        "retry": "Try again",
+        "close": "Close",
+        "menu": "Menu"
+      }
+    }
+  },
+  "collections": {
+    "services": [
+      {
+        "slug": "ai-ml-training",
+        "title": "AI and machine learning training",
+        "nepali": "एआई र मेसिन लर्निङ तालिम",
+        "group": "ai",
+        "summary": "Hands-on courses that take you from Python basics to a deployed model.",
+        "intro": "Learn how machine learning works by building with it. The training covers data preparation, classic models, neural networks, language models and deployment. Individuals can join a cohort, and companies can book a version shaped around their own work.",
+        "gets": [
+          "A learning track matched to your starting level and goals",
+          "Guided projects on real problems such as forecasting and text search",
+          "Regular code reviews and mentor sessions",
+          "Cloud GPU access for the exercises that need it",
+          "A certificate when you complete the final project"
+        ],
+        "steps": [
+          {
+            "title": "Check your level",
+            "text": "A short assessment decides where you start and what you can skip."
+          },
+          {
+            "title": "Learn the foundations",
+            "text": "Statistics, linear algebra, data pipelines and classic models."
+          },
+          {
+            "title": "Build and train",
+            "text": "Train predictive models, then fine-tune a transformer."
+          },
+          {
+            "title": "Evaluate",
+            "text": "Use the right metrics to find out whether a model is any good."
+          },
+          {
+            "title": "Deploy",
+            "text": "Package the model with Docker and serve it through FastAPI."
+          }
+        ],
+        "tools": [
+          "Python",
+          "PyTorch",
+          "TensorFlow",
+          "scikit-learn",
+          "Hugging Face",
+          "FastAPI",
+          "Docker"
+        ],
+        "faqs": [
+          {
+            "question": "Do I need experience before I start?",
+            "answer": "Basic Python and school-level algebra and probability help. If you are new to both, we run preparatory modules first."
+          },
+          {
+            "question": "Can I join from outside Nepal?",
+            "answer": "Yes. Live online sessions, lab environments and mentor channels are open to international participants."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "ai-workshops",
+        "title": "AI workshops",
+        "nepali": "एआई कार्यशाला",
+        "group": "ai",
+        "summary": "One-day and multi-day sessions on using generative AI at work.",
+        "intro": "Short, practical workshops for companies, schools and universities. Your team learns to use language models, coding assistants and automation tools on tasks they already do, and leaves with something working.",
+        "gets": [
+          "A program built around your department: HR, marketing, sales or engineering",
+          "Starter templates and API credits for the exercises",
+          "Clear guidance on privacy, security and responsible use",
+          "30 days of follow-up support"
+        ],
+        "steps": [
+          {
+            "title": "Pick the tasks",
+            "text": "We agree which everyday tasks are worth improving."
+          },
+          {
+            "title": "See it done",
+            "text": "Live demonstrations of prompting, APIs and common patterns."
+          },
+          {
+            "title": "Build it",
+            "text": "Teams make an assistant, a searchable knowledge base or an automation."
+          },
+          {
+            "title": "Put it to work",
+            "text": "We leave you with guidelines and templates for daily use."
+          }
+        ],
+        "tools": [
+          "Claude",
+          "OpenAI API",
+          "LangChain",
+          "LlamaIndex",
+          "GitHub Copilot",
+          "Make"
+        ],
+        "faqs": [
+          {
+            "question": "Is it suitable for non-technical staff?",
+            "answer": "Yes. We run separate sessions on prompting, summarizing documents and automating admin work, with no coding."
+          },
+          {
+            "question": "What support do we get afterwards?",
+            "answer": "For 30 days after the workshop your team can send us questions as they put the tools into use."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "ai-consulting",
+        "title": "AI consulting",
+        "nepali": "एआई परामर्श",
+        "group": "ai",
+        "summary": "Independent advice on where AI fits, what it costs and how to build it.",
+        "intro": "We help you decide whether an AI project is worth doing, and how to do it without overspending. That includes choosing models, designing document search and assistants, protecting sensitive records and estimating running costs.",
+        "gets": [
+          "A feasibility study comparing quality against cost",
+          "An architecture for your data, models and caching",
+          "A review of prompts, safety checks and rate limits",
+          "A working proof of concept",
+          "An implementation plan with cloud cost estimates"
+        ],
+        "steps": [
+          {
+            "title": "Understand the work",
+            "text": "We map your systems and find where AI would help."
+          },
+          {
+            "title": "Design",
+            "text": "We choose the models, databases and safeguards."
+          },
+          {
+            "title": "Prototype",
+            "text": "We build a small version with your engineers."
+          },
+          {
+            "title": "Plan the rollout",
+            "text": "You get a written plan with costs and risks."
+          }
+        ],
+        "tools": [
+          "Claude",
+          "OpenAI API",
+          "pgvector",
+          "Qdrant",
+          "LangChain",
+          "FastAPI",
+          "Docker"
+        ],
+        "faqs": [
+          {
+            "question": "Do you build it, or only advise?",
+            "answer": "Either. We can guide your team or take on the development ourselves."
+          },
+          {
+            "question": "How do you charge?",
+            "answer": "By the hour, by the project or as a monthly retainer, depending on what suits the work."
+          }
+        ],
+        "form": "consulting"
+      },
+      {
+        "slug": "web-development",
+        "title": "Web development",
+        "nepali": "वेबसाइट निर्माण",
+        "group": "software",
+        "summary": "Fast, accessible websites and web applications.",
+        "intro": "We design and build company websites, portals and web applications with React and Next.js. Pages load quickly, work on every screen size and are easy for your team to update.",
+        "gets": [
+          "A design made for you, not a stock template",
+          "Responsive pages tested on phones and desktops",
+          "Search-friendly structure and metadata",
+          "A content editor your team can use without writing code",
+          "Automated deployment and monitoring"
+        ],
+        "steps": [
+          {
+            "title": "Plan",
+            "text": "We agree the pages, user journeys and technology."
+          },
+          {
+            "title": "Design",
+            "text": "You see and comment on the interface before we build it."
+          },
+          {
+            "title": "Build",
+            "text": "We develop the pages and connect the data and APIs."
+          },
+          {
+            "title": "Tune",
+            "text": "We test speed, accessibility and search visibility."
+          },
+          {
+            "title": "Launch",
+            "text": "We deploy, monitor and hand over the documentation."
+          }
+        ],
+        "tools": [
+          "React",
+          "Next.js",
+          "Vite",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "PostgreSQL"
+        ],
+        "faqs": [
+          {
+            "question": "Can my team update the site?",
+            "answer": "Yes. We connect a content management system so that you can change pages, news and services yourselves."
+          },
+          {
+            "question": "Do you build for accessibility?",
+            "answer": "Yes. We work to WCAG 2.1 AA: semantic HTML, keyboard navigation and readable contrast."
+          }
+        ],
+        "form": "project"
+      },
+      {
+        "slug": "saas-development",
+        "title": "SaaS development",
+        "nepali": "क्लाउड सफ्टवेयर निर्माण",
+        "group": "software",
+        "summary": "Cloud products with accounts, billing and room to grow.",
+        "intro": "We take subscription software from an idea to a launched product. We scope a small first version, then build the accounts, permissions, billing and dashboards that a cloud product needs.",
+        "gets": [
+          "A first version scoped to what your users need most",
+          "Separate, protected data for each customer",
+          "Subscriptions through Stripe or local payment providers",
+          "Dashboards with charts and CSV or PDF export",
+          "APIs and webhooks for other systems"
+        ],
+        "steps": [
+          {
+            "title": "Scope",
+            "text": "We define the main user journeys and a lean first release."
+          },
+          {
+            "title": "Model the data",
+            "text": "We design the database and how customers are kept apart."
+          },
+          {
+            "title": "Accounts and billing",
+            "text": "Sign-in, roles, plans and payments."
+          },
+          {
+            "title": "Build the product",
+            "text": "Features, background jobs and reporting."
+          },
+          {
+            "title": "Launch",
+            "text": "Automated deployment to your cloud provider."
+          }
+        ],
+        "tools": [
+          "React",
+          "FastAPI",
+          "Go",
+          "PostgreSQL",
+          "Redis",
+          "Stripe",
+          "Docker",
+          "AWS"
+        ],
+        "faqs": [
+          {
+            "question": "How do you protect customer data?",
+            "answer": "We use encrypted connections, row-level database security, encrypted sensitive fields and regular dependency checks."
+          },
+          {
+            "question": "Can you move our desktop software to the cloud?",
+            "answer": "Yes. We usually do it in stages so that your current users can keep working."
+          }
+        ],
+        "form": "project"
+      },
+      {
+        "slug": "mobile-app-development",
+        "title": "Mobile app development",
+        "nepali": "मोबाइल एप निर्माण",
+        "group": "software",
+        "summary": "iOS and Android apps that keep working on a weak connection.",
+        "intro": "We build mobile apps with React Native or Flutter, and native Swift or Kotlin where a project needs it. Many users in Nepal are on slow or unstable connections, so we plan for offline use from the start.",
+        "gets": [
+          "One codebase for iOS and Android where possible",
+          "Offline storage that syncs when the connection returns",
+          "Push notifications and biometric sign-in",
+          "Several languages, including Nepali",
+          "App Store and Google Play submission"
+        ],
+        "steps": [
+          {
+            "title": "Prototype",
+            "text": "A clickable version to test the main screens."
+          },
+          {
+            "title": "Connect",
+            "text": "We link the app to your backend."
+          },
+          {
+            "title": "Work offline",
+            "text": "We add local storage and syncing."
+          },
+          {
+            "title": "Test and release",
+            "text": "Test builds go to real users before the store release."
+          }
+        ],
+        "tools": [
+          "React Native",
+          "Flutter",
+          "TypeScript",
+          "SQLite",
+          "Firebase",
+          "Swift",
+          "Kotlin"
+        ],
+        "faqs": [
+          {
+            "question": "Do you handle store publishing?",
+            "answer": "Yes, including listings, privacy forms and responses to the review team."
+          },
+          {
+            "question": "Can the app use our existing backend?",
+            "answer": "Yes. We connect it through a secure API."
+          }
+        ],
+        "form": "project"
+      },
+      {
+        "slug": "it-consultancy",
+        "title": "IT consultancy",
+        "nepali": "सूचना प्रविधि परामर्श",
+        "group": "software",
+        "summary": "A second opinion on your systems, security and cloud bill.",
+        "intro": "Choosing the wrong technology is expensive to undo. We review what you have, point out the risks and recommend what to change first. Our advice is not tied to any vendor.",
+        "gets": [
+          "A review of performance, security and cloud spending",
+          "A report written for both managers and developers",
+          "Recommendations in order of priority, with estimated costs",
+          "Help choosing vendors or guiding your team"
+        ],
+        "steps": [
+          {
+            "title": "Talk",
+            "text": "We learn your goals and where the current setup hurts."
+          },
+          {
+            "title": "Inspect",
+            "text": "We review code, databases, APIs and servers."
+          },
+          {
+            "title": "Report",
+            "text": "You get clear findings and options."
+          },
+          {
+            "title": "Follow through",
+            "text": "We support your team while the changes are made."
+          }
+        ],
+        "tools": [
+          "AWS",
+          "Azure",
+          "Google Cloud",
+          "PostgreSQL",
+          "Redis",
+          "Kubernetes"
+        ],
+        "faqs": [
+          {
+            "question": "Can you also carry out the changes?",
+            "answer": "Yes. We can do the work, or support the team or vendor who does."
+          },
+          {
+            "question": "What kind of agreement do you use?",
+            "answer": "A fixed project, a block of hours or a monthly retainer."
+          }
+        ],
+        "form": "consulting"
+      },
+      {
+        "slug": "support-maintenance",
+        "title": "Support and maintenance",
+        "nepali": "सहयोग र मर्मतसम्भार",
+        "group": "software",
+        "summary": "Updates, backups, monitoring and fixes for software you already run.",
+        "intro": "Software needs care after launch. We watch your systems, apply updates, keep tested backups and fix problems, whether or not we built the original.",
+        "gets": [
+          "Uptime monitoring with alerts to our developers",
+          "Automatic off-site backups, with restores tested",
+          "Security patches for packages and servers",
+          "Bug fixes and small content changes",
+          "A monthly report of what was done"
+        ],
+        "steps": [
+          {
+            "title": "Connect",
+            "text": "We set up monitoring, backups and error tracking."
+          },
+          {
+            "title": "Schedule",
+            "text": "Updates and security checks run on an agreed calendar."
+          },
+          {
+            "title": "Respond",
+            "text": "You send requests and we fix problems as they appear."
+          },
+          {
+            "title": "Review",
+            "text": "Each month we report and plan the next improvements."
+          }
+        ],
+        "tools": [
+          "GitHub Actions",
+          "Sentry",
+          "New Relic",
+          "Cloudflare",
+          "AWS Backup"
+        ],
+        "faqs": [
+          {
+            "question": "How quickly do you respond?",
+            "answer": "Response times are written into your support plan, with faster targets for outages than for routine requests."
+          },
+          {
+            "question": "Do unused hours roll over?",
+            "answer": "Not on a standard monthly plan. If your needs vary, a block of hours works better."
+          }
+        ],
+        "form": "consulting"
+      },
+      {
+        "slug": "corporate-training",
+        "title": "Corporate training",
+        "nepali": "संस्थागत तालिम",
+        "group": "education",
+        "summary": "Cloud, DevOps and engineering skills for the team you already have.",
+        "intro": "We train software engineers, managers and system administrators in the practices they need next: automated deployment, cloud architecture, API design, testing and database work. Sessions run at your office or online.",
+        "gets": [
+          "A skills review before we plan anything",
+          "Labs that mirror your own setup",
+          "Trainers who work as engineers",
+          "Reference code, templates and checklists to keep",
+          "A practical assessment and certificate"
+        ],
+        "steps": [
+          {
+            "title": "Find the gaps",
+            "text": "We look at your stack and talk to the team."
+          },
+          {
+            "title": "Design the course",
+            "text": "We choose modules for your tools and goals."
+          },
+          {
+            "title": "Train",
+            "text": "Live sessions, code reviews and simulated outages."
+          },
+          {
+            "title": "Assess",
+            "text": "Practical labs show what the team can now do."
+          }
+        ],
+        "tools": [
+          "AWS",
+          "Docker",
+          "Kubernetes",
+          "Terraform",
+          "GitHub Actions",
+          "Jira"
+        ],
+        "faqs": [
+          {
+            "question": "Can you use our own codebase?",
+            "answer": "Yes, under a non-disclosure agreement. It makes the labs far more useful."
+          },
+          {
+            "question": "How large can a group be?",
+            "answer": "We usually teach groups of five or more, and split larger departments into cohorts."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "educational-consulting",
+        "title": "Educational consulting",
+        "nepali": "शैक्षिक परामर्श",
+        "group": "education",
+        "summary": "Curriculum, digital classrooms and AI policy for schools and colleges.",
+        "intro": "We work with schools, colleges and universities to update what they teach and how they teach it. That can mean a new data science elective, a learning management system or a sensible policy on student use of AI.",
+        "gets": [
+          "Syllabus design with programming, AI and project work",
+          "Help choosing and setting up a learning platform",
+          "Training for teachers and administrators",
+          "Written guidelines on using AI in class and in assessment"
+        ],
+        "steps": [
+          {
+            "title": "Review",
+            "text": "We look at the current courses, tools and assessment."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree what to change, and in what order."
+          },
+          {
+            "title": "Prepare staff",
+            "text": "Workshops for teachers and administrators."
+          },
+          {
+            "title": "Introduce",
+            "text": "We stay involved while new modules are taught and adjusted."
+          }
+        ],
+        "tools": [
+          "Moodle",
+          "Canvas",
+          "Google Classroom"
+        ],
+        "faqs": [
+          {
+            "question": "Can you build an online course platform for us?",
+            "answer": "Yes. We can advise on the design and also develop the platform."
+          },
+          {
+            "question": "Will the new courses fit our accreditation rules?",
+            "answer": "We design within your university or board requirements and help you prepare the approval documents."
+          }
+        ],
+        "form": "consulting"
+      },
+      {
+        "slug": "nepali-language-classes",
+        "title": "Nepali language classes",
+        "nepali": "नेपाली भाषा कक्षा",
+        "group": "education",
+        "summary": "Conversation, Devanagari and culture for people living in Nepal.",
+        "intro": "Classes for expatriates, diplomats, researchers and NGO staff, taught by native speakers. You learn to hold everyday conversations, read Devanagari and understand the customs behind the language.",
+        "gets": [
+          "One-to-one lessons or a small group",
+          "Lessons themed around your work, such as research, health or administration",
+          "Workbooks and audio to practice with",
+          "Classes in Kathmandu or online",
+          "A certificate of the level you reach"
+        ],
+        "steps": [
+          {
+            "title": "Placement",
+            "text": "A short conversation finds your level and goals."
+          },
+          {
+            "title": "Speak",
+            "text": "Sounds, greetings, essential verbs and daily situations."
+          },
+          {
+            "title": "Read and write",
+            "text": "Devanagari letters and sentence structure."
+          },
+          {
+            "title": "Use it",
+            "text": "Practice in markets, offices and real conversations."
+          }
+        ],
+        "tools": [],
+        "faqs": [
+          {
+            "question": "How long until I can hold a conversation?",
+            "answer": "It varies. Many learners manage simple conversations after 40 to 60 hours of lessons with daily practice."
+          },
+          {
+            "question": "Do you give certificates?",
+            "answer": "Yes. The certificate states your hours of instruction and the level you completed."
+          }
+        ],
+        "form": "language"
+      },
+      {
+        "slug": "digital-marketing",
+        "title": "Digital marketing",
+        "nepali": "डिजिटल मार्केटिङ",
+        "group": "marketing",
+        "summary": "Search and social campaigns you can trace to results.",
+        "intro": "We plan and run campaigns on Google and Meta, write the ads and emails, and build the landing pages behind them. Tracking is set up first, so you can see what each rupee or dollar brought in.",
+        "gets": [
+          "Audience and competitor research",
+          "Ads, landing pages and email sequences",
+          "Conversion tracking with Google Analytics 4",
+          "A monthly report on cost per lead and per customer"
+        ],
+        "steps": [
+          {
+            "title": "Know the audience",
+            "text": "Who they are, what they search for and who else they see."
+          },
+          {
+            "title": "Build the path",
+            "text": "Landing pages, forms and follow-up emails."
+          },
+          {
+            "title": "Launch",
+            "text": "Campaigns go live with tracking in place."
+          },
+          {
+            "title": "Improve",
+            "text": "We test wording, images and bids, and keep what works."
+          }
+        ],
+        "tools": [
+          "Google Ads",
+          "Meta Business Suite",
+          "Google Analytics 4",
+          "HubSpot",
+          "Mailchimp"
+        ],
+        "faqs": [
+          {
+            "question": "How soon will we see results?",
+            "answer": "Ads can bring visitors within days. Expect a few weeks of testing before costs settle."
+          },
+          {
+            "question": "Who pays for the ads?",
+            "answer": "Ad spend is billed straight to your own account. Our management fee is separate."
+          }
+        ],
+        "form": "project"
+      },
+      {
+        "slug": "seo-services",
+        "title": "SEO services",
+        "nepali": "एसईओ सेवा",
+        "group": "marketing",
+        "summary": "Technical fixes and useful content that help people find you in search.",
+        "intro": "We find what is holding your site back in search and fix it. The work covers page speed, structure, keywords and content. Nobody can promise a first-place ranking, but we can show you steady, measured progress.",
+        "gets": [
+          "A technical audit, with the fixes carried out by our developers",
+          "Keyword research matched to what your customers want",
+          "Improved titles, headings and descriptions",
+          "Structured data where it helps",
+          "Regular reports on rankings and traffic"
+        ],
+        "steps": [
+          {
+            "title": "Audit",
+            "text": "Crawl errors, speed, broken links and layout problems."
+          },
+          {
+            "title": "Research",
+            "text": "The searches worth competing for."
+          },
+          {
+            "title": "Improve pages",
+            "text": "Titles, headings, links and images."
+          },
+          {
+            "title": "Publish",
+            "text": "Useful articles that earn links on their own merit."
+          }
+        ],
+        "tools": [
+          "Google Search Console",
+          "Lighthouse",
+          "Ahrefs",
+          "Semrush",
+          "Screaming Frog"
+        ],
+        "faqs": [
+          {
+            "question": "How long does SEO take?",
+            "answer": "Usually three to six months before you see a clear change."
+          },
+          {
+            "question": "Do you make the technical changes yourselves?",
+            "answer": "Yes. Our developers apply the fixes instead of leaving you with a list."
+          }
+        ],
+        "form": "project"
+      }
+    ],
+    "serviceGroups": [
+      {
+        "slug": "ai",
+        "title": "Artificial intelligence",
+        "text": "Training, workshops and advice for people and teams who want to use AI properly."
+      },
+      {
+        "slug": "software",
+        "title": "Software",
+        "text": "Websites, cloud products and mobile apps, designed, built and looked after."
+      },
+      {
+        "slug": "education",
+        "title": "Education and language",
+        "text": "Skills for teams, help for institutions, and Nepali classes for newcomers."
+      },
+      {
+        "slug": "marketing",
+        "title": "Marketing",
+        "text": "Getting the right people to find you, and measuring whether it worked."
+      }
+    ],
+    "education": [
+      {
+        "slug": "ai-learning-programs",
+        "title": "AI learning programs",
+        "nepali": "एआई सिकाइ कार्यक्रम",
+        "summary": "A full path from Python to building with language models.",
+        "intro": "For students and engineers who want to work in AI. You start with data and Python, move through classic machine learning and neural networks, and finish by building an application on a language model.",
+        "length": "12 weeks, or self-paced with weekly mentor check-ins",
+        "curriculum": [
+          {
+            "title": "Data foundations and Python",
+            "topics": [
+              "Python for data science",
+              "NumPy, Pandas and Matplotlib",
+              "SQL and vector data"
+            ]
+          },
+          {
+            "title": "Core machine learning",
+            "topics": [
+              "Linear and logistic regression",
+              "Decision trees and random forests",
+              "Feature engineering and cross-validation"
+            ]
+          },
+          {
+            "title": "Neural networks",
+            "topics": [
+              "Multi-layer perceptrons",
+              "How backpropagation works",
+              "CNNs and sequence models"
+            ]
+          },
+          {
+            "title": "Generative AI",
+            "topics": [
+              "Transformer architecture",
+              "Prompt design",
+              "Retrieval-augmented generation (RAG)"
+            ]
+          }
+        ],
+        "audience": [
+          "Computer science students",
+          "Software engineers moving into machine learning",
+          "Data analysts who want to build predictive systems"
+        ],
+        "certificate": "Certified AI Systems Engineer (CAISE)",
+        "certificateText": "For completing the course and deploying your own machine learning application.",
+        "careers": [
+          "Machine learning engineer",
+          "Data scientist",
+          "AI solutions architect"
+        ],
+        "faqs": [
+          {
+            "question": "Is there a final project?",
+            "answer": "Yes. You build, document and deploy a machine learning application of your own."
+          },
+          {
+            "question": "Can I study at my own pace?",
+            "answer": "Yes. Choose the 12-week cohort or a self-paced plan with a weekly mentor check-in."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "workshops",
+        "title": "Workshops",
+        "nepali": "कार्यशाला",
+        "summary": "Short sessions on one tool or workflow at a time.",
+        "intro": "Workshops are for people who want a skill they can use this week. You bring a laptop, work through real tasks and leave with code or templates you can reuse.",
+        "length": "One to three sessions",
+        "curriculum": [
+          {
+            "title": "Prompting and language model APIs",
+            "topics": [
+              "Prompt patterns that hold up",
+              "Settings such as temperature",
+              "Rate limits and structured responses"
+            ]
+          },
+          {
+            "title": "Coding with AI assistants",
+            "topics": [
+              "Setting up GitHub Copilot",
+              "Generating and explaining code",
+              "Refactoring and writing tests"
+            ]
+          },
+          {
+            "title": "Low-code automation",
+            "topics": [
+              "Connecting models through Make or Zapier",
+              "Building a simple chatbot",
+              "Searching your own documents"
+            ]
+          }
+        ],
+        "audience": [
+          "Managers and office teams automating routine tasks",
+          "Developers who want to work faster",
+          "Teachers bringing AI tools into class"
+        ],
+        "certificate": "Generative AI Specialist Certificate",
+        "certificateText": "For completing all three sessions and their exercises. Valid for two years, because the tools change quickly.",
+        "careers": [
+          "Automation analyst",
+          "AI integration specialist",
+          "Productivity consultant"
+        ],
+        "faqs": [
+          {
+            "question": "Are sessions recorded?",
+            "answer": "Online sessions are. Participants also keep the starter code and templates."
+          },
+          {
+            "question": "Can you run one just for our company?",
+            "answer": "Yes. See AI workshops under Services for private sessions."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "certifications",
+        "title": "Certifications",
+        "nepali": "प्रमाणपत्र",
+        "summary": "Practical exams that prove you can build, not just recall.",
+        "intro": "Each certification is a practical exam. You build a working system and fix faults in code against the clock, and experienced engineers review the result.",
+        "length": "Three timed exams",
+        "curriculum": [
+          {
+            "title": "System design",
+            "topics": [
+              "API design",
+              "Efficient data models",
+              "Database optimization"
+            ]
+          },
+          {
+            "title": "Coding and debugging",
+            "topics": [
+              "Fixing security alerts",
+              "Refactoring older code",
+              "Writing tests"
+            ]
+          },
+          {
+            "title": "Cloud deployment",
+            "topics": [
+              "Docker",
+              "Automated build and release",
+              "Uptime monitoring"
+            ]
+          }
+        ],
+        "audience": [
+          "Self-taught developers who want proof of their skills",
+          "Graduates applying for a first role",
+          "Companies setting a technical benchmark"
+        ],
+        "certificate": "A and I Pathshala technical certificate",
+        "certificateText": "Names the exams you passed. Employers can contact us to confirm it.",
+        "careers": [
+          "Web developer",
+          "DevOps specialist",
+          "Data engineer"
+        ],
+        "faqs": [
+          {
+            "question": "What if I fail?",
+            "answer": "You get feedback and can retake the exam after 14 days."
+          },
+          {
+            "question": "How are exams supervised?",
+            "answer": "Online, by webcam and screen sharing, with a plagiarism check on the code."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "professional-training",
+        "title": "Professional training",
+        "nepali": "व्यावसायिक तालिम",
+        "summary": "For working developers aiming at senior and specialist roles.",
+        "intro": "Evening and weekend courses for developers with some experience. The focus is on what senior engineers are trusted with: architecture, cloud infrastructure, security and databases under load.",
+        "length": "Evenings and weekends",
+        "curriculum": [
+          {
+            "title": "Services and APIs",
+            "topics": [
+              "Microservices with FastAPI and Go",
+              "GraphQL and REST",
+              "Message queues"
+            ]
+          },
+          {
+            "title": "Cloud and DevOps",
+            "topics": [
+              "Docker and Kubernetes",
+              "Infrastructure as code with Terraform",
+              "GitHub Actions"
+            ]
+          },
+          {
+            "title": "Databases at scale",
+            "topics": [
+              "PostgreSQL tuning",
+              "Caching with Redis",
+              "Concurrent transactions"
+            ]
+          }
+        ],
+        "audience": [
+          "Junior and mid-level developers",
+          "System administrators moving into DevOps",
+          "Database administrators"
+        ],
+        "certificate": "Certified Systems Architect (CSA)",
+        "certificateText": "For designing, building and running a secure multi-service system.",
+        "careers": [
+          "Senior software engineer",
+          "DevOps engineer",
+          "Cloud infrastructure specialist"
+        ],
+        "faqs": [
+          {
+            "question": "Can I take this alongside a job?",
+            "answer": "Yes. Classes run in the evenings and at weekends."
+          },
+          {
+            "question": "Do you help with finding work?",
+            "answer": "We help with interview practice and portfolio reviews, and introduce graduates to companies we know."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "student-programs",
+        "title": "Student programs",
+        "nepali": "विद्यार्थी कार्यक्रम",
+        "summary": "Team projects and mentoring for college and university students.",
+        "intro": "Coursework rarely shows you how software is made in a team. Here you join a small group, choose a product, share the work through Git and present it at the end.",
+        "length": "Three phases",
+        "curriculum": [
+          {
+            "title": "Tools and teamwork",
+            "topics": [
+              "Git branches and pull requests",
+              "Agile roles and meetings",
+              "Giving and taking code review"
+            ]
+          },
+          {
+            "title": "Build together",
+            "topics": [
+              "Choosing a product idea",
+              "Planning the database and API",
+              "Building the front and back end"
+            ]
+          },
+          {
+            "title": "Launch and present",
+            "topics": [
+              "Writing documentation",
+              "Hosting your project",
+              "Presenting it in public"
+            ]
+          }
+        ],
+        "audience": [
+          "IT, computer science and engineering students",
+          "Graduates who need project experience",
+          "Anyone looking for a community and a mentor"
+        ],
+        "certificate": "Junior Developer Portfolio Certificate",
+        "certificateText": "For completing a team project and presenting it.",
+        "careers": [
+          "Junior frontend developer",
+          "Junior backend developer",
+          "QA analyst"
+        ],
+        "faqs": [
+          {
+            "question": "Can this count toward my degree?",
+            "answer": "That is up to your college. We can give your department the syllabus and progress reports it needs to decide."
+          },
+          {
+            "question": "What does it cost?",
+            "answer": "Contact us for current fees. Student discounts and merit-based sponsorships are available."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "research-programs",
+        "title": "Research programs",
+        "nepali": "अनुसन्धान कार्यक्रम",
+        "summary": "Supervised research in language technology and secure systems.",
+        "intro": "Work with our research team on a question of your own or one of ours. Topics include Nepali and Sanskrit language processing, machine translation and privacy-preserving credentials.",
+        "length": "Set by your project",
+        "curriculum": [
+          {
+            "title": "Question and literature",
+            "topics": [
+              "Framing a research question",
+              "Reading existing papers critically",
+              "Choosing a method"
+            ]
+          },
+          {
+            "title": "Experiment",
+            "topics": [
+              "Building a dataset",
+              "Setting up training runs",
+              "Evaluating results honestly"
+            ]
+          },
+          {
+            "title": "Writing",
+            "topics": [
+              "Drafting an abstract",
+              "Figures and tables",
+              "Describing your method"
+            ]
+          }
+        ],
+        "audience": [
+          "Postgraduate students in computer science or linguistics",
+          "Academics who need computing resources",
+          "Developers who want to contribute to papers"
+        ],
+        "certificate": "Research Fellow Credential",
+        "certificateText": "For completing a supervised study or releasing a dataset.",
+        "careers": [
+          "Research scientist",
+          "Computational linguist",
+          "AI policy analyst"
+        ],
+        "faqs": [
+          {
+            "question": "Do you provide computing hardware?",
+            "answer": "Approved proposals get time on our GPU servers."
+          },
+          {
+            "question": "Will my work be published?",
+            "answer": "We help you prepare papers for suitable journals and conferences. Acceptance is their decision."
+          }
+        ],
+        "form": "program"
+      },
+      {
+        "slug": "career-development",
+        "title": "Career development",
+        "nepali": "वृत्ति विकास",
+        "summary": "Portfolios, interviews and freelance work, step by step.",
+        "intro": "Good developers still lose out on work because of a thin portfolio or a poor interview. This program helps you present what you can do, to employers in Nepal and to clients abroad.",
+        "length": "Three steps, taken in any order",
+        "curriculum": [
+          {
+            "title": "Portfolio",
+            "topics": [
+              "Choosing projects to show",
+              "Writing a clear README",
+              "Hosting live demos"
+            ]
+          },
+          {
+            "title": "Interviews",
+            "topics": [
+              "Coding challenges",
+              "System design questions",
+              "Talking about your experience"
+            ]
+          },
+          {
+            "title": "International contracts",
+            "topics": [
+              "Setting up a freelance profile",
+              "Negotiating terms",
+              "Working with remote clients"
+            ]
+          }
+        ],
+        "audience": [
+          "Developers applying for new roles",
+          "Freelancers looking for international clients",
+          "Professionals updating an old resume"
+        ],
+        "certificate": "Job Readiness Verification",
+        "certificateText": "For passing our mock coding, design and communication interviews.",
+        "careers": [
+          "Remote software consultant",
+          "Contract developer",
+          "Technical team lead"
+        ],
+        "faqs": [
+          {
+            "question": "Do you offer mock interviews?",
+            "answer": "Yes. You practice live with an experienced engineer and get detailed feedback."
+          },
+          {
+            "question": "How do you help freelancers?",
+            "answer": "We cover profiles, proposals, pricing and clear communication with clients."
+          }
+        ],
+        "form": "program"
+      }
+    ],
+    "learningPaths": [
+      {
+        "title": "Software and web foundations",
+        "text": "Start here if you are new to programming.",
+        "steps": [
+          {
+            "title": "Python",
+            "text": "Variables, loops, functions, lists and simple algorithms."
+          },
+          {
+            "title": "Git",
+            "text": "Branches, repositories and pull requests."
+          },
+          {
+            "title": "Web basics",
+            "text": "HTML, CSS and a first look at JavaScript."
+          },
+          {
+            "title": "React and Next.js",
+            "text": "Components, state, routing and loading data."
+          }
+        ]
+      },
+      {
+        "title": "AI engineering and cryptography",
+        "text": "For developers who are comfortable with Python and APIs.",
+        "steps": [
+          {
+            "title": "Vector databases",
+            "text": "Embeddings, similarity and search with pgvector."
+          },
+          {
+            "title": "Retrieval-augmented generation",
+            "text": "Splitting documents, finding the right passage and answering from it."
+          },
+          {
+            "title": "Fine-tuning with QLoRA",
+            "text": "Preparing data and training small adapter layers."
+          },
+          {
+            "title": "Zero-knowledge proofs",
+            "text": "Writing Circom circuits and checking proofs."
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Fine-tuning",
+        "full": "",
+        "definition": "Training an existing model a little further on your own examples, so it does one job better.",
+        "category": "AI"
+      },
+      {
+        "term": "pgvector",
+        "full": "",
+        "definition": "A PostgreSQL extension that stores embeddings and searches them inside an ordinary database.",
+        "category": "Databases"
+      },
+      {
+        "term": "QLoRA",
+        "full": "Quantized Low-Rank Adaptation",
+        "definition": "A way to fine-tune a large model on modest hardware. The model is loaded in 4-bit precision and only small adapter layers are trained.",
+        "category": "AI"
+      },
+      {
+        "term": "RAG",
+        "full": "Retrieval-Augmented Generation",
+        "definition": "The model looks up relevant documents before it answers, so that the answer rests on real sources and is less likely to be made up.",
+        "category": "AI"
+      },
+      {
+        "term": "SSR",
+        "full": "Server-Side Rendering",
+        "definition": "The server builds the page before sending it, so that visitors and search engines receive finished HTML.",
+        "category": "Web"
+      },
+      {
+        "term": "Tokenizer",
+        "full": "",
+        "definition": "The part of a language model that splits text into pieces. Poor splitting is a common reason models struggle with Nepali and Sanskrit.",
+        "category": "Language"
+      },
+      {
+        "term": "Vector database",
+        "full": "",
+        "definition": "A database that finds items by meaning instead of exact words.",
+        "category": "Databases"
+      },
+      {
+        "term": "zk-SNARK",
+        "full": "Zero-Knowledge Succinct Non-Interactive Argument of Knowledge",
+        "definition": "A short proof that something is true, which reveals nothing else about it.",
+        "category": "Cryptography"
+      }
+    ],
+    "tools": [
+      {
+        "title": "AI and language",
+        "tools": [
+          "PyTorch",
+          "Hugging Face Transformers",
+          "LangChain",
+          "LlamaIndex",
+          "TensorFlow"
+        ]
+      },
+      {
+        "title": "Databases",
+        "tools": [
+          "PostgreSQL with pgvector",
+          "Redis",
+          "Qdrant",
+          "Pinecone",
+          "SQLite"
+        ]
+      },
+      {
+        "title": "Web and backend",
+        "tools": [
+          "FastAPI",
+          "Next.js",
+          "Vite",
+          "Docker",
+          "Kubernetes"
+        ]
+      }
+    ],
+    "researchAreas": [
+      {
+        "slug": "ai-research",
+        "title": "Language and AI",
+        "nepali": "भाषा र एआई",
+        "summary": "Teaching machines to handle Nepali and Sanskrit.",
+        "intro": "Most language models are trained on English and a handful of other languages. Nepali and Sanskrit build long words from many small parts, which general-purpose tools often split in the wrong places. We work on tokenizers, datasets and fine-tuned models that respect how these languages work.",
+        "projects": [
+          {
+            "title": "Sanskrit tokenizer",
+            "text": "Uses the rules of classical grammar to split words into roots and endings.",
+            "status": "In development"
+          },
+          {
+            "title": "Nepali language model",
+            "text": "Fine-tuning open models to improve grammar and context in Nepali.",
+            "status": "Preparing the dataset"
+          }
+        ],
+        "papers": [
+          "sanskrit-parsers-llm",
+          "qlora-nepali-llama",
+          "metadata-palm-leaf"
+        ],
+        "faqs": [
+          {
+            "question": "Will the code be public?",
+            "answer": "That is our aim. We plan to release the tokenizer and datasets under open licenses when they are ready."
+          },
+          {
+            "question": "Can postgraduate students take part?",
+            "answer": "Yes. See our research programs, or write to us with your proposal."
+          }
+        ],
+        "form": "research"
+      },
+      {
+        "slug": "blockchain-research",
+        "title": "Blockchain and digital identity",
+        "nepali": "ब्लकचेन र डिजिटल पहिचान",
+        "summary": "Proving a qualification is real without exposing private data.",
+        "intro": "Paper certificates are easy to forge and slow to check. We study how zero-knowledge proofs could let a graduate prove they hold a qualification without showing their transcript or personal details.",
+        "projects": [
+          {
+            "title": "Student credential registry",
+            "text": "A prototype for checking academic certificates without calling the university.",
+            "status": "Prototype"
+          },
+          {
+            "title": "Private auditing",
+            "text": "Verifying transactions without revealing user data.",
+            "status": "Planning"
+          },
+          {
+            "title": "Smart contract scanner",
+            "text": "A tool that checks Rust contracts for common security faults.",
+            "status": "In development"
+          }
+        ],
+        "papers": [
+          "decentralized-zk-credentials"
+        ],
+        "faqs": [
+          {
+            "question": "Which networks do you work with?",
+            "answer": "Mainly Ethereum-compatible networks and Solana."
+          },
+          {
+            "question": "Is the credential registry in use?",
+            "answer": "Not yet. It is a research prototype."
+          }
+        ],
+        "form": "research"
+      },
+      {
+        "slug": "digital-transformation-research",
+        "title": "Digital transformation",
+        "nepali": "डिजिटल रूपान्तरण",
+        "summary": "What happens when an office moves from paper to software.",
+        "intro": "New systems often fail because of habits and incentives, not code. We study how public offices, schools and companies adopt digital tools, where they get stuck and what helps.",
+        "projects": [
+          {
+            "title": "Digital adoption in public services",
+            "text": "How municipal offices adapt to digital systems.",
+            "status": "Field study"
+          },
+          {
+            "title": "AI tools in software teams",
+            "text": "What slows teams down when they add AI coding assistants.",
+            "status": "Completed"
+          }
+        ],
+        "papers": [],
+        "faqs": [
+          {
+            "question": "Can we commission a study?",
+            "answer": "Yes. We carry out workplace studies under a non-disclosure agreement."
+          },
+          {
+            "question": "Do you study remote work?",
+            "answer": "Yes, including how distributed teams share knowledge."
+          }
+        ],
+        "form": "research"
+      }
+    ],
+    "papers": [
+      {
+        "slug": "sanskrit-parsers-llm",
+        "title": "Sanskrit grammar parsers as a rule-based semantic layer in translation models",
+        "authors": "S. Regmi, Y. Adhikari",
+        "year": "2025",
+        "category": "Language and AI",
+        "abstract": "Looks at whether rules from Panini’s Ashtadhyayi, added to a neural translation model, can reduce grammatical errors in Sanskrit-to-English translation.",
+        "file": null
+      },
+      {
+        "slug": "decentralized-zk-credentials",
+        "title": "Verifying academic credentials with zk-SNARKs on public ledgers",
+        "authors": "B. Devkota, S. Regmi",
+        "year": "2024",
+        "category": "Cryptography",
+        "abstract": "Proposes a way for students to prove their transcripts and graduation without revealing personal details to the institution that checks them.",
+        "file": null
+      },
+      {
+        "slug": "qlora-nepali-llama",
+        "title": "QLoRA training on low-resource languages: a Nepali Llama case study",
+        "authors": "Y. Adhikari, B. Devkota",
+        "year": "2024",
+        "category": "Language and AI",
+        "abstract": "Records memory use and tuning choices when fine-tuning a Llama 3 adapter on Nepali conversational data with modest hardware.",
+        "file": null
+      },
+      {
+        "slug": "metadata-palm-leaf",
+        "title": "Structured metadata for digitizing palm-leaf manuscripts",
+        "authors": "S. Regmi, L. Shrestha",
+        "year": "2023",
+        "category": "Digital humanities",
+        "abstract": "Introduces a set of metadata fields for scanned palm-leaf manuscripts, designed to work with RDF and search indexing.",
+        "file": null
+      }
+    ],
+    "labs": [
+      {
+        "title": "Computational Linguistics Lab",
+        "text": "Grammar rules, word analysis and language models for Sanskrit and South Asian languages.",
+        "lead": "Shiva Regmi"
+      },
+      {
+        "title": "Decentralized Systems and Cryptography Lab",
+        "text": "Private, verifiable credentials built on zero-knowledge proofs.",
+        "lead": "Biraj Devkota"
+      },
+      {
+        "title": "Future Systems Lab",
+        "text": "Training and running models on limited hardware, including phones.",
+        "lead": "Yujan Adhikari"
+      }
+    ],
+    "forecasts": [
+      {
+        "title": "More AI will run locally",
+        "when": "2027–2028",
+        "text": "Smaller models are getting good enough for everyday business tasks. We expect many organizations to run them on their own computers, which keeps data private and costs predictable.",
+        "skills": "Quantization, ONNX and running models on small GPUs"
+      },
+      {
+        "title": "Credentials will be checked, not trusted",
+        "when": "2028–2029",
+        "text": "Employers will be able to confirm a qualification in seconds, without seeing anything else about the person. The mathematics exists today. Agreeing on standards is the slow part.",
+        "skills": "Zero-knowledge proofs, Rust and Circom"
+      },
+      {
+        "title": "Grammar will return to translation",
+        "when": "2029–2030",
+        "text": "For languages with little training data, written grammar rules can catch mistakes that a neural model misses. We think combining the two is the best route for Nepali, Sanskrit and their neighbors.",
+        "skills": "Parsing, computational linguistics and model evaluation"
+      }
+    ],
+    "programs": [
+      {
+        "slug": "startup-incubation",
+        "title": "Startup incubation",
+        "nepali": "स्टार्टअप इन्क्युबेसन",
+        "group": "join",
+        "summary": "Engineering help and computing time for early-stage startups.",
+        "intro": "We help founders get from an idea to a product people can use. Startups in the program work with our engineers, get time on our GPU servers and present the result to partners and investors.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Engineering",
+            "text": "Our engineers help you plan and build the first version."
+          },
+          {
+            "title": "Computing",
+            "text": "AI startups can train and test models on our GPU servers."
+          },
+          {
+            "title": "Advice",
+            "text": "Product, architecture and business guidance while you build."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Pitch",
+            "text": "Send your deck, your market and a few lines about the team."
+          },
+          {
+            "title": "Scope",
+            "text": "We agree what to build and what you need from us."
+          },
+          {
+            "title": "Build",
+            "text": "You develop and test the first version with real users."
+          },
+          {
+            "title": "Demo day",
+            "text": "You present the product to partners and investors."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Do you take equity?",
+            "answer": "Not always. Terms depend on the support you need, and we agree them in writing before you start."
+          },
+          {
+            "question": "Which startups do you accept?",
+            "answer": "Software startups, mainly in AI, education and cloud products."
+          }
+        ],
+        "formTitle": "Apply",
+        "form": "startup"
+      },
+      {
+        "slug": "internship-programs",
+        "title": "Internships",
+        "nepali": "इन्टर्नसिप",
+        "group": "join",
+        "summary": "12 weeks on real projects with a mentor.",
+        "intro": "Interns join a project team, take on real tasks and have their code reviewed by senior developers. It is open to students and recent graduates.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Web development",
+            "text": "Build and test React interfaces and FastAPI or Node.js endpoints."
+          },
+          {
+            "title": "AI engineering",
+            "text": "Prepare data, fine-tune models and build search features."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Apply",
+            "text": "Send code samples and complete a short programming test."
+          },
+          {
+            "title": "Set up",
+            "text": "Meet your mentor and get access to the code."
+          },
+          {
+            "title": "Work",
+            "text": "Pick up tasks, fix bugs and open pull requests."
+          },
+          {
+            "title": "Review",
+            "text": "Present your work and receive a reference letter."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Are internships paid?",
+            "answer": "Full-time interns receive a monthly stipend."
+          },
+          {
+            "question": "How long is an internship?",
+            "answer": "12 weeks, with an extension possible."
+          }
+        ],
+        "formTitle": "Apply for an internship",
+        "form": "internship"
+      },
+      {
+        "slug": "innovation-hub",
+        "title": "Innovation hub",
+        "nepali": "नवप्रवर्तन केन्द्र",
+        "group": "join",
+        "summary": "A shared workspace for trying things out.",
+        "intro": "A place for developers, researchers and students to build prototypes together. Approved open-source projects can use the space and basic computing for free.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Workspace",
+            "text": "Desks, fast internet, computing time and test devices."
+          },
+          {
+            "title": "Tech talks",
+            "text": "Regular sessions by developers and researchers on tools and techniques."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Propose",
+            "text": "Tell us what you want to build."
+          },
+          {
+            "title": "Get set up",
+            "text": "Approved projects are given resources and a mentor."
+          },
+          {
+            "title": "Build",
+            "text": "Work alongside other teams and test as you go."
+          },
+          {
+            "title": "Show",
+            "text": "Demo the result at a tech talk."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Who can join?",
+            "answer": "Local developers, students and anyone with a project worth trying."
+          },
+          {
+            "question": "Is there a cost?",
+            "answer": "It is free for approved open-source projects. Ask us about other uses."
+          }
+        ],
+        "formTitle": "Apply",
+        "form": "startup"
+      },
+      {
+        "slug": "community-programs",
+        "title": "Community programs",
+        "nepali": "सामुदायिक कार्यक्रम",
+        "group": "join",
+        "summary": "Free places, mentors and event support for local tech groups.",
+        "intro": "We support student clubs, meetups and open-source groups in Nepal with free course places, workshops and mentoring, especially for people who are underrepresented in technology.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Sponsored places",
+            "text": "Free seats on courses and workshops for students and organizers."
+          },
+          {
+            "title": "Open-source mentoring",
+            "text": "Help with making a first contribution."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Get in touch",
+            "text": "Tell us about your club or group."
+          },
+          {
+            "title": "Plan",
+            "text": "We agree on places, mentors and venues."
+          },
+          {
+            "title": "Run it",
+            "text": "Workshops, study groups and events."
+          },
+          {
+            "title": "Improve",
+            "text": "Your feedback shapes the next round."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "How does our club apply?",
+            "answer": "Send us your planned events and what you need."
+          },
+          {
+            "question": "Can I volunteer as a mentor?",
+            "answer": "Yes. Experienced developers are welcome."
+          }
+        ],
+        "formTitle": "Start a conversation",
+        "form": "partner"
+      },
+      {
+        "slug": "student-success-stories",
+        "title": "Student stories",
+        "nepali": "विद्यार्थीका कथा",
+        "group": "join",
+        "summary": "Studied with us? Tell the next student how it went.",
+        "intro": "We are collecting stories from people who have studied or interned with us. With your permission, we will publish them here in your own words.",
+        "offersTitle": "What we would love to hear",
+        "offers": [
+          {
+            "title": "Changing careers",
+            "text": "How you moved into software from something else."
+          },
+          {
+            "title": "Projects that lasted",
+            "text": "Something you built here that people still use."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Write to us",
+            "text": "A few lines about what you studied and what you do now."
+          },
+          {
+            "title": "Talk",
+            "text": "We arrange a short conversation."
+          },
+          {
+            "title": "Approve",
+            "text": "You check the text before anything is published."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Do I need to use my full name?",
+            "answer": "No. You choose how you are named, and you can ask us to take the story down."
+          }
+        ],
+        "formTitle": "Share your story",
+        "form": "story"
+      },
+      {
+        "slug": "global-partnerships",
+        "title": "International partnerships",
+        "nepali": "अन्तर्राष्ट्रिय साझेदारी",
+        "group": "partner",
+        "summary": "Development teams in Nepal for agencies and companies abroad.",
+        "intro": "We work with agencies and companies abroad that need more engineering capacity. You can hand over a whole project or add our developers to your own team.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "A dedicated team",
+            "text": "Developers led by a senior engineer, working in your process and tools."
+          },
+          {
+            "title": "A complete project",
+            "text": "We take it from requirements to launch and support."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Scope",
+            "text": "We discuss the project, technology and team size."
+          },
+          {
+            "title": "Match",
+            "text": "You meet the developers we suggest."
+          },
+          {
+            "title": "Integrate",
+            "text": "The team joins your channels and planning."
+          },
+          {
+            "title": "Deliver",
+            "text": "Work ships in regular releases, with support."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Who owns the code?",
+            "answer": "You do. It is written into the contract."
+          },
+          {
+            "question": "Which time zones do you cover?",
+            "answer": "We arrange working hours to overlap with teams in North America, Europe and Asia-Pacific."
+          }
+        ],
+        "formTitle": "Start a conversation",
+        "form": "partner"
+      },
+      {
+        "slug": "academic-collaborations",
+        "title": "Academic collaborations",
+        "nepali": "प्राज्ञिक सहकार्य",
+        "group": "partner",
+        "summary": "Courses, hackathons and joint research with universities.",
+        "intro": "We help universities and colleges add practical technology courses, train teachers and give students real project experience. Our researchers also work with faculty on joint studies.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Curriculum",
+            "text": "New modules in web development, cloud, data science and AI."
+          },
+          {
+            "title": "Joint research",
+            "text": "Shared studies in language technology and digital heritage."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Review",
+            "text": "We look at current courses together."
+          },
+          {
+            "title": "Design",
+            "text": "We draft new modules with your faculty."
+          },
+          {
+            "title": "Train",
+            "text": "Workshops prepare the teaching staff."
+          },
+          {
+            "title": "Support",
+            "text": "We arrange internships and project sponsorship."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Can we write papers together?",
+            "answer": "Yes. Our research team works with university faculty on joint papers."
+          },
+          {
+            "question": "Will new courses fit accreditation?",
+            "answer": "We design within your existing rules and help with approval."
+          }
+        ],
+        "formTitle": "Start a conversation",
+        "form": "partner"
+      },
+      {
+        "slug": "industry-collaborations",
+        "title": "Industry collaborations",
+        "nepali": "औद्योगिक सहकार्य",
+        "group": "partner",
+        "summary": "Build and test a prototype with us before you commit.",
+        "intro": "When a technology looks promising but unproven, we can build a small version with your engineers, measure it and tell you honestly whether it is worth scaling.",
+        "offersTitle": "What we offer",
+        "offers": [
+          {
+            "title": "Co-development",
+            "text": "Prototype a new feature or integration together."
+          },
+          {
+            "title": "Proof of concept",
+            "text": "Test a new technology on a small scale first."
+          }
+        ],
+        "steps": [
+          {
+            "title": "Choose",
+            "text": "We pick one question to answer."
+          },
+          {
+            "title": "Define success",
+            "text": "We agree what we will measure."
+          },
+          {
+            "title": "Build",
+            "text": "Your engineers and ours write the prototype."
+          },
+          {
+            "title": "Report",
+            "text": "You get the results and a recommendation."
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Who pays for development?",
+            "answer": "We agree a cost share that reflects what each side contributes and gains."
+          },
+          {
+            "question": "Is the result open source?",
+            "answer": "It can be. We also work under private license agreements."
+          }
+        ],
+        "formTitle": "Start a conversation",
+        "form": "partner"
+      }
+    ],
+    "partnerships": [
+      {
+        "title": "Universities and colleges",
+        "text": "Add machine learning electives, share credits and give students access to computing resources.",
+        "how": "Electives, joint research and internships",
+        "to": "/programs/academic-collaborations"
+      },
+      {
+        "title": "NGOs and research institutes",
+        "text": "Work together on open language datasets, digital heritage and translation for local languages.",
+        "how": "Grant-funded research and shared datasets",
+        "to": "/research"
+      },
+      {
+        "title": "Companies and startups",
+        "text": "Add developers to your team, search your own documents with AI or test an idea before you invest.",
+        "how": "Dedicated teams, projects and incubation",
+        "to": "/programs/industry-collaborations"
+      },
+      {
+        "title": "Government",
+        "text": "Plan secure registries, public portals and translation services, and train the staff who run them.",
+        "how": "Advice, development and training",
+        "to": "/services/it-consultancy"
+      }
+    ],
+    "events": [
+      {
+        "title": "Digital Matrix Mandala at the 19th World Sanskrit Conference",
+        "type": "Conference",
+        "start": "2025-06-26",
+        "end": "2025-06-30",
+        "location": "Kathmandu, Nepal",
+        "text": "Our session on structuring classical knowledge for computers, with a demonstration of our Sanskrit tokenizer. Nepal Sanskrit University organized the conference.",
+        "link": null,
+        "image": null
+      },
+      {
+        "title": "SaaS hackathon and model fine-tuning sprint",
+        "type": "Hackathon",
+        "start": "2024-11-12",
+        "end": "",
+        "location": "A and I Pathshala lab, Dhumbarahi",
+        "text": "A 24-hour event where startup teams fine-tuned open language models and connected them to React applications.",
+        "link": null,
+        "image": null
+      },
+      {
+        "title": "Zero-knowledge proofs in digital identity",
+        "type": "Webinar",
+        "start": "2024-09-24",
+        "end": "",
+        "location": "Online",
+        "text": "The mathematics behind zk-SNARKs, and how universities could use them to issue private, checkable records.",
+        "link": null,
+        "image": null
+      },
+      {
+        "title": "DevOps for IT managers",
+        "type": "Seminar",
+        "start": "2024-07-08",
+        "end": "",
+        "location": "Lalitpur, Nepal",
+        "text": "A one-day introduction to branching, containers and automatic failover for people who run IT teams.",
+        "link": null,
+        "image": null
+      }
+    ],
+    "articles": [
+      {
+        "slug": "the-future-of-cognitive-computing-quantum-ai",
+        "title": "Quantum computing and brain interfaces: what is real today",
+        "excerpt": "Two technologies that get a lot of attention, and what each can and cannot do yet.",
+        "category": "Future technologies",
+        "published_at": "2026-01-10",
+        "cover": null,
+        "content": "Chips are getting harder to shrink, so researchers are looking at very different ways to compute. Two ideas come up again and again: quantum computers and brain-computer interfaces. Both are real. Neither is about to replace your laptop.\n\n### Quantum computing\n\nA quantum computer uses qubits, which can hold a combination of states until they are measured. For a few kinds of problem, such as simulating molecules or factoring large numbers, that offers a large advantage in theory.\n\nTraining neural networks is not clearly one of those problems. Loading large amounts of data into a quantum computer is slow, and today's machines make frequent errors. It is an active research question, not a product.\n\n### Brain-computer interfaces\n\nThese devices read signals from the brain and turn them into commands. The most important work today is medical: helping people who are paralyzed to move a cursor, type or speak. Everyday use by healthy people is much further away, and it raises serious questions about privacy.\n\n### What to do now\n\n- If you work in security, learn about post-quantum cryptography. The first standards were published in 2024.\n- If you are a student, solid mathematics will serve you in either field.\n- If you read a bold claim, ask what was measured and on what machine."
+      },
+      {
+        "slug": "digital-pedagogy-hybrid-education-models",
+        "title": "How to design a hybrid course that students finish",
+        "excerpt": "Many online courses lose most of their students. Four design choices help people reach the end.",
+        "category": "Education",
+        "published_at": "2025-12-04",
+        "cover": null,
+        "content": "Many people who start an online course never finish it. The videos are rarely the problem. Students drift away when there is no clear next step and nobody notices they have stopped.\n\nOur educational consulting work with schools and colleges keeps coming back to four choices.\n\n### Build the course around a project\n\nDecide what students will have made by the end, then teach what they need to make it. Watching a tutorial feels like progress. Building something is progress.\n\n### Give feedback quickly\n\nSimple automated checks, including AI tools, can respond to a coding exercise within seconds. Teachers can then spend their time on the questions a tool cannot answer.\n\n### Put people on the calendar\n\nA regular live call with a mentor is the strongest reason to keep going. Even 30 minutes a week makes a difference.\n\n### Let students work together\n\nA shared channel and a group project give students someone to ask, and someone who will notice when they go quiet.\n\nNone of this needs expensive software. It needs a plan, and a person responsible for each group."
+      },
+      {
+        "slug": "search-engine-optimization-meta-schema-strategies",
+        "title": "Structured data: helping search engines read your pages",
+        "excerpt": "What JSON-LD does, which types are worth adding and what no longer works.",
+        "category": "Digital marketing",
+        "published_at": "2025-11-15",
+        "cover": null,
+        "content": "Search engines read your page as text. Structured data adds labels: this is an organization, this is an event, this is the author. It is usually written as JSON-LD, a small script in the page.\n\n### Types worth adding\n\n1. **Organization:** your name, logo, contact details and social profiles.\n2. **Article:** the headline, author and date of a post.\n3. **Event:** the name, date and place.\n4. **Breadcrumb:** where the page sits in your site.\n5. **Product:** price, availability and reviews, if you sell online.\n\n### What has changed\n\nFAQ markup used to put your questions and answers straight into Google's results. Since August 2023, Google has shown those only for well-known government and health websites. The questions still help your visitors, but do not add them just for search.\n\n### An example\n\n```\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"A and I Pathshala Global\",\n  \"url\": \"https://aipathshalaglobal.com\"\n}\n</script>\n```\n\nOnly describe what a visitor can see on the page. Test it with Google's Rich Results Test before you publish. Structured data can earn a richer listing, but it does not guarantee one and it will not rescue a page nobody finds useful."
+      },
+      {
+        "slug": "server-side-rendering-lighthouse-scores",
+        "title": "Client, server or static: choosing how to render a website",
+        "excerpt": "CSR, SSR and SSG in plain terms, and when to use each one.",
+        "category": "Software development",
+        "published_at": "2025-10-22",
+        "cover": null,
+        "content": "React and Vue can build a page in three places: in the visitor's browser, on a server, or ahead of time. The choice affects speed, search visibility and cost.\n\n### The three options\n\n- **Client-side rendering (CSR):** the browser downloads an almost empty page, then JavaScript builds the rest. Good for dashboards behind a login. The first load is slower.\n- **Server-side rendering (SSR):** the server builds the page for every request. Good for pages that change often and need to be found in search. You need a server running.\n- **Static generation (SSG):** pages are built once, when you publish. Very fast and cheap to host. Best for content that does not change by the minute.\n\n### What about search engines?\n\nGoogle can run JavaScript, but it may take longer to index the page, and some other crawlers do not run it at all. If a page must be found, send finished HTML.\n\n### A sensible default\n\nUse static pages for your home, about and service pages. Use server rendering for content that changes through the day. Keep client-side rendering for tools people sign in to. Frameworks such as Next.js and Astro let you mix all three in one project.\n\nThen measure. A large image that nobody compressed will undo any rendering strategy."
+      },
+      {
+        "slug": "demystifying-zero-knowledge-proofs-blockchain",
+        "title": "Zero-knowledge proofs, explained with a diploma",
+        "excerpt": "How to prove you graduated without showing anyone your transcript.",
+        "category": "Blockchain",
+        "published_at": "2025-09-05",
+        "cover": null,
+        "content": "An employer wants to know that you have a degree. Today you send a scan, which shows your grades, your date of birth and your student number. It can also be forged.\n\nA **zero-knowledge proof** lets you prove one statement, such as \"I hold a degree from this university\", and reveal nothing else.\n\n### How it could work\n\n1. The university signs a digital fingerprint of your diploma.\n2. You create a proof that you hold a signed diploma which meets the employer's requirement.\n3. The employer checks the proof. It takes a moment, and nobody has to phone the university.\n\nThe kind of proof often used for this is called a zk-SNARK. The proof is short and quick to check, which matters when it is stored on a public ledger.\n\n### What it does not solve\n\nThe proof is only as reliable as the university's signature. If a false record is signed, the proof will be valid and the record will still be false. Lost keys and revoked degrees need a process too.\n\n### Where we are\n\nOur research team is building a prototype student credential registry along these lines. It is not in use yet. If you work at a university and want to help test the idea, please contact us."
+      },
+      {
+        "slug": "fine-tuning-llms-low-resource-languages",
+        "title": "Fine-tuning a language model for Nepali on a small budget",
+        "excerpt": "Why big models stumble in Nepali, and how QLoRA makes fine-tuning affordable.",
+        "category": "Artificial intelligence",
+        "published_at": "2025-08-12",
+        "cover": null,
+        "content": "Large language models write fluent English. In Nepali they mix up verb endings, borrow Hindi words and lose the level of politeness. The main reason is data: there is far less Nepali text for them to learn from.\n\nFine-tuning can help. It means training an existing model a little further on good examples. The obstacle used to be hardware.\n\n### What QLoRA changes\n\n**QLoRA** makes two savings. It loads the model in 4-bit precision instead of 16-bit, which cuts the memory needed for the weights by about three quarters. It then leaves the model frozen and trains only small added layers, called adapters.\n\nTogether, these let you fine-tune a model with around 8 billion parameters on a single good graphics card.\n\n### Our process\n\n1. **Clean the data.** We collect news, literature and dialogue, then fix spelling, encoding and duplicates. This takes longer than anything else.\n2. **Load the model.** We use an open model such as Llama 3 or Mistral in 4-bit form.\n3. **Train the adapter.** A few passes over the data are usually enough. More can make the model repeat its examples.\n4. **Evaluate.** Automatic scores give a rough idea. Native speakers give the real answer.\n\n### If you want to try it\n\nStart with a few thousand excellent examples rather than a large, messy set. Keep some aside for testing before you begin. And ask someone who writes Nepali well to read the results, because the scores will not tell you when a sentence sounds wrong."
+      },
+      {
+        "slug": "digital-matrix-mandala-wsc-2025",
+        "title": "Digital Matrix Mandala: our session at the World Sanskrit Conference",
+        "excerpt": "What we presented in Kathmandu, and why Sanskrit grammar is useful to AI.",
+        "category": "Research",
+        "published_at": "2025-07-01",
+        "cover": null,
+        "content": "We presented our session, **Digital Matrix Mandala: structuring classical knowledge systems in the digital age**, at the 19th World Sanskrit Conference in Kathmandu, held from 26 to 30 June 2025.\n\n### What we showed\n\n1. **A Sanskrit tokenizer.** It uses grammar rules to split Devanagari text into roots and endings, instead of guessing from letter patterns.\n2. **Metadata for manuscripts.** A set of fields that lets archives describe, link and search digitized texts.\n3. **Grammar as a guide for AI.** How explicit rules can catch mistakes when a model translates a language it has seen little of.\n\n### Why Sanskrit?\n\nMore than two thousand years ago, Panini described Sanskrit in the Ashtadhyayi, a compact system of nearly 4,000 rules. It reads almost like a program. That makes Sanskrit an unusually good place to test how written rules and machine learning can work together.\n\nWhat we learn also applies to Nepali and other languages that have rich grammar but little training data.\n\n### What comes next\n\nWe are continuing to develop the tokenizer and plan to release it openly. If you work with Sanskrit or Nepali texts, we would like to hear from you."
+      },
+      {
+        "slug": "19th-wsc-kathmandu-nepal",
+        "title": "The 19th World Sanskrit Conference comes to Kathmandu",
+        "excerpt": "Scholars from around the world met in Kathmandu, and computing had a place on the program.",
+        "category": "Research",
+        "published_at": "2025-07-01",
+        "cover": null,
+        "content": "The 19th World Sanskrit Conference took place in Kathmandu from 26 to 30 June 2025, organized by Nepal Sanskrit University. It opened at the Nepal Academy hall in Kamaladi and continued at a school campus in Jawalakhel.\n\nThe conference covers literature, philosophy, grammar and history. It also has a section on computational Sanskrit and digital humanities, which is where our own interests lie.\n\n### Three themes we took away\n\n- **Small languages need different tools.** Methods built for English do not transfer well to languages with long, compound words.\n- **Preservation is also a data problem.** Scanning a manuscript is the first step. Someone must describe it well enough for others to find it.\n- **Humanities and computing need each other.** Engineers can process text at scale. Scholars know when the result is wrong.\n\nWe presented our own work at the conference in a session called Digital Matrix Mandala."
+      }
+    ],
+    "news": [
+      {
+        "title": "Digital Matrix Mandala presented at the World Sanskrit Conference",
+        "date": "2025-07-01",
+        "category": "Research",
+        "body": "A and I Pathshala Global presented its session “Digital Matrix Mandala” at the 19th World Sanskrit Conference, held in Kathmandu from 26 to 30 June 2025.\n\nThe presentation showed how rules from classical Sanskrit grammar can guide a machine learning parser, with the aim of reducing errors when AI translates Devanagari texts.",
+        "link": {
+          "label": "Read more about the session",
+          "to": "/blog/digital-matrix-mandala-wsc-2025"
+        },
+        "image": null
+      },
+      {
+        "title": "Three startups join the incubation program",
+        "date": "2024-11-15",
+        "category": "Programs",
+        "body": "Three technology startups have joined our incubation program in Kathmandu after the November hackathon.\n\nThey will receive time on our GPU servers to train models, and engineering advice as they prepare their first releases.",
+        "link": {
+          "label": "About the incubation program",
+          "to": "/programs/startup-incubation"
+        },
+        "image": null
+      }
+    ],
+    "team": [
+      {
+        "title": "Shiva Regmi",
+        "role": "Founder and Managing Director",
+        "text": "Leads our language research and international partnerships.",
+        "photo": null
+      },
+      {
+        "title": "Yujan Adhikari",
+        "role": "Lead Software Architect",
+        "text": "Designs the systems behind our web and cloud projects.",
+        "photo": null
+      },
+      {
+        "title": "Biraj Devkota",
+        "role": "DevOps and Infrastructure Lead",
+        "text": "Runs our servers, deployments and computing resources.",
+        "photo": null
+      },
+      {
+        "title": "Lakita Shrestha",
+        "role": "Coordinator and Language Instructor",
+        "text": "Runs the Nepali language classes and looks after clients.",
+        "photo": null
+      }
+    ],
+    "timeline": [
+      {
+        "year": "2022",
+        "title": "Founded in Kathmandu",
+        "text": "A small team of teachers and developers started building digital courses."
+      },
+      {
+        "year": "2023",
+        "title": "First learning platform",
+        "text": "We launched web and mobile learning portals for students in Nepal."
+      },
+      {
+        "year": "2024",
+        "title": "Services for clients",
+        "text": "We began building web and cloud software and running AI workshops for partners."
+      },
+      {
+        "year": "2025",
+        "title": "World Sanskrit Conference",
+        "text": "We presented our work on Sanskrit and digital heritage in Kathmandu."
+      },
+      {
+        "year": "2026",
+        "title": "Computing for startups",
+        "text": "We set up GPU servers and opened them to startups in our incubation program."
+      }
+    ],
+    "projects": [
+      {
+        "title": "AI Pathshala app",
+        "kind": "Product",
+        "status": "In development",
+        "text": "A mobile app for students in Nepal who are preparing to study abroad. It teaches languages in short lessons and adjusts the difficulty to each learner.",
+        "points": [
+          "Lessons that adapt to the learner",
+          "Daily progress tracking",
+          "Works offline"
+        ],
+        "link": null,
+        "image": null
+      },
+      {
+        "title": "Digital Matrix Mandala",
+        "kind": "Research",
+        "status": "Presented in June 2025",
+        "text": "A study of how classical knowledge systems can be structured for computers, presented at the 19th World Sanskrit Conference in Kathmandu.",
+        "points": [
+          "Sanskrit word analysis",
+          "Metadata for old manuscripts",
+          "Grammar rules combined with AI"
+        ],
+        "link": {
+          "label": "Read about the session",
+          "to": "/blog/digital-matrix-mandala-wsc-2025"
+        },
+        "image": null
+      },
+      {
+        "title": "Nepali language model",
+        "kind": "Research",
+        "status": "Preparing the dataset",
+        "text": "Fine-tuning open language models so that they write better Nepali, using hardware a small lab can afford.",
+        "points": [
+          "Cleaned Nepali text",
+          "Low-memory fine-tuning",
+          "Reviewed by native speakers"
+        ],
+        "link": {
+          "label": "See our language research",
+          "to": "/research/ai-research"
+        },
+        "image": null
+      },
+      {
+        "title": "Student credential registry",
+        "kind": "Research",
+        "status": "Prototype",
+        "text": "A way for graduates to prove a qualification is genuine without sharing their transcript.",
+        "points": [
+          "Zero-knowledge proofs",
+          "No call to the university needed",
+          "Private by design"
+        ],
+        "link": {
+          "label": "See our identity research",
+          "to": "/research/blockchain-research"
+        },
+        "image": null
+      }
+    ],
+    "jobs": [
+      {
+        "title": "Junior NLP researcher",
+        "team": "Computational Linguistics Lab",
+        "type": "Full-time",
+        "place": "Remote",
+        "needs": [
+          "A degree in computer science, linguistics or data science",
+          "Strong Python, and some PyTorch or Hugging Face",
+          "Interest in grammar rules and Devanagari text"
+        ]
+      },
+      {
+        "title": "React and Next.js developer",
+        "team": "Software engineering",
+        "type": "Full-time",
+        "place": "Hybrid, Kathmandu",
+        "needs": [
+          "Two or more years of professional React and Next.js",
+          "Confidence with state management, Tailwind CSS and APIs",
+          "Understanding of static and server-side rendering"
+        ]
+      },
+      {
+        "title": "Infrastructure and system administrator",
+        "team": "Future Systems Lab",
+        "type": "Full-time",
+        "place": "On-site, Kathmandu",
+        "needs": [
+          "Solid experience with Linux servers, Docker and SSH",
+          "Experience monitoring GPUs and scheduling model runs",
+          "Understanding of backups, TLS and Cloudflare"
+        ]
+      },
+      {
+        "title": "Education mentor",
+        "team": "Education",
+        "type": "Part-time or volunteer",
+        "place": "Remote",
+        "needs": [
+          "Enjoyment of teaching code, databases or language",
+          "Time to review student projects and run a weekly Q&A",
+          "Patience with beginners"
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "slug": "general",
+        "title": "General message",
+        "fields": [],
+        "message": "How can we help?",
+        "optionalMessage": false,
+        "button": "Send message"
+      },
+      {
+        "slug": "training",
+        "title": "Course question",
+        "fields": [
+          {
+            "name": "Course",
+            "type": "select",
+            "options": [
+              "AI and machine learning",
+              "AI workshop",
+              "Professional training",
+              "Certification",
+              "Student program",
+              "Something else"
+            ],
+            "optional": false
+          },
+          {
+            "name": "Number of people",
+            "type": "number",
+            "options": [],
+            "optional": false
+          }
+        ],
+        "message": "What would you like to learn?",
+        "optionalMessage": false,
+        "button": "Ask about training"
+      },
+      {
+        "slug": "program",
+        "title": "Program question",
+        "fields": [
+          {
+            "name": "Number of people",
+            "type": "number",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "When would you like to start?",
+            "type": "text",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "Your current level, and what you want to learn",
+        "optionalMessage": false,
+        "button": "Send question"
+      },
+      {
+        "slug": "project",
+        "title": "Project details",
+        "fields": [
+          {
+            "name": "Organization",
+            "type": "text",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "Budget or timeline, if you know it",
+            "type": "text",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "What do you want to build or improve?",
+        "optionalMessage": false,
+        "button": "Send project details"
+      },
+      {
+        "slug": "consulting",
+        "title": "Ask for a call",
+        "fields": [
+          {
+            "name": "Organization",
+            "type": "text",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "Preferred date for a call",
+            "type": "date",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "What problem are you trying to solve?",
+        "optionalMessage": false,
+        "button": "Ask for a call"
+      },
+      {
+        "slug": "language",
+        "title": "Nepali classes",
+        "fields": [
+          {
+            "name": "Your level",
+            "type": "select",
+            "options": [
+              "Complete beginner",
+              "I know some phrases",
+              "I can hold a conversation"
+            ],
+            "optional": false
+          },
+          {
+            "name": "Where",
+            "type": "select",
+            "options": [
+              "In Kathmandu",
+              "Online"
+            ],
+            "optional": false
+          }
+        ],
+        "message": "Why are you learning Nepali, and when are you free?",
+        "optionalMessage": false,
+        "button": "Ask about classes"
+      },
+      {
+        "slug": "research",
+        "title": "Research proposal",
+        "fields": [
+          {
+            "name": "University or institute",
+            "type": "text",
+            "options": [],
+            "optional": true
+          },
+          {
+            "name": "Topic",
+            "type": "select",
+            "options": [
+              "Nepali or Sanskrit language technology",
+              "Digital heritage",
+              "Digital identity",
+              "Digital transformation",
+              "Something else"
+            ],
+            "optional": false
+          }
+        ],
+        "message": "What would you like to work on?",
+        "optionalMessage": false,
+        "button": "Send proposal"
+      },
+      {
+        "slug": "partner",
+        "title": "Partnership proposal",
+        "fields": [
+          {
+            "name": "Organization",
+            "type": "text",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "Type of organization",
+            "type": "select",
+            "options": [
+              "University or college",
+              "NGO or research institute",
+              "Company or startup",
+              "Government",
+              "Community group"
+            ],
+            "optional": false
+          }
+        ],
+        "message": "What do you have in mind?",
+        "optionalMessage": false,
+        "button": "Send proposal"
+      },
+      {
+        "slug": "startup",
+        "title": "Startup application",
+        "fields": [
+          {
+            "name": "Startup or project name",
+            "type": "text",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "Website or deck link",
+            "type": "url",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "What are you building, and what do you need?",
+        "optionalMessage": false,
+        "button": "Apply"
+      },
+      {
+        "slug": "internship",
+        "title": "Internship application",
+        "fields": [
+          {
+            "name": "Area",
+            "type": "select",
+            "options": [
+              "Web development",
+              "AI engineering"
+            ],
+            "optional": false
+          },
+          {
+            "name": "Link to code or portfolio",
+            "type": "url",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "Tell us about yourself and when you can start",
+        "optionalMessage": false,
+        "button": "Apply"
+      },
+      {
+        "slug": "story",
+        "title": "Student story",
+        "fields": [
+          {
+            "name": "Program you took",
+            "type": "text",
+            "options": [],
+            "optional": false
+          },
+          {
+            "name": "What you do now",
+            "type": "text",
+            "options": [],
+            "optional": true
+          }
+        ],
+        "message": "Your story, in a few lines",
+        "optionalMessage": false,
+        "button": "Send story"
+      },
+      {
+        "slug": "job",
+        "title": "Job application",
+        "fields": [
+          {
+            "name": "Link to resume or portfolio",
+            "type": "url",
+            "options": [],
+            "optional": false
+          }
+        ],
+        "message": "Why would you like to join us?",
+        "optionalMessage": false,
+        "button": "Send application"
+      },
+      {
+        "slug": "event",
+        "title": "Event updates",
+        "fields": [
+          {
+            "name": "Interested in",
+            "type": "select",
+            "options": [
+              "Workshops",
+              "Hackathons",
+              "Research talks",
+              "Speaking at an event"
+            ],
+            "optional": false
+          }
+        ],
+        "message": "Anything else we should know?",
+        "optionalMessage": true,
+        "button": "Keep me informed"
+      }
+    ],
+    "redirects": [
+      {
+        "from": "/services/ai-research",
+        "to": "/research/ai-research"
+      },
+      {
+        "from": "/services/future-research-center",
+        "to": "/research"
+      },
+      {
+        "from": "/research/publications",
+        "to": "/research-library"
+      },
+      {
+        "from": "/research/events",
+        "to": "/events"
+      },
+      {
+        "from": "/research/collaborations",
+        "to": "/partnerships"
+      },
+      {
+        "from": "/research/innovation-labs",
+        "to": "/research#labs"
+      },
+      {
+        "from": "/programs/events-conferences",
+        "to": "/events"
+      }
+    ]
+  }
+}

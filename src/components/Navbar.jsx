@@ -2,7 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import logo from '../assets/logo.png'
-import { menus } from '../data/navigation'
+import { mediaUrl } from '../lib/api'
+import { useCompany, useLabels, useList, usePage } from '../lib/content'
+import { Action, Go } from './Go'
+
+// Columns can list everything of one kind, so that new pages appear in the menu by themselves.
+function useMenus() {
+  const { items } = usePage('navigation').menu
+  const groups = useList('serviceGroups')
+  const lists = { services: useList('services'), education: useList('education'), researchAreas: useList('researchAreas') }
+  const paths = { services: '/services', education: '/education', researchAreas: '/research' }
+  const links = (source, keep = () => true) => lists[source].filter(keep).map((i) => ({ to: `${paths[source]}/${i.slug}`, label: i.title }))
+  return items.map((menu) => ({
+    ...menu,
+    columns: menu.columns.flatMap((column) => {
+      if (column.source === 'links') return [column]
+      if (column.source === 'services') return groups.map((g) => ({ title: g.title, links: links('services', (s) => s.group === g.slug) }))
+      return [{ title: column.title, links: links(column.source) }]
+    }).filter((column) => column.links.length > 0),
+  }))
+}
 
 const isCurrent = (menu, pathname) =>
   pathname === menu.to ||
@@ -10,6 +29,10 @@ const isCurrent = (menu, pathname) =>
   menu.columns.some((c) => c.links.some((l) => `${pathname}/`.startsWith(`${l.to.split('#')[0]}/`)))
 
 export default function Navbar() {
+  const menus = useMenus()
+  const { button } = usePage('navigation').menu
+  const { name, logo: ownLogo } = useCompany()
+  const labels = useLabels().general
   const [openMenu, setOpenMenu] = useState(null)
   const [drawer, setDrawer] = useState(false)
   const { pathname, hash } = useLocation()
@@ -49,7 +72,7 @@ export default function Navbar() {
       </a>
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <Link to="/" className="shrink-0">
-          <img src={logo} alt="A and I Pathshala Global, home" width="996" height="284" className="h-9 w-auto lg:h-10" />
+          <img src={ownLogo ? mediaUrl(ownLogo.src) : logo} alt={`${name}, home`} width={ownLogo ? undefined : 996} height={ownLogo ? undefined : 284} className="h-9 w-auto lg:h-10" />
         </Link>
 
         <nav aria-label="Main" className="hidden self-stretch lg:flex">
@@ -77,19 +100,19 @@ export default function Navbar() {
                   >
                     <div className="grid grid-cols-2 gap-x-8 gap-y-7">
                       {menu.columns.map((column) => (
-                        <div key={column.title}>
-                          <p className="mb-2 font-semibold text-ink">{column.title}</p>
+                        <div key={column.title || column.links[0].to}>
+                          {column.title && <p className="mb-2 font-semibold text-ink">{column.title}</p>}
                           <ul>
                             {column.links.map((link) => (
                               <li key={link.to}>
-                                <Link to={link.to} className="block py-1 leading-snug hover:text-pine hover:underline">{link.label}</Link>
+                                <Go to={link.to} className="block py-1 leading-snug hover:text-pine hover:underline">{link.label}</Go>
                               </li>
                             ))}
                           </ul>
                         </div>
                       ))}
                     </div>
-                    <Link to={menu.to} className="link mt-6 inline-block">{menu.all}</Link>
+                    <Go to={menu.to} className="link mt-6 inline-block">{menu.all}</Go>
                   </div>
                 )}
               </div>
@@ -97,7 +120,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <Link to="/contact" className="btn btn-primary hidden lg:inline-flex">Contact us</Link>
+        <Action button={button} className="btn btn-primary hidden lg:inline-flex" />
 
         <button
           type="button"
@@ -107,7 +130,7 @@ export default function Navbar() {
           className="-mr-2 inline-flex h-12 items-center gap-2 px-2 font-semibold text-ink lg:hidden"
         >
           {drawer ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          {drawer ? 'Close' : 'Menu'}
+          {drawer ? labels.close : labels.menu}
         </button>
       </div>
 
@@ -121,14 +144,14 @@ export default function Navbar() {
                   <ChevronDown aria-hidden="true" className="turn text-pine" />
                 </summary>
                 <ul className="pb-4">
-                  <li><Link to={menu.to} className="block py-2 font-semibold text-pine">{menu.all}</Link></li>
+                  <li><Go to={menu.to} className="block py-2 font-semibold text-pine">{menu.all}</Go></li>
                   {menu.columns.flatMap((c) => c.links).map((link) => (
-                    <li key={link.to}><Link to={link.to} className="block py-2">{link.label}</Link></li>
+                    <li key={link.to}><Go to={link.to} className="block py-2">{link.label}</Go></li>
                   ))}
                 </ul>
               </details>
             ))}
-            <Link to="/contact" className="btn btn-primary mt-6 w-full">Contact us</Link>
+            <Action button={button} className="btn btn-primary mt-6 w-full" />
           </div>
         </nav>
       )}

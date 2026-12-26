@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { sendMessage } from '../lib/api'
-import { site } from '../data/site'
+import { mediaUrl, sendMessage } from '../lib/api'
+import { useLabels } from '../lib/content'
+import { Inline } from './Markdown'
 import { Dialog } from './ui'
 
 function RequestCopy({ paper, onClose }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
+  const { forms, papers: labels } = useLabels()
 
   const submit = async (e) => {
     e.preventDefault()
@@ -20,22 +22,22 @@ function RequestCopy({ paper, onClose }) {
   }
 
   return (
-    <Dialog title={status === 'sent' ? 'Request received' : 'Request a copy'} onClose={onClose}>
+    <Dialog title={status === 'sent' ? labels.sentTitle : labels.request} onClose={onClose}>
       {status === 'sent' ? (
-        <p role="status">Thank you. We will email the paper to you. {site.replyTime}</p>
+        <p role="status">{labels.sentText}</p>
       ) : (
         <form onSubmit={submit} className="grid gap-4">
           <p>{paper.title}</p>
           <div>
-            <label htmlFor="paper-name" className="mb-1.5 block font-medium text-ink">Your name</label>
+            <label htmlFor="paper-name" className="mb-1.5 block font-medium text-ink">{forms.name}</label>
             <input id="paper-name" className="field" required minLength={2} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div>
-            <label htmlFor="paper-email" className="mb-1.5 block font-medium text-ink">Email</label>
+            <label htmlFor="paper-email" className="mb-1.5 block font-medium text-ink">{forms.email}</label>
             <input id="paper-email" className="field" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
-          {status === 'failed' && <p role="alert" className="text-[#b3261e]">Your request was not sent. Please try again, or email {site.email}.</p>}
-          <button className="btn btn-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Request copy'}</button>
+          {status === 'failed' && <p role="alert" className="text-[#b3261e]"><Inline text={forms.failed} /></p>}
+          <button className="btn btn-primary" disabled={status === 'sending'}>{status === 'sending' ? forms.sending : labels.send}</button>
         </form>
       )}
     </Dialog>
@@ -44,6 +46,7 @@ function RequestCopy({ paper, onClose }) {
 
 export default function PaperList({ papers }) {
   const [selected, setSelected] = useState(null)
+  const labels = useLabels().papers
   return (
     <>
       <ul className="border-t border-line">
@@ -55,7 +58,13 @@ export default function PaperList({ papers }) {
               <p className="mt-2 max-w-[68ch]">{paper.abstract}</p>
               <p className="mt-2 text-ink">{paper.authors}. {paper.category}.</p>
             </div>
-            <div><button type="button" className="btn btn-outline" aria-label={`Request a copy of ${paper.title}`} onClick={() => setSelected(paper)}>Request a copy</button></div>
+            <div>
+              {paper.file ? (
+                <a className="btn btn-outline" href={mediaUrl(paper.file.src)} target="_blank" rel="noreferrer" aria-label={`${labels.download}: ${paper.title}`}>{labels.download}</a>
+              ) : (
+                <button type="button" className="btn btn-outline" aria-label={`${labels.request}: ${paper.title}`} onClick={() => setSelected(paper)}>{labels.request}</button>
+              )}
+            </div>
           </li>
         ))}
       </ul>

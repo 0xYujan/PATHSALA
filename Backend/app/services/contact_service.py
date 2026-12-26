@@ -1,5 +1,4 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
 from ..database.models import ContactMessage
 from ..schemas.contact import ContactCreate
 
@@ -18,13 +17,3 @@ async def save_contact(db: AsyncSession, payload: ContactCreate) -> ContactMessa
     await db.commit()
     await db.refresh(record)
     return record
-
-
-async def get_all_contacts(db: AsyncSession, skip: int = 0, limit: int = 100):
-    result = await db.execute(
-        select(ContactMessage)
-        .order_by(ContactMessage.created_at.desc())
-        .offset(skip)
-        .limit(limit)
-    )
-    return result.scalars().all()

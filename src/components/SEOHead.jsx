@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { site } from '../data/site'
+import { useCompany, usePage } from '../lib/content'
 
 const setMeta = (attr, key, content) => {
   let tag = document.head.querySelector(`meta[${attr}="${key}"]`)
@@ -12,12 +12,16 @@ const setMeta = (attr, key, content) => {
 }
 
 // Sets the title, description, canonical link and structured data for a page.
-export default function SEOHead({ title, description, path = '/', crumbs = [] }) {
+// `seoTitle` replaces the title in search results.
+export default function SEOHead({ title, seoTitle, description, path = '/', crumbs = [] }) {
+  const site = useCompany()
+  const social = usePage('company').social.items
   const crumbKey = JSON.stringify(crumbs)
 
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${site.name}` : site.name
-    const url = `${site.url}${path}`
+    const fullTitle = `${seoTitle || title} | ${site.name}`
+    const base = site.url.replace(/\/$/, '')
+    const url = `${base}${path}`
     document.title = fullTitle
     setMeta('name', 'description', description)
     setMeta('property', 'og:title', fullTitle)
@@ -43,21 +47,21 @@ export default function SEOHead({ title, description, path = '/', crumbs = [] })
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: site.name,
-        url: site.url,
+        url: base,
         email: site.email,
         telephone: site.phone,
-        address: { '@type': 'PostalAddress', streetAddress: 'Dhumbarahi', addressLocality: 'Kathmandu', addressCountry: 'NP' },
-        sameAs: site.social.map((s) => s.href),
+        address: site.address,
+        sameAs: social.map((s) => s.href),
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: trail.map(([to, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.url}${to}` })),
+        itemListElement: trail.map(([to, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${base}${to}` })),
       },
     ])
     document.head.appendChild(script)
     return () => script.remove()
-  }, [title, description, path, crumbKey])
+  }, [title, seoTitle, description, path, crumbKey, site, social])
 
   return null
 }

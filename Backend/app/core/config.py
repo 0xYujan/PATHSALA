@@ -1,5 +1,7 @@
+from pathlib import Path
+from typing import List, Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List
 
 
 class Settings(BaseSettings):
@@ -23,6 +25,22 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",")]
+
+    # Admin panel
+    # Needed to create the first account unless APP_ENV is "development".
+    SETUP_CODE: str = ""
+    # Use "none" if the website and this API are on unrelated domains.
+    COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
+    # Uploaded pictures and PDFs. Keep this folder when you redeploy.
+    MEDIA_DIR: Path = Path(__file__).resolve().parents[2] / "uploads"
+
+    @property
+    def is_development(self) -> bool:
+        return self.APP_ENV == "development"
+
+    @property
+    def cookie_secure(self) -> bool:
+        return not self.is_development or self.COOKIE_SAMESITE == "none"
 
     # Email
     SMTP_HOST: str    = "smtp.gmail.com"

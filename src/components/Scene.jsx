@@ -21,7 +21,7 @@ function Window({ x, y }) {
   )
 }
 
-export default function Scene() {
+export default function Scene({ sign }) {
   return (
     <svg viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" className="absolute inset-0 h-full w-full">
       {PEAKS.map(([lit, shade]) => (
@@ -84,9 +84,11 @@ export default function Scene() {
         <path d="M-180 443H180V458H-180z" fill="#96362c" />
         {[-180, -128, 116, 168].map((x) => <path key={x} d={`M${x} 443h12v22h-12z`} fill="#4a2417" />)}
 
+        {sign && <>
         <path d="M-118 468H118V538H-118z" fill="#ffb224" />
         <path d="M-112 474H112V532H-112z" fill="#12595a" />
-        <text lang="ne" x="0" y="518" textAnchor="middle" fontSize="50" fill="#fff" style={SIGN}>पाठशाला</text>
+        <text lang="ne" x="0" y="518" textAnchor="middle" fontSize={Math.min(50, 350 / [...sign].length)} fill="#fff" style={SIGN}>{sign}</text>
+        </>}
 
         <Window x={-150} y={560} />
         <Window x={106} y={560} />

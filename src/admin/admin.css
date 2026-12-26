@@ -1,0 +1,26 @@
+/* The admin panel shares the website's colors and fonts, at a size for working. */
+.admin { min-height: 100vh; background: #f4f7f7; font-size: 1rem; line-height: 1.5; }
+.admin h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: 0; }
+.admin h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: 0; }
+.admin h3 { font-size: 1.0625rem; }
+.admin .btn { min-height: 2.75rem; padding: 0.4rem 1.1rem; font-size: 1rem; }
+.admin .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.admin .btn-plain { background: #fff; color: var(--color-pine); box-shadow: inset 0 0 0 1px #b9c9ca; }
+.admin .btn-plain:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--color-pine); }
+.admin .btn-danger { background: #fff; color: #a32018; box-shadow: inset 0 0 0 1px #d9a5a1; }
+.admin .btn-danger:hover:not(:disabled) { background: #a32018; color: #fff; }
+.admin .field { min-height: 2.75rem; padding: 0.5rem 0.75rem; }
+.admin .icon-btn { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 0.375rem; color: var(--color-body); }
+.admin .icon-btn:hover:not(:disabled) { background: #e3eceb; color: var(--color-ink); }
+.admin .icon-btn:disabled { opacity: 0.3; cursor: default; }
+.admin .card { border: 1px solid var(--color-line); border-radius: 0.5rem; background: #fff; }
+.admin .hint { font-size: 0.9375rem; color: #566c6e; }
+.admin .tab { min-height: 2.75rem; padding: 0.4rem 0.1rem; margin-right: 1.5rem; border-bottom: 3px solid transparent; font-weight: 500; color: var(--color-body); }
+.admin .tab:hover { color: var(--color-ink); }
+.admin .tab[aria-current], .admin .tab[aria-pressed='true'] { border-color: var(--color-pine); color: var(--color-ink); font-weight: 600; }
+.admin .tag { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 0.25rem; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.admin table { width: 100%; border-collapse: collapse; }
+.admin th { padding: 0.6rem 0.9rem; text-align: left; font-weight: 600; color: var(--color-ink); border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+.admin td { padding: 0.6rem 0.9rem; border-bottom: 1px solid #e6eded; vertical-align: middle; }
+.admin tr:last-child td { border-bottom: 0; }
+.admin tbody tr:hover { background: #f7fafa; }

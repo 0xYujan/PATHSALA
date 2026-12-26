@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Suspense, lazy, useEffect } from 'react'
+import { Navigate, Outlet, Route, RouterProvider, createBrowserRouter, createRoutesFromElements, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import { ContentProvider, useContent, useList } from './lib/content.jsx'
 import Home from './pages/Home.jsx'
 import Services from './pages/Services.jsx'
 import ServiceDetail from './pages/ServiceDetail.jsx'
@@ -25,16 +26,8 @@ import BlogPost from './pages/BlogPost.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 
-// Old addresses that repeated another page, or never worked.
-const REDIRECTS = {
-  '/services/ai-research': '/research/ai-research',
-  '/services/future-research-center': '/research',
-  '/research/publications': '/research-library',
-  '/research/events': '/events',
-  '/research/collaborations': '/partnerships',
-  '/research/innovation-labs': '/research#labs',
-  '/programs/events-conferences': '/events',
-}
+// Loaded only when someone opens /admin.
+const Admin = lazy(() => import('./admin/Admin.jsx'))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -46,41 +39,70 @@ function ScrollManager() {
   return null
 }
 
-export default function App() {
+function Website() {
+  const { pathname } = useLocation()
+  const redirect = useList('redirects').find((r) => r.from.replace(/\/$/, '') === pathname.replace(/\/$/, ''))
+  if (redirect) {
+    if (redirect.to.startsWith('/')) return <Navigate to={redirect.to} replace />
+    window.location.replace(redirect.to)
+    return null
+  }
   return (
-    <BrowserRouter>
+    <>
       <ScrollManager />
       <Navbar />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/education/:slug" element={<EducationDetail />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/research/:slug" element={<ResearchDetail />} />
-          <Route path="/research-library" element={<ResearchLibrary />} />
-          <Route path="/programs" element={<Programs />} />
-          <Route path="/programs/:slug" element={<ProgramDetail />} />
-          <Route path="/partnerships" element={<Partnerships />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/newsroom" element={<Newsroom />} />
-          <Route path="/future-vision" element={<FutureVision />} />
-          <Route path="/knowledge-hub" element={<KnowledgeHub />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/contact" element={<Contact />} />
-          {Object.entries(REDIRECTS).map(([from, to]) => (
-            <Route key={from} path={from} element={<Navigate to={to} replace />} />
-          ))}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+      <main id="main" tabIndex={-1} className="outline-none"><Outlet /></main>
       <Footer />
-    </BrowserRouter>
+    </>
   )
+}
+
+function WebsiteWhenReady() {
+  const { content, failed, refresh } = useContent()
+  if (content) return <Website />
+  return (
+    <main className="wrap flex min-h-screen flex-col items-start justify-center gap-5">
+      {failed ? (
+        <>
+          <h1>The website did not load</h1>
+          <p className="lead" role="alert">Check your connection and try again. If it keeps happening, please come back in a few minutes.</p>
+          <button type="button" className="btn btn-primary" onClick={refresh}>Try again</button>
+        </>
+      ) : <p role="status">Loading…</p>}
+    </main>
+  )
+}
+
+const router = createBrowserRouter(createRoutesFromElements(
+  <>
+    <Route path="/admin/*" element={<Suspense fallback={<p role="status" className="p-10">Loading…</p>}><Admin /></Suspense>} />
+    <Route element={<WebsiteWhenReady />}>
+      <Route path="/" element={<Home />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/services/:slug" element={<ServiceDetail />} />
+      <Route path="/education" element={<Education />} />
+      <Route path="/education/:slug" element={<EducationDetail />} />
+      <Route path="/research" element={<Research />} />
+      <Route path="/research/:slug" element={<ResearchDetail />} />
+      <Route path="/research-library" element={<ResearchLibrary />} />
+      <Route path="/programs" element={<Programs />} />
+      <Route path="/programs/:slug" element={<ProgramDetail />} />
+      <Route path="/partnerships" element={<Partnerships />} />
+      <Route path="/events" element={<Events />} />
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/newsroom" element={<Newsroom />} />
+      <Route path="/future-vision" element={<FutureVision />} />
+      <Route path="/knowledge-hub" element={<KnowledgeHub />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/projects" element={<Projects />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<BlogPost />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="*" element={<NotFound />} />
+    </Route>
+  </>,
+))
+
+export default function App() {
+  return <ContentProvider><RouterProvider router={router} /></ContentProvider>
 }

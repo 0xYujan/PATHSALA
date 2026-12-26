@@ -1,22 +1,26 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from .core.config import settings
-from .database.database import engine
-from .database.base import Base
-
-
-# Import models so SQLAlchemy registers them before create_all
-from .database.models import ContactMessage, Subscriber  # noqa: F401
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .api.router import api_router
+from .core.config import settings
+from .database import models  # noqa: F401  Registers the tables before create_all.
+from .database.base import Base
+from .database.database import AsyncSessionLocal, engine
+from .services.content_service import add_first_content, add_new_columns
 
-# ── Lifespan: create tables on startup ───────────────────────
+
+# ── Startup: create tables and add the first content ─────────
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await add_new_columns(conn)
+    async with AsyncSessionLocal() as db:
+        await add_first_content(db)
     yield
     await engine.dispose()
 
@@ -25,12 +29,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="A and I Pathshala Global API",
     description=(
-        "Backend API for aipathshalaglobal.com.\n\n"
-        "Active endpoints:\n"
-        "- POST /contact — contact form (every form on the website)\n"
-        "- POST /subscribe — newsletter signup\n"
-        "- DELETE /subscribe/{email} — unsubscribe\n"
-        "- GET /blogs, GET /blogs/{slug} — articles\n"
+        "Backend for aipathshalaglobal.com. The website reads its text from GET /content "
+        "and GET /blogs. Everything under /admin needs a signed-in admin."
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -47,10 +47,23 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(GZipMiddleware, minimum_size=2000)
+
+
+@app.middleware("http")
+async def safe_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if request.url.path.startswith("/admin"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 # ── Routes ───────────────────────────────────────────────────
 app.include_router(api_router)
+
+settings.MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/media", StaticFiles(directory=settings.MEDIA_DIR), name="media")
 
 
 # ── Health check ─────────────────────────────────────────────

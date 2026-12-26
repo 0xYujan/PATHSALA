@@ -1,6 +1,6 @@
 # A and I Pathshala Global
 
-The company website for A and I Pathshala Global in Kathmandu: education programs, services, research, articles and enquiry forms.
+The company website for A and I Pathshala Global in Kathmandu, with an admin panel at `/admin` for managing everything on it.
 
 | Part | Built with |
 |---|---|
@@ -42,7 +42,7 @@ cd Backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-The tables are created on the first start. API docs are at http://localhost:8000/docs.
+The first start creates the tables and adds the website's content. Later starts never overwrite your changes. API docs are at http://localhost:8000/docs.
 
 ### 3. Website
 
@@ -53,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173.
+Open http://localhost:5173. The admin panel is at http://localhost:5173/admin, and the first visit asks you to create the owner account.
 
 If the backend runs somewhere other than `http://localhost:8000`, create `.env.local` in the project folder:
 
@@ -61,23 +61,31 @@ If the backend runs somewhere other than `http://localhost:8000`, create `.env.l
 VITE_API_URL=http://localhost:8001
 ```
 
-## Change the content
+## Admin panel
 
-You do not need to edit any page to change its text.
-
-| To change | Edit |
+| Section | What you do there |
 |---|---|
-| Phone, email, address, social links | `src/data/site.js` |
-| Services | `src/data/servicesData.js` |
-| Education programs | `src/data/educationData.js` |
-| Research areas, labs and papers | `src/data/researchData.js` |
-| Incubation, internships, partnerships | `src/data/programsData.js` |
-| Events, jobs, news | `src/data/communityData.js` |
-| Team, timeline, projects | `src/data/companyData.js` |
-| Learning paths, glossary | `src/data/knowledgeData.js` |
-| Articles | `Backend/app/data/blog_posts.json`, then restart the backend |
+| Messages | Read what people send through the forms, reply by email, add notes, archive, download as a spreadsheet |
+| Subscribers | See and remove newsletter sign-ups, download the list |
+| Pages | Change the text, pictures, buttons, questions and search details of every page |
+| Services, Education, Research, Programs, News and events, Company | Add, change, hide, reorder and delete services, courses, papers, articles, events, jobs, team members and more |
+| Pictures and files | Upload pictures and PDFs |
+| Settings | Company details, menu, footer, colors, form questions, small labels, redirects |
+| Accounts | Add people. Owners can do everything. Editors can do everything except manage accounts. |
 
-Shared layout is in `src/components/ui.jsx`, forms in `src/components/EnquiryForm.jsx`, and colors and type in `src/index.css`.
+Saved changes show on the website straight away. The last 30 versions of each page and item are kept under "Earlier versions".
+
+If nobody can sign in, set a new password from the `Backend` folder:
+
+```bash
+python -m app.admin reset-password someone@example.com
+```
+
+### Add a new field or list
+
+`Backend/app/content/schema.py` describes every page and list. The admin forms and the checks on saving are both made from it, so a field added there appears in the admin panel. Show it on the website in the matching file in `src/pages`. The first content comes from `Backend/app/data/content.json`, which is only read for pages and items that were never added before.
+
+Shared layout is in `src/components/ui.jsx`, the admin panel in `src/admin`, and type and spacing in `src/index.css`.
 
 ## API
 
@@ -86,13 +94,17 @@ Shared layout is in `src/components/ui.jsx`, forms in `src/components/EnquiryFor
 | GET | `/health` | Health check |
 | POST | `/contact` | Save a message from any form |
 | POST | `/subscribe` | Join the newsletter |
-| DELETE | `/subscribe/{email}` | Leave the newsletter |
+| GET | `/content` | Everything the website shows, except articles |
 | GET | `/blogs` | List articles, with optional `?category=` |
 | GET | `/blogs/{slug}` | Get one article |
+| GET | `/media/{file}` | Get an uploaded picture or PDF |
+| Any | `/admin/...` | Used by the admin panel. Needs a signed-in account. |
 
 ## Before going live
 
-- Set `CORS_ORIGINS` and `VITE_API_URL` to the real addresses.
+- In `Backend/.env`, set `APP_ENV=production` and `SETUP_CODE` to a long random text. The first visit to `/admin` asks for that code, so that a stranger cannot create the owner account.
+- Use HTTPS. In production the sign-in cookie is not sent without it.
+- Set `CORS_ORIGINS` and `VITE_API_URL` to the real addresses. If the website and the backend are on unrelated domains, also set `COOKIE_SAMESITE=none`.
+- Back up the database and the `Backend/uploads` folder, which holds uploaded files. `MEDIA_DIR` moves that folder.
 - Add a privacy policy. The forms store names, email addresses and messages.
-- `DELETE /subscribe/{email}` has no authentication, so anyone can unsubscribe any address.
 - Run `npm audit` and update the packages it lists.

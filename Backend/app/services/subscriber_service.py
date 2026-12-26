@@ -26,20 +26,3 @@ async def subscribe_email(db: AsyncSession, email: str) -> dict:
     db.add(record)
     await db.commit()
     return {"success": True, "message": "Subscribed! You'll receive our latest updates."}
-
-
-async def unsubscribe_email(db: AsyncSession, email: str) -> bool:
-    """
-    Marks a subscriber as inactive. Returns False if email not found.
-    """
-    result = await db.execute(
-        select(Subscriber).where(Subscriber.email == email)
-    )
-    record = result.scalar_one_or_none()
-
-    if not record:
-        return False
-
-    record.is_active = False
-    await db.commit()
-    return True

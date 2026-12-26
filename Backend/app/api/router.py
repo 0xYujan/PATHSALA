@@ -1,17 +1,20 @@
-from fastapi import APIRouter
-from .routes.contact import router as contact_router
-from .routes.subscriber import router as subscriber_router
-from .routes.blog import router as blog_router
+from fastapi import APIRouter, Depends
 
-
-# Placeholder routers (static data — no active endpoints yet)
-
+from ..core.security import current_admin, from_admin_panel
+from .routes import admin_account, admin_content, admin_inbox, admin_media, blog, contact, content, subscriber
 
 api_router = APIRouter()
 
-# ── Active routes ─────────────────────────────────────────────
-api_router.include_router(contact_router,    tags=["Contact"])
-api_router.include_router(subscriber_router, tags=["Newsletter"])
-api_router.include_router(blog_router,       tags=["Blog"])
+# ── Website ──────────────────────────────────────────────────
+api_router.include_router(content.router, tags=["Content"])
+api_router.include_router(blog.router, tags=["Articles"])
+api_router.include_router(contact.router, tags=["Contact"])
+api_router.include_router(subscriber.router, tags=["Newsletter"])
 
-# ── Placeholder routes (wired but empty — ready for future use) ──
+# ── Admin panel ──────────────────────────────────────────────
+admin_router = APIRouter(prefix="/admin", dependencies=[Depends(from_admin_panel)])
+# Has sign-in itself, so each address there says who may use it.
+admin_router.include_router(admin_account.router, tags=["Admin: accounts"])
+for routes, tag in ((admin_content, "content"), (admin_inbox, "inbox"), (admin_media, "media")):
+    admin_router.include_router(routes.router, tags=[f"Admin: {tag}"], dependencies=[Depends(current_admin)])
+api_router.include_router(admin_router)

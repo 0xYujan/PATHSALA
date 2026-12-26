@@ -14,11 +14,6 @@ router = APIRouter()
     response_model=MessageOut,
     status_code=status.HTTP_201_CREATED,
     summary="Submit contact form",
-    description=(
-        "Accepts submissions from both Contact.jsx and ContextualForm.jsx. "
-        "ContextualForm formats its contextual fields into the message string "
-        "before posting, so both forms send the same { name, email, message } shape."
-    ),
 )
 async def submit_contact(
     payload: ContactCreate,
