@@ -6,13 +6,13 @@ import { site } from '../data/site'
 export default function Newsroom() {
   return (
     <>
-      <PageHeader title="News" word="समाचार" path="/newsroom" lead="Announcements from A and I Pathshala Global." />
+      <PageHeader title="News" nepali="समाचार" path="/newsroom" lead="Announcements from A and I Pathshala Global." />
       <Section tone="tint">
         <div className="border-t border-line">
           {press.map((item) => (
             <article key={item.title} className="grid gap-x-10 gap-y-3 border-b border-line py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
               <div>
-                <p className="font-display text-2xl font-semibold leading-tight text-blue">{item.date}</p>
+                <p className="font-display text-2xl font-semibold leading-tight text-pine">{item.date}</p>
                 <p className="mt-1">{item.category}</p>
               </div>
               <div className="max-w-[65ch]">

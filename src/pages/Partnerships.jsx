@@ -13,13 +13,13 @@ const BENEFITS = [
 export default function Partnerships() {
   return (
     <>
-      <PageHeader title="Partnerships" word="साझेदारी" path="/partnerships" lead="We work with universities, NGOs, companies and government on training, research and software.">
+      <PageHeader title="Partnerships" nepali="साझेदारी" path="/partnerships" lead="We work with universities, NGOs, companies and government on training, research and software.">
         <a href="#enquire" className="btn btn-primary">Propose a partnership</a>
       </PageHeader>
       <Section tone="tint" title="Who we partner with">
         <ul className="grid gap-x-12 gap-y-12 md:grid-cols-2">
           {partnerships.map((p) => (
-            <li key={p.sector} className="border-t-4 border-blue pt-5">
+            <li key={p.sector} className="border-t border-line pt-5">
               <h3 className="text-[1.6rem]">{p.sector}</h3>
               <p className="mt-2">{p.text}</p>
               <p className="mt-3 text-ink">{p.how}</p>

@@ -6,16 +6,16 @@ import { forecasts, futureSkills } from '../data/visionData'
 export default function FutureVision() {
   return (
     <>
-      <PageHeader title="Future vision" word="भविष्य" path="/future-vision" lead="Three changes we expect in the next few years, and the skills to learn now. These are our opinions, not predictions to bet on." crumbs={[['/research', 'Research']]} />
-      <Section tone="blue">
+      <PageHeader title="Future vision" nepali="भविष्यको दृष्टि" path="/future-vision" lead="Three changes we expect in the next few years, and the skills to learn now. These are our opinions, not predictions to bet on." crumbs={[['/research', 'Research']]} />
+      <Section tone="pine">
         <ol>
           {forecasts.map((f) => (
-            <li key={f.title} className="grid gap-x-12 gap-y-4 border-t-4 border-sky py-9 last:pb-0 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)]">
+            <li key={f.title} className="grid gap-x-12 gap-y-4 border-t border-white/30 py-9 last:pb-0 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1.2fr)]">
               <p className="font-display text-3xl font-semibold leading-tight text-sky">{f.when}</p>
               <h2 className="text-white">{f.title}</h2>
               <div>
                 <p className="text-lg">{f.text}</p>
-                <p className="mt-3 text-[#d3ecff]"><b className="font-semibold text-white">Learn:</b> {f.skills}</p>
+                <p className="mt-3 text-mist"><b className="font-semibold text-white">Learn:</b> {f.skills}</p>
               </div>
             </li>
           ))}

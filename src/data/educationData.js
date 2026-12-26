@@ -2,6 +2,7 @@ export const educationData = [
   {
     slug: 'ai-learning-programs',
     title: 'AI learning programs',
+    nepali: 'एआई सिकाइ कार्यक्रम',
     summary: 'A full path from Python to building with language models.',
     intro: 'For students and engineers who want to work in AI. You start with data and Python, move through classic machine learning and neural networks, and finish by building an application on a language model.',
     length: '12 weeks, or self-paced with weekly mentor check-ins',
@@ -23,6 +24,7 @@ export const educationData = [
   {
     slug: 'workshops',
     title: 'Workshops',
+    nepali: 'कार्यशाला',
     summary: 'Short sessions on one tool or workflow at a time.',
     intro: 'Workshops are for people who want a skill they can use this week. You bring a laptop, work through real tasks and leave with code or templates you can reuse.',
     length: 'One to three sessions',
@@ -43,6 +45,7 @@ export const educationData = [
   {
     slug: 'certifications',
     title: 'Certifications',
+    nepali: 'प्रमाणपत्र',
     summary: 'Practical exams that prove you can build, not just recall.',
     intro: 'Each certification is a practical exam. You build a working system and fix faults in code against the clock, and experienced engineers review the result.',
     length: 'Three timed exams',
@@ -63,6 +66,7 @@ export const educationData = [
   {
     slug: 'professional-training',
     title: 'Professional training',
+    nepali: 'व्यावसायिक तालिम',
     summary: 'For working developers aiming at senior and specialist roles.',
     intro: 'Evening and weekend courses for developers with some experience. The focus is on what senior engineers are trusted with: architecture, cloud infrastructure, security and databases under load.',
     length: 'Evenings and weekends',
@@ -83,6 +87,7 @@ export const educationData = [
   {
     slug: 'student-programs',
     title: 'Student programs',
+    nepali: 'विद्यार्थी कार्यक्रम',
     summary: 'Team projects and mentoring for college and university students.',
     intro: 'Coursework rarely shows you how software is made in a team. Here you join a small group, choose a product, share the work through Git and present it at the end.',
     length: 'Three phases',
@@ -103,6 +108,7 @@ export const educationData = [
   {
     slug: 'research-programs',
     title: 'Research programs',
+    nepali: 'अनुसन्धान कार्यक्रम',
     summary: 'Supervised research in language technology and secure systems.',
     intro: 'Work with our research team on a question of your own or one of ours. Topics include Nepali and Sanskrit language processing, machine translation and privacy-preserving credentials.',
     length: 'Set by your project',
@@ -123,6 +129,7 @@ export const educationData = [
   {
     slug: 'career-development',
     title: 'Career development',
+    nepali: 'वृत्ति विकास',
     summary: 'Portfolios, interviews and freelance work, step by step.',
     intro: 'Good developers still lose out on work because of a thin portfolio or a poor interview. This program helps you present what you can do, to employers in Nepal and to clients abroad.',
     length: 'Three steps, taken in any order',

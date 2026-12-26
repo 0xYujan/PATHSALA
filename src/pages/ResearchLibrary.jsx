@@ -21,7 +21,7 @@ export default function ResearchLibrary() {
 
   return (
     <>
-      <PageHeader title="Research library" word="पुस्तकालय" path="/research-library" lead="Papers and working notes from our labs. Ask for a copy and we will email it to you." crumbs={[['/research', 'Research']]} />
+      <PageHeader title="Research library" nepali="अनुसन्धान पुस्तकालय" path="/research-library" lead="Papers and working notes from our labs. Ask for a copy and we will email it to you." crumbs={[['/research', 'Research']]} />
       <Section tone="tint" className="!pt-12">
         <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="w-full max-w-md">
@@ -31,7 +31,7 @@ export default function ResearchLibrary() {
           <Filters label="Filter by topic" options={CATEGORIES} value={category} onChange={setCategory} />
         </div>
         {found.length > 0 ? <PaperList papers={found} /> : (
-          <p role="status" className="border-t-4 border-blue bg-white p-7">Nothing matches. <button type="button" className="link" onClick={() => { setQuery(''); setCategory('All') }}>Show all papers</button></p>
+          <p role="status" className="bg-white p-7">Nothing matches. <button type="button" className="link" onClick={() => { setQuery(''); setCategory('All') }}>Show all papers</button></p>
         )}
       </Section>
       <Split title="How we work"><Steps items={METHOD} /></Split>

@@ -1,30 +1,28 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ChevronDown, X } from 'lucide-react'
+import { Hills } from './Scene'
 import SEOHead from './SEOHead'
 
-// Top of every inner page. `word` is the page's name in Nepali, hung from the line.
-export function PageHeader({ title, lead, word, path, crumbs = [], description, children }) {
+// Top of every inner page. `nepali` is the same title in Nepali.
+export function PageHeader({ title, nepali, lead, path, crumbs = [], description, children }) {
   return (
     <>
       <SEOHead title={title} description={description || lead} path={path} crumbs={crumbs} />
-      <div className="overflow-x-clip">
-        <div className="wrap grid items-start gap-x-12 pb-12 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:pb-20 lg:pt-14">
-          <p lang="ne" aria-hidden="true" className="hang select-none justify-self-end text-[clamp(3.75rem,12vw,9.5rem)] text-blue lg:order-2">
-            {word}
-          </p>
-          <div className="lg:pt-14">
-            {crumbs.length > 0 && (
-              <nav aria-label="Breadcrumb" className="mb-3">
-                {crumbs.map(([to, label]) => (
-                  <Link key={to} to={to} className="link">{label}</Link>
-                ))}
-              </nav>
-            )}
-            <h1 className="max-w-[20ch]">{title}</h1>
-            {lead && <p className="lead mt-5">{lead}</p>}
-            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-          </div>
+      <div className="relative overflow-hidden bg-sky pb-20 lg:pb-24">
+        <Hills />
+        <div className="wrap relative pb-8 pt-10 lg:pt-14">
+          {crumbs.length > 0 && (
+            <nav aria-label="Breadcrumb" className="mb-3">
+              {crumbs.map(([to, label]) => (
+                <Link key={to} to={to} className="link">{label}</Link>
+              ))}
+            </nav>
+          )}
+          <h1 className="max-w-[24ch]">{title}</h1>
+          {nepali && <p lang="ne" className="nepali mt-1 text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] text-brick">{nepali}</p>}
+          {lead && <p className="lead mt-4 text-ink">{lead}</p>}
+          {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
         </div>
       </div>
     </>
@@ -32,8 +30,8 @@ export function PageHeader({ title, lead, word, path, crumbs = [], description, 
 }
 
 export function Section({ id, title, text, tone = 'white', children, className = '' }) {
-  const tones = { white: '', tint: 'bg-tint', blue: 'bg-blue text-white', ink: 'bg-ink text-[#c3d0e6]' }
-  const dark = tone === 'blue' || tone === 'ink'
+  const tones = { white: '', tint: 'bg-tint', pine: 'bg-pine text-mist', ink: 'bg-ink text-mist' }
+  const dark = tone === 'pine' || tone === 'ink'
   return (
     <section id={id} className={`band ${tones[tone]} ${className}`}>
       <div className="wrap">
@@ -65,13 +63,12 @@ export function Split({ id, title, text, children, tone, aside }) {
   )
 }
 
-// Columns that hang from a shared line.
 export function Columns({ items, cols = 3, dark = false }) {
   const grid = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols]
   return (
     <ul className={`grid gap-x-10 gap-y-9 ${grid}`}>
       {items.map(([title, text]) => (
-        <li key={title} className={`border-t-4 pt-4 ${dark ? 'border-sky' : 'border-blue'}`}>
+        <li key={title} className={`border-t pt-4 ${dark ? 'border-white/30' : 'border-line'}`}>
           <h3 className={dark ? 'text-white' : ''}>{title}</h3>
           <p className="mt-1.5">{text}</p>
         </li>
@@ -88,10 +85,10 @@ export function LinkRows({ items }) {
         <li key={to} className="border-b border-line">
           <Link to={to} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 py-5">
             <span className="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
-              <span className="font-display text-[1.3125rem] font-semibold leading-snug text-ink group-hover:text-blue">{title}</span>
+              <span className="font-display text-[1.3125rem] font-semibold leading-snug text-ink group-hover:text-pine">{title}</span>
               <span>{text}{note && <span className="block text-ink">{note}</span>}</span>
             </span>
-            <ArrowRight aria-hidden="true" className="text-blue transition-transform group-hover:translate-x-1" />
+            <ArrowRight aria-hidden="true" className="text-pine transition-transform group-hover:translate-x-1" />
           </Link>
         </li>
       ))}
@@ -104,7 +101,7 @@ export function Checks({ items, cols = 1 }) {
     <ul className={`grid gap-x-10 gap-y-3 ${cols === 2 ? 'sm:grid-cols-2' : ''}`}>
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <Check size={22} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-blue" />
+          <Check size={22} strokeWidth={2.5} aria-hidden="true" className="mt-0.5 shrink-0 text-pine" />
           <span>{item}</span>
         </li>
       ))}
@@ -118,7 +115,7 @@ export function Steps({ items }) {
       {items.map(([title, text], i) => (
         <li key={title} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0">
           {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-line" />}
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue font-display text-lg font-semibold text-white">{i + 1}</span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine font-display text-lg font-semibold text-white">{i + 1}</span>
           <div className="pt-1.5">
             <h3>{title}</h3>
             <p className="mt-1">{text}</p>
@@ -134,9 +131,9 @@ export function Faqs({ items }) {
     <div className="border-t border-line">
       {items.map(([q, a]) => (
         <details key={q} className="border-b border-line">
-          <summary className="flex min-h-16 items-center justify-between gap-6 py-4 font-display text-xl font-semibold leading-snug text-ink hover:text-blue">
+          <summary className="flex min-h-16 items-center justify-between gap-6 py-4 font-display text-xl font-semibold leading-snug text-ink hover:text-pine">
             {q}
-            <ChevronDown aria-hidden="true" className="turn shrink-0 text-blue" />
+            <ChevronDown aria-hidden="true" className="turn shrink-0 text-pine" />
           </summary>
           <p className="max-w-[65ch] pb-6">{a}</p>
         </details>
@@ -151,7 +148,7 @@ export function FaqSection({ items }) {
 
 export function Cta({ title, text, to = '/contact', label = 'Contact us' }) {
   return (
-    <section className="bg-blue text-white">
+    <section className="bg-brick text-white">
       <div className="wrap flex flex-col items-start justify-between gap-7 py-14 lg:flex-row lg:items-center lg:py-16">
         <div className="max-w-2xl">
           <h2 className="text-white">{title}</h2>
@@ -187,12 +184,12 @@ export function Dialog({ title, onClose, children }) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current.close()}
       aria-labelledby="dialog-title"
-      className="m-auto w-[min(36rem,calc(100%-2rem))] rounded-md border-t-8 border-blue bg-white p-0 text-body backdrop:bg-ink/70"
+      className="m-auto w-[min(36rem,calc(100%-2rem))] rounded-md bg-white p-0 text-body backdrop:bg-ink/70"
     >
       <div className="p-6 sm:p-9">
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id="dialog-title" className="text-2xl">{title}</h2>
-          <button type="button" onClick={() => ref.current.close()} aria-label="Close" className="-mr-2 -mt-1 p-2 text-ink hover:text-blue"><X /></button>
+          <button type="button" onClick={() => ref.current.close()} aria-label="Close" className="-mr-2 -mt-1 p-2 text-ink hover:text-pine"><X /></button>
         </div>
         {children}
       </div>

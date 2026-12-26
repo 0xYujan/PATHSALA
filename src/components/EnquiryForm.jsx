@@ -81,7 +81,7 @@ export default function EnquiryForm({ kind = 'general', subject = '' }) {
 
   if (status === 'sent') {
     return (
-      <div role="status" className="border-t-4 border-blue bg-tint p-7">
+      <div role="status" className="bg-tint p-7">
         <h3>Thank you. We have your message.</h3>
         <p className="mt-1">{site.replyTime}</p>
         <button type="button" className="link mt-4" onClick={() => setStatus('idle')}>Send another message</button>

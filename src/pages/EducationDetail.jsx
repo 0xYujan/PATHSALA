@@ -11,18 +11,18 @@ export default function EducationDetail() {
 
   return (
     <>
-      <PageHeader title={program.title} lead={program.intro} word="शिक्षा" path={`/education/${slug}`} description={program.summary} crumbs={[['/education', 'Education']]}>
+      <PageHeader title={program.title} lead={program.intro} nepali={program.nepali} path={`/education/${slug}`} description={program.summary} crumbs={[['/education', 'Education']]}>
         <a href="#enquire" className="btn btn-primary">Ask about this program</a>
       </PageHeader>
 
-      <section className="bg-blue text-white">
+      <section className="bg-pine text-white">
         <dl className="wrap grid gap-x-12 gap-y-8 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div className="border-t-4 border-sky pt-4">
-            <dt className="text-lg text-[#d3ecff]">Length</dt>
+          <div className="border-t border-white/30 pt-4">
+            <dt className="text-lg text-mist">Length</dt>
             <dd className="mt-1 font-display text-2xl font-semibold leading-snug">{program.length}</dd>
           </div>
-          <div className="border-t-4 border-sky pt-4">
-            <dt className="text-lg text-[#d3ecff]">You finish with</dt>
+          <div className="border-t border-white/30 pt-4">
+            <dt className="text-lg text-mist">You finish with</dt>
             <dd className="mt-1">
               <span className="block font-display text-2xl font-semibold leading-snug">{program.certificate}</span>
               <span className="mt-1 block">{program.certificateText}</span>
@@ -34,7 +34,7 @@ export default function EducationDetail() {
       <Section title="What you will learn">
         <ol className={`grid gap-x-10 gap-y-10 md:grid-cols-2 ${program.curriculum.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {program.curriculum.map(([title, topics]) => (
-            <li key={title} className="border-t-4 border-blue pt-4">
+            <li key={title} className="border-t border-line pt-4">
               <h3>{title}</h3>
               <ul className="mt-3">
                 {topics.map((t) => <li key={t} className="border-b border-line py-2.5">{t}</li>)}

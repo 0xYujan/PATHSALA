@@ -4,7 +4,7 @@ import { sectors, serviceGroups, servicesData } from '../data/servicesData'
 export default function Services() {
   return (
     <>
-      <PageHeader title="Services" word="सेवा" path="/services" lead="AI, software, training and marketing from one team. Choose a service to see what you get and how we work." />
+      <PageHeader title="Services" nepali="सेवाहरू" path="/services" lead="AI, software, training and marketing from one team. Choose a service to see what you get and how we work." />
       <div className="border-t border-line">
         {serviceGroups.map((group, i) => (
           <Split key={group.id} id={group.id} title={group.title} text={group.text} tone={i % 2 ? 'white' : 'tint'}>

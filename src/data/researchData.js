@@ -2,6 +2,7 @@ export const researchData = [
   {
     slug: 'ai-research',
     title: 'Language and AI',
+    nepali: 'भाषा र एआई',
     summary: 'Teaching machines to handle Nepali and Sanskrit.',
     intro: 'Most language models are trained on English and a handful of other languages. Nepali and Sanskrit build long words from many small parts, which general-purpose tools often split in the wrong places. We work on tokenizers, datasets and fine-tuned models that respect how these languages work.',
     projects: [
@@ -17,6 +18,7 @@ export const researchData = [
   {
     slug: 'blockchain-research',
     title: 'Blockchain and digital identity',
+    nepali: 'ब्लकचेन र डिजिटल पहिचान',
     summary: 'Proving a qualification is real without exposing private data.',
     intro: 'Paper certificates are easy to forge and slow to check. We study how zero-knowledge proofs could let a graduate prove they hold a qualification without showing their transcript or personal details.',
     projects: [
@@ -33,6 +35,7 @@ export const researchData = [
   {
     slug: 'digital-transformation-research',
     title: 'Digital transformation',
+    nepali: 'डिजिटल रूपान्तरण',
     summary: 'What happens when an office moves from paper to software.',
     intro: 'New systems often fail because of habits and incentives, not code. We study how public offices, schools and companies adopt digital tools, where they get stuck and what helps.',
     projects: [

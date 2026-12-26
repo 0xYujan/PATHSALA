@@ -57,7 +57,7 @@ function Newsletter() {
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-[#c3d0e6]">
+    <footer className="bg-ink text-mist">
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:gap-20">
         <div>
           <p className="font-display text-2xl font-semibold text-white">{site.name}</p>
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
           {COLUMNS.map(([title, links]) => (
-            <div key={title} className="border-t-4 border-sky pt-4">
+            <div key={title} className="border-t border-white/25 pt-4">
               <h2 className="text-lg font-semibold tracking-normal text-white">{title}</h2>
               <ul className="mt-2">
                 {links.map(([to, label]) => (

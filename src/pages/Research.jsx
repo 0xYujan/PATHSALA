@@ -7,7 +7,7 @@ import { labs, papers, researchData } from '../data/researchData'
 export default function Research() {
   return (
     <>
-      <PageHeader title="Research" word="अनुसन्धान" path="/research" lead="We study how computers can understand Nepali and Sanskrit, how records can be checked without giving up privacy, and how organizations take up new technology.">
+      <PageHeader title="Research" nepali="अनुसन्धान" path="/research" lead="We study how computers can understand Nepali and Sanskrit, how records can be checked without giving up privacy, and how organizations take up new technology.">
         <a href="#enquire" className="btn btn-primary">Propose a project</a>
         <Link to="/research-library" className="btn btn-outline">Research library</Link>
       </PageHeader>
@@ -17,7 +17,7 @@ export default function Research() {
       <Section id="labs" title="Our labs">
         <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
           {labs.map((lab) => (
-            <li key={lab.name} className="flex flex-col border-t-4 border-blue pt-4">
+            <li key={lab.name} className="flex flex-col border-t border-line pt-4">
               <h3>{lab.name}</h3>
               <p className="mt-2">{lab.text}</p>
               <p className="mt-3 text-ink">Led by {lab.lead}</p>

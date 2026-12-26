@@ -62,8 +62,8 @@ export default function Navbar() {
                   type="button"
                   aria-expanded={open}
                   onClick={() => setOpenMenu(open ? null : menu.label)}
-                  className={`flex items-center gap-1 border-t-4 px-3.5 pb-1 font-medium xl:px-4 ${
-                    open || current ? 'border-blue text-blue' : 'border-transparent text-ink hover:text-blue'
+                  className={`flex items-center gap-1 border-b-4 px-3.5 pt-1 font-medium xl:px-4 ${
+                    open || current ? 'border-pine text-pine' : 'border-transparent text-ink hover:text-pine'
                   }`}
                 >
                   {menu.label}
@@ -71,7 +71,7 @@ export default function Navbar() {
                 </button>
                 {open && (
                   <div
-                    className={`absolute top-full rounded-b-md border-t-4 border-blue bg-white p-7 shadow-[0_18px_40px_-12px_rgb(13_29_58/0.3)] ${
+                    className={`absolute top-full rounded-b-md bg-white p-7 shadow-[0_18px_40px_-12px_rgb(15_53_56/0.35)] ${
                       menu.columns.length > 2 ? 'left-0 w-[42rem] -translate-x-1/4' : 'left-0 w-[30rem]'
                     }`}
                   >
@@ -82,7 +82,7 @@ export default function Navbar() {
                           <ul>
                             {column.links.map((link) => (
                               <li key={link.to}>
-                                <Link to={link.to} className="block py-1 leading-snug hover:text-blue hover:underline">{link.label}</Link>
+                                <Link to={link.to} className="block py-1 leading-snug hover:text-pine hover:underline">{link.label}</Link>
                               </li>
                             ))}
                           </ul>
@@ -118,10 +118,10 @@ export default function Navbar() {
               <details key={menu.label} className="border-b border-line">
                 <summary className="flex min-h-14 items-center justify-between font-display text-xl font-semibold text-ink">
                   {menu.label}
-                  <ChevronDown aria-hidden="true" className="turn text-blue" />
+                  <ChevronDown aria-hidden="true" className="turn text-pine" />
                 </summary>
                 <ul className="pb-4">
-                  <li><Link to={menu.to} className="block py-2 font-semibold text-blue">{menu.all}</Link></li>
+                  <li><Link to={menu.to} className="block py-2 font-semibold text-pine">{menu.all}</Link></li>
                   {menu.columns.flatMap((c) => c.links).map((link) => (
                     <li key={link.to}><Link to={link.to} className="block py-2">{link.label}</Link></li>
                   ))}

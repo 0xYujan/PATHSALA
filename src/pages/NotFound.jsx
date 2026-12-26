@@ -12,7 +12,7 @@ export default function NotFound({ what = 'page', to = '/', label = 'Go to the h
     return () => tag.remove()
   }, [])
   return (
-    <PageHeader title={`We could not find that ${what}`} word="भेटिएन" path={pathname} lead="The link may be old, or the address may have a typo.">
+    <PageHeader title={`We could not find that ${what}`} nepali="भेटिएन" path={pathname} lead="The link may be old, or the address may have a typo.">
       <Link to={to} className="btn btn-primary">{label}</Link>
       <Link to="/contact" className="btn btn-outline">Contact us</Link>
     </PageHeader>

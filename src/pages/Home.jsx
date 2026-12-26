@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Scene from '../components/Scene'
 import SEOHead from '../components/SEOHead'
 import { Cta, FaqSection, LinkRows, Section } from '../components/ui'
 import { getPosts } from '../lib/api'
@@ -32,43 +33,27 @@ const FAQS = [
   ['Where are you?', `Our office is in ${site.address}.`],
 ]
 
-// A Nepali sentence split into the parts a language model needs to recognize.
-const SENTENCE = [
-  [['विद्यार्थी', 'student'], ['हरू', 'plural'], ['ले', 'the doer']],
-  [['किताब', 'book']],
-  [['पढ्', 'read'], ['ए', 'past, plural']],
+const WORD_PARTS = [
+  ['विद्यार्थी', 'student'],
+  ['हरू', 'more than one'],
+  ['ले', 'marks who did it'],
 ]
 
 function Hero() {
   return (
-    <section className="overflow-hidden bg-blue text-white">
-      <div className="wrap pb-10 pt-12 lg:pb-14 lg:pt-16">
-        <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <h1 className="text-white">Learn AI and build software with a team in Kathmandu</h1>
-          <div>
-            <p className="lead">We teach practical technology skills, build digital products and research how computers can understand Nepali.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/education" className="btn btn-marigold">Find a course</Link>
-              <Link to="/services" className="btn btn-light">See our services</Link>
-            </div>
+    <section className="relative isolate flex flex-col overflow-hidden bg-sky xl:min-h-[clamp(41rem,48vw,56rem)]">
+      <div className="wrap relative z-10 pb-4 pt-10 xl:pt-[clamp(3.25rem,5vw,7rem)]">
+        <div className="xl:max-w-[45%]">
+          <h1>Learn AI and build software in Kathmandu</h1>
+          <p lang="ne" className="nepali mt-3 text-[clamp(1.375rem,1.1rem+1.2vw,2rem)] text-brick">सिकौँ, बनाऔँ, अनुसन्धान गरौँ</p>
+          <p className="lead mt-3 text-ink">We teach practical technology skills, build digital products and research how computers can understand Nepali.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to="/education" className="btn btn-primary">Find a course</Link>
+            <Link to="/services" className="btn btn-white">See our services</Link>
           </div>
         </div>
-
-        <figure className="mt-12 [--word:clamp(4.3rem,22.2vw,20rem)] lg:mt-20">
-          <div className="hang flex w-full text-[length:var(--word)]" style={{ '--hang-right': '0.16em' }} lang="ne" role="img" aria-label="पाठशाला">
-            <span>पाठ</span><span className="text-sky">शाला</span>
-            <svg viewBox="0 0 84 78" aria-hidden="true" className="plane absolute right-0 top-[-0.13em] w-[0.42em]">
-              <path d="M0 0 84 39H14z" fill="#ffa51f" />
-              <path d="M14 39H84L0 78z" fill="#fff" />
-            </svg>
-          </div>
-          <figcaption className="mt-[calc(var(--word)*-0.31+1.5rem)] lg:mt-[calc(var(--word)*-0.31+2.25rem)] flex flex-wrap gap-x-10 gap-y-1 text-lg lg:text-xl">
-            <span><b className="font-semibold">पाठ</b> pāṭh, a lesson</span>
-            <span className="text-[#bfe8ff]"><b className="font-semibold">शाला</b> shālā, a house</span>
-            <span>Together, a school</span>
-          </figcaption>
-        </figure>
       </div>
+      <div className="relative -mt-6 h-[max(21rem,50vw)] xl:absolute xl:inset-0 xl:mt-0 xl:h-auto"><Scene /></div>
     </section>
   )
 }
@@ -85,8 +70,8 @@ function LatestPosts() {
     <Section title="From our articles">
       <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
         {posts.map((post) => (
-          <li key={post.slug} className="border-t-4 border-blue pt-4">
-            <h3><Link to={`/blog/${post.slug}`} className="hover:text-blue hover:underline">{post.title}</Link></h3>
+          <li key={post.slug} className="border-t border-line pt-4">
+            <h3><Link to={`/blog/${post.slug}`} className="hover:text-pine hover:underline">{post.title}</Link></h3>
             <p className="mt-2">{post.excerpt}</p>
             <p className="mt-3 text-ink">{formatDate(post.published_at)}</p>
           </li>
@@ -112,7 +97,7 @@ export default function Home() {
               <ul className="mt-5 border-t border-line">
                 {p.links.map(([to, label]) => (
                   <li key={to} className="border-b border-line">
-                    <Link to={to} className="block py-3 font-semibold text-blue hover:text-ink hover:underline">{label}</Link>
+                    <Link to={to} className="block py-3 font-semibold text-pine hover:text-ink hover:underline">{label}</Link>
                   </li>
                 ))}
               </ul>
@@ -125,7 +110,7 @@ export default function Home() {
         <LinkRows items={educationData.map((e) => ({ to: `/education/${e.slug}`, title: e.title, text: e.summary }))} />
       </Section>
 
-      <section className="band bg-ink text-[#c3d0e6]">
+      <section className="band bg-ink text-mist">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16">
           <div>
             <h2 className="text-white">Nepali packs a lot into one word</h2>
@@ -134,19 +119,17 @@ export default function Home() {
             <Link to="/research" className="btn btn-light mt-7">See our research</Link>
           </div>
           <figure>
-            <div lang="ne" className="flex flex-wrap gap-x-5 gap-y-8 sm:gap-x-7">
-              {SENTENCE.map((word, i) => (
-                <div key={i} className="flex gap-1">
-                  {word.map(([part, gloss], j) => (
-                    <div key={part} className={`border-t-4 px-1 pt-2 ${j ? 'border-marigold' : 'border-sky'}`}>
-                      <span className={`block font-display text-[clamp(2rem,5.2vw,3.5rem)] font-semibold leading-tight ${j ? 'text-marigold' : 'text-white'}`}>{part}</span>
-                      <span lang="en" className="mt-1 block text-base">{gloss}</span>
-                    </div>
-                  ))}
+            <p lang="ne" className="nepali text-[clamp(1.75rem,4.3vw,3.25rem)] text-white">विद्यार्थीहरूले किताब पढे</p>
+            <figcaption className="mt-1 text-lg">The students read the book</figcaption>
+            <p className="mt-9 text-white">The first word has three parts:</p>
+            <dl className="mt-3 border-t border-white/25">
+              {WORD_PARTS.map(([part, meaning]) => (
+                <div key={part} className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-baseline gap-x-6 border-b border-white/25 py-3 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                  <dt lang="ne" className="nepali text-2xl text-marigold sm:text-[1.75rem]">{part}</dt>
+                  <dd className="text-lg">{meaning}</dd>
                 </div>
               ))}
-            </div>
-            <figcaption className="mt-8">विद्यार्थीहरूले किताब पढे, split into stems and endings.</figcaption>
+            </dl>
           </figure>
         </div>
       </section>

@@ -23,11 +23,11 @@ export default function Blog() {
 
   return (
     <>
-      <PageHeader title="Articles" word="लेख" path="/blog" lead="Short, practical pieces on AI, software, education and language, written by our team." />
+      <PageHeader title="Articles" nepali="लेखहरू" path="/blog" lead="Short, practical pieces on AI, software, education and language, written by our team." />
       <Section tone="tint" className="!pt-12">
         {status === 'loading' && <p role="status">Loading articles…</p>}
         {status === 'failed' && (
-          <p role="alert" className="border-t-4 border-blue bg-white p-7">The articles did not load. <button type="button" className="link" onClick={load}>Try again</button></p>
+          <p role="alert" className="bg-white p-7">The articles did not load. <button type="button" className="link" onClick={load}>Try again</button></p>
         )}
         {status === 'ready' && (
           <>
@@ -43,11 +43,11 @@ export default function Blog() {
                 {found.map((p) => (
                   <li key={p.slug} className="grid gap-x-10 gap-y-2 border-b border-line py-8 md:grid-cols-[14rem_minmax(0,1fr)]">
                     <div>
-                      <p className="font-semibold text-blue">{p.category}</p>
+                      <p className="font-semibold text-pine">{p.category}</p>
                       <p>{formatDate(p.published_at)}</p>
                     </div>
                     <div>
-                      <h2 className="text-[1.75rem]"><Link to={`/blog/${p.slug}`} className="hover:text-blue hover:underline">{p.title}</Link></h2>
+                      <h2 className="text-[1.75rem]"><Link to={`/blog/${p.slug}`} className="hover:text-pine hover:underline">{p.title}</Link></h2>
                       <p className="mt-2 max-w-[62ch]">{p.excerpt}</p>
                       <p className="mt-2 text-ink">{p.read_time}</p>
                     </div>
@@ -55,7 +55,7 @@ export default function Blog() {
                 ))}
               </ul>
             ) : (
-              <p role="status" className="border-t-4 border-blue bg-white p-7">No articles match. <button type="button" className="link" onClick={() => { setQuery(''); setCategory('All') }}>Show all articles</button></p>
+              <p role="status" className="bg-white p-7">No articles match. <button type="button" className="link" onClick={() => { setQuery(''); setCategory('All') }}>Show all articles</button></p>
             )}
           </>
         )}

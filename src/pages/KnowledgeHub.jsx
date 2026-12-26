@@ -10,7 +10,7 @@ export default function KnowledgeHub() {
 
   return (
     <>
-      <PageHeader title="Knowledge hub" word="ज्ञान" path="/knowledge-hub" lead="Free learning paths, plain explanations of technical terms and the tools we recommend." crumbs={[['/education', 'Education']]} />
+      <PageHeader title="Knowledge hub" nepali="ज्ञान केन्द्र" path="/knowledge-hub" lead="Free learning paths, plain explanations of technical terms and the tools we recommend." crumbs={[['/education', 'Education']]} />
       <Section tone="tint" title="Learning paths" text="Follow the steps in order. Each one builds on the last.">
         <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
           {learningPaths.map((path) => (

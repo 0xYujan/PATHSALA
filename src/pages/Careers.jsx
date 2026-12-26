@@ -8,7 +8,7 @@ export default function Careers() {
   const [job, setJob] = useState(null)
   return (
     <>
-      <PageHeader title="Careers" word="रोजगारी" path="/careers" lead="Join a small team of engineers, researchers and teachers working on AI, software and Nepali language technology." />
+      <PageHeader title="Careers" nepali="रोजगारीका अवसर" path="/careers" lead="Join a small team of engineers, researchers and teachers working on AI, software and Nepali language technology." />
       <Section tone="tint" title="Open roles">
         <ul className="border-t border-line">
           {jobs.map((j) => (

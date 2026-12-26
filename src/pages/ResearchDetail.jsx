@@ -5,8 +5,6 @@ import PaperList from '../components/PaperList'
 import { papers, researchData } from '../data/researchData'
 import NotFound from './NotFound'
 
-const WORDS = { 'ai-research': 'भाषा', 'blockchain-research': 'पहिचान', 'digital-transformation-research': 'परिवर्तन' }
-
 export default function ResearchDetail() {
   const { slug } = useParams()
   const area = researchData.find((r) => r.slug === slug)
@@ -15,7 +13,7 @@ export default function ResearchDetail() {
 
   return (
     <>
-      <PageHeader title={area.title} lead={area.intro} word={WORDS[slug]} path={`/research/${slug}`} description={area.summary} crumbs={[['/research', 'Research']]}>
+      <PageHeader title={area.title} lead={area.intro} nepali={area.nepali} path={`/research/${slug}`} description={area.summary} crumbs={[['/research', 'Research']]}>
         <a href="#enquire" className="btn btn-primary">Work with us on this</a>
       </PageHeader>
       <div className="border-t border-line"><Split title="Current and recent projects">
@@ -23,7 +21,7 @@ export default function ResearchDetail() {
           {area.projects.map(([name, text, status]) => (
             <li key={name} className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_11rem]">
               <div><h3>{name}</h3><p className="mt-1">{text}</p></div>
-              <p className="font-semibold text-blue sm:text-right">{status}</p>
+              <p className="font-semibold text-pine sm:text-right">{status}</p>
             </li>
           ))}
         </ul>

@@ -3,6 +3,7 @@ export const programsData = [
     slug: 'startup-incubation',
     group: 'Join',
     title: 'Startup incubation',
+    nepali: 'स्टार्टअप इन्क्युबेसन',
     summary: 'Engineering help and computing time for early-stage startups.',
     intro: 'We help founders get from an idea to a product people can use. Startups in the program work with our engineers, get time on our GPU servers and present the result to partners and investors.',
     offers: [
@@ -26,6 +27,7 @@ export const programsData = [
     slug: 'internship-programs',
     group: 'Join',
     title: 'Internships',
+    nepali: 'इन्टर्नसिप',
     summary: '12 weeks on real projects with a mentor.',
     intro: 'Interns join a project team, take on real tasks and have their code reviewed by senior developers. It is open to students and recent graduates.',
     offers: [
@@ -48,6 +50,7 @@ export const programsData = [
     slug: 'innovation-hub',
     group: 'Join',
     title: 'Innovation hub',
+    nepali: 'नवप्रवर्तन केन्द्र',
     summary: 'A shared workspace for trying things out.',
     intro: 'A place for developers, researchers and students to build prototypes together. Approved open-source projects can use the space and basic computing for free.',
     offers: [
@@ -70,6 +73,7 @@ export const programsData = [
     slug: 'community-programs',
     group: 'Join',
     title: 'Community programs',
+    nepali: 'सामुदायिक कार्यक्रम',
     summary: 'Free places, mentors and event support for local tech groups.',
     intro: 'We support student clubs, meetups and open-source groups in Nepal with free course places, workshops and mentoring, especially for people who are underrepresented in technology.',
     offers: [
@@ -92,6 +96,7 @@ export const programsData = [
     slug: 'student-success-stories',
     group: 'Join',
     title: 'Student stories',
+    nepali: 'विद्यार्थीका कथा',
     summary: 'Studied with us? Tell the next student how it went.',
     intro: 'We are collecting stories from people who have studied or interned with us. With your permission, we will publish them here in your own words.',
     offers: [
@@ -112,6 +117,7 @@ export const programsData = [
     slug: 'global-partnerships',
     group: 'Partner',
     title: 'International partnerships',
+    nepali: 'अन्तर्राष्ट्रिय साझेदारी',
     summary: 'Development teams in Nepal for agencies and companies abroad.',
     intro: 'We work with agencies and companies abroad that need more engineering capacity. You can hand over a whole project or add our developers to your own team.',
     offers: [
@@ -134,6 +140,7 @@ export const programsData = [
     slug: 'academic-collaborations',
     group: 'Partner',
     title: 'Academic collaborations',
+    nepali: 'प्राज्ञिक सहकार्य',
     summary: 'Courses, hackathons and joint research with universities.',
     intro: 'We help universities and colleges add practical technology courses, train teachers and give students real project experience. Our researchers also work with faculty on joint studies.',
     offers: [
@@ -156,6 +163,7 @@ export const programsData = [
     slug: 'industry-collaborations',
     group: 'Partner',
     title: 'Industry collaborations',
+    nepali: 'औद्योगिक सहकार्य',
     summary: 'Build and test a prototype with us before you commit.',
     intro: 'When a technology looks promising but unproven, we can build a small version with your engineers, measure it and tell you honestly whether it is worth scaling.',
     offers: [

@@ -6,7 +6,7 @@ const rows = (group) => programsData.filter((p) => p.group === group).map((p) =>
 export default function Programs() {
   return (
     <>
-      <PageHeader title="Programs" word="कार्यक्रम" path="/programs" lead="Ways to join us or work with us, for founders, students, universities and companies." />
+      <PageHeader title="Programs" nepali="कार्यक्रमहरू" path="/programs" lead="Ways to join us or work with us, for founders, students, universities and companies." />
       <div className="border-t border-line">
         <Split title="Join us" text="For people who want to learn, build or start something." tone="tint"><LinkRows items={rows('Join')} /></Split>
         <Split title="Partner with us" text="For organizations that want to work together."><LinkRows items={rows('Partner')} /></Split>

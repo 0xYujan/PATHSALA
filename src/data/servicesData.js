@@ -10,6 +10,7 @@ export const servicesData = [
     slug: 'ai-ml-training',
     group: 'ai',
     title: 'AI and machine learning training',
+    nepali: 'एआई र मेसिन लर्निङ तालिम',
     summary: 'Hands-on courses that take you from Python basics to a deployed model.',
     intro: 'Learn how machine learning works by building with it. The training covers data preparation, classic models, neural networks, language models and deployment. Individuals can join a cohort, and companies can book a version shaped around their own work.',
     gets: [
@@ -37,6 +38,7 @@ export const servicesData = [
     slug: 'ai-workshops',
     group: 'ai',
     title: 'AI workshops',
+    nepali: 'एआई कार्यशाला',
     summary: 'One-day and multi-day sessions on using generative AI at work.',
     intro: 'Short, practical workshops for companies, schools and universities. Your team learns to use language models, coding assistants and automation tools on tasks they already do, and leaves with something working.',
     gets: [
@@ -62,6 +64,7 @@ export const servicesData = [
     slug: 'ai-consulting',
     group: 'ai',
     title: 'AI consulting',
+    nepali: 'एआई परामर्श',
     summary: 'Independent advice on where AI fits, what it costs and how to build it.',
     intro: 'We help you decide whether an AI project is worth doing, and how to do it without overspending. That includes choosing models, designing document search and assistants, protecting sensitive records and estimating running costs.',
     gets: [
@@ -88,6 +91,7 @@ export const servicesData = [
     slug: 'web-development',
     group: 'software',
     title: 'Web development',
+    nepali: 'वेबसाइट निर्माण',
     summary: 'Fast, accessible websites and web applications.',
     intro: 'We design and build company websites, portals and web applications with React and Next.js. Pages load quickly, work on every screen size and are easy for your team to update.',
     gets: [
@@ -115,6 +119,7 @@ export const servicesData = [
     slug: 'saas-development',
     group: 'software',
     title: 'SaaS development',
+    nepali: 'क्लाउड सफ्टवेयर निर्माण',
     summary: 'Cloud products with accounts, billing and room to grow.',
     intro: 'We take subscription software from an idea to a launched product. We scope a small first version, then build the accounts, permissions, billing and dashboards that a cloud product needs.',
     gets: [
@@ -142,6 +147,7 @@ export const servicesData = [
     slug: 'mobile-app-development',
     group: 'software',
     title: 'Mobile app development',
+    nepali: 'मोबाइल एप निर्माण',
     summary: 'iOS and Android apps that keep working on a weak connection.',
     intro: 'We build mobile apps with React Native or Flutter, and native Swift or Kotlin where a project needs it. Many users in Nepal are on slow or unstable connections, so we plan for offline use from the start.',
     gets: [
@@ -168,6 +174,7 @@ export const servicesData = [
     slug: 'it-consultancy',
     group: 'software',
     title: 'IT consultancy',
+    nepali: 'सूचना प्रविधि परामर्श',
     summary: 'A second opinion on your systems, security and cloud bill.',
     intro: 'Choosing the wrong technology is expensive to undo. We review what you have, point out the risks and recommend what to change first. Our advice is not tied to any vendor.',
     gets: [
@@ -193,6 +200,7 @@ export const servicesData = [
     slug: 'support-maintenance',
     group: 'software',
     title: 'Support and maintenance',
+    nepali: 'सहयोग र मर्मतसम्भार',
     summary: 'Updates, backups, monitoring and fixes for software you already run.',
     intro: 'Software needs care after launch. We watch your systems, apply updates, keep tested backups and fix problems, whether or not we built the original.',
     gets: [
@@ -219,6 +227,7 @@ export const servicesData = [
     slug: 'corporate-training',
     group: 'education',
     title: 'Corporate training',
+    nepali: 'संस्थागत तालिम',
     summary: 'Cloud, DevOps and engineering skills for the team you already have.',
     intro: 'We train software engineers, managers and system administrators in the practices they need next: automated deployment, cloud architecture, API design, testing and database work. Sessions run at your office or online.',
     gets: [
@@ -245,6 +254,7 @@ export const servicesData = [
     slug: 'educational-consulting',
     group: 'education',
     title: 'Educational consulting',
+    nepali: 'शैक्षिक परामर्श',
     summary: 'Curriculum, digital classrooms and AI policy for schools and colleges.',
     intro: 'We work with schools, colleges and universities to update what they teach and how they teach it. That can mean a new data science elective, a learning management system or a sensible policy on student use of AI.',
     gets: [
@@ -270,6 +280,7 @@ export const servicesData = [
     slug: 'nepali-language-classes',
     group: 'education',
     title: 'Nepali language classes',
+    nepali: 'नेपाली भाषा कक्षा',
     summary: 'Conversation, Devanagari and culture for people living in Nepal.',
     intro: 'Classes for expatriates, diplomats, researchers and NGO staff, taught by native speakers. You learn to hold everyday conversations, read Devanagari and understand the customs behind the language.',
     gets: [
@@ -296,6 +307,7 @@ export const servicesData = [
     slug: 'digital-marketing',
     group: 'marketing',
     title: 'Digital marketing',
+    nepali: 'डिजिटल मार्केटिङ',
     summary: 'Search and social campaigns you can trace to results.',
     intro: 'We plan and run campaigns on Google and Meta, write the ads and emails, and build the landing pages behind them. Tracking is set up first, so you can see what each rupee or dollar brought in.',
     gets: [
@@ -321,6 +333,7 @@ export const servicesData = [
     slug: 'seo-services',
     group: 'marketing',
     title: 'SEO services',
+    nepali: 'एसईओ सेवा',
     summary: 'Technical fixes and useful content that help people find you in search.',
     intro: 'We find what is holding your site back in search and fix it. The work covers page speed, structure, keywords and content. Nobody can promise a first-place ranking, but we can show you steady, measured progress.',
     gets: [
