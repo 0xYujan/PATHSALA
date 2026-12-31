@@ -2,12 +2,16 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { getContent } from './api'
 
 // All text, lists and settings come from the backend, where admins edit them.
-// The last copy is kept in the browser, so that later visits start at once.
+// The last copy is kept in the browser, so that later visits start at once. A copy from another
+// build is not used, because it can lack fields that the pages of this build need.
 const STORE = 'pathshala-content'
 const Content = createContext(null)
 
 const readCopy = () => {
-  try { return JSON.parse(localStorage.getItem(STORE)) } catch { return null }
+  try {
+    const { build, content } = JSON.parse(localStorage.getItem(STORE))
+    return build === __BUILD__ ? content : null
+  } catch { return null }
 }
 
 // Lets any text say {phone}, {email}, {address}, {replyTime} or {name}.
@@ -29,7 +33,7 @@ export function ContentProvider({ children }) {
     try {
       const fresh = await getContent()
       setRaw((old) => (JSON.stringify(old) === JSON.stringify(fresh) ? old : fresh))
-      try { localStorage.setItem(STORE, JSON.stringify(fresh)) } catch { /* Storage is full or turned off. */ }
+      try { localStorage.setItem(STORE, JSON.stringify({ build: __BUILD__, content: fresh })) } catch { /* Storage is full or turned off. */ }
     } catch {
       setFailed(true)
     } finally {
