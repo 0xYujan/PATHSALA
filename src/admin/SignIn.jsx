@@ -44,6 +44,10 @@ export function SignIn({ onDone, ended }) {
         <Failure text={state.message} />
         <button className="btn btn-primary" disabled={state.busy}>{state.busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
+      <details className="mt-5">
+        <summary className="link inline-block cursor-pointer">Forgot your password?</summary>
+        <p className="mt-2">Ask an owner to set a new one for you under Accounts. If you are the only owner, the README explains how to set one on the server.</p>
+      </details>
     </Frame>
   )
 }

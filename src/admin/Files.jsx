@@ -3,6 +3,7 @@ import { FileText, Trash2, Upload } from 'lucide-react'
 import { mediaUrl } from '../lib/api'
 import api, { problem, upload } from './api'
 import { Dialog, Title, Waiting, useLoad, useSay } from './parts'
+import shrink from './shrink'
 
 const ACCEPT = { image: 'image/jpeg,image/png,image/webp,image/avif,image/gif', pdf: 'application/pdf' }
 const size = (bytes) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
@@ -17,7 +18,7 @@ function UploadBox({ kind, onDone }) {
     setBusy(true)
     const done = []
     for (const file of files) {
-      try { done.push(await upload(file)) } catch (err) { say.show(`${file.name}: ${problem(err).message}`, true) }
+      try { done.push(await upload(await shrink(file))) } catch (err) { say.show(`${file.name}: ${problem(err).message}`, true) }
     }
     setBusy(false)
     if (done.length) onDone(done)
@@ -31,7 +32,7 @@ function UploadBox({ kind, onDone }) {
     >
       <input id={id} type="file" multiple className="peer sr-only" accept={kind ? ACCEPT[kind] : `${ACCEPT.image},${ACCEPT.pdf}`} disabled={busy} onChange={(e) => { send([...e.target.files]); e.target.value = '' }} />
       <label htmlFor={id} className="btn btn-primary cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-marigold"><Upload size={18} aria-hidden="true" />{busy ? 'Uploading…' : 'Upload'}</label>
-      <p>{kind === 'pdf' ? 'Or drop a PDF here, up to 25 MB.' : kind === 'image' ? 'Or drop a picture here: JPG, PNG, WebP, AVIF or GIF, up to 8 MB.' : 'Or drop files here: pictures up to 8 MB, PDFs up to 25 MB.'}</p>
+      <p>{kind === 'pdf' ? 'Or drop a PDF here, up to 25 MB.' : kind === 'image' ? 'Or drop a picture here: JPG, PNG, WebP, AVIF or GIF. Big photos are made smaller for you.' : 'Or drop pictures and PDFs here. Big photos are made smaller for you.'}</p>
     </div>
   )
 }

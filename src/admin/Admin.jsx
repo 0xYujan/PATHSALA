@@ -88,12 +88,12 @@ function Workspace({ user, setUser, onSignedOut }) {
   return (
     <Panel.Provider value={{ schema, reloadSchema, user, setUser, unread, countUnread, signOut }}>
       <div className="admin">
-        <div className="sticky top-0 z-30 flex h-14 items-center justify-between bg-ink px-4 text-white lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-ink px-4 text-white lg:hidden">
           <span className="font-display text-lg font-semibold">AI Pathshala admin</span>
           <button type="button" className="flex h-11 items-center gap-2 px-2 font-semibold" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}{open ? 'Close' : 'Menu'}
           </button>
-        </div>
+        </header>
         {open && <button type="button" aria-label="Close menu" className="fixed inset-0 z-30 bg-ink/50 lg:hidden" onClick={() => setOpen(false)} />}
         <Sidebar open={open} />
         <main className="px-4 py-7 sm:px-8 lg:ml-64">

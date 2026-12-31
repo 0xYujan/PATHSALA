@@ -26,7 +26,7 @@ export default function ResearchLibrary() {
           </div>
           <Filters label="Filter by topic" options={[all, ...new Set(papers.map((p) => p.category))]} value={category || all} onChange={(c) => setCategory(c === all ? null : c)} />
         </div>
-        {found.length > 0 ? <PaperList papers={found} /> : (
+        {found.length > 0 ? <PaperList papers={found} heading="h2" /> : (
           <p role="status" className="bg-white p-7">{page.search.empty} <button type="button" className="link" onClick={() => { setQuery(''); setCategory(null) }}>{page.search.reset}</button></p>
         )}
       </Section>

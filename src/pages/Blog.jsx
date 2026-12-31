@@ -28,7 +28,7 @@ export default function Blog() {
     <>
       <PageTop page={page} path="/blog" />
       <Section tone="tint" className="!pt-12">
-        {status === 'loading' && <p role="status">Loading articles…</p>}
+        {status === 'loading' && <p role="status" className="min-h-screen">Loading articles…</p>}
         {status === 'failed' && (
           <p role="alert" className="bg-white p-7">The articles did not load. <button type="button" className="link" onClick={load}>{retry}</button></p>
         )}

@@ -27,7 +27,7 @@ export default function BlogPost() {
   if (status === 'missing') return <NotFound />
   if (status !== 'ready') {
     return (
-      <div className="wrap min-h-[60vh] py-24">
+      <div className="wrap min-h-screen py-24">
         {status === 'loading' ? <p role="status">Loading article…</p> : (
           <p role="alert">The article did not load. <Link to="/blog" className="link">{header.title}</Link></p>
         )}
