@@ -7,10 +7,11 @@ const api = axios.create({ baseURL: API_URL, timeout: 15000 })
 
 export const getContent = () => api.get('/content').then((r) => r.data)
 
-export const sendMessage = ({ name, email, message }) =>
-  api.post('/contact', { name: name.trim(), email: email.trim(), message: message.trim() })
+// `extra` comes from the hidden field in Trap.jsx.
+export const sendMessage = ({ name, email, message, extra = '' }) =>
+  api.post('/contact', { name: name.trim(), email: email.trim(), message: message.trim(), extra })
 
-export const subscribe = (email) => api.post('/subscribe', { email: email.trim() })
+export const subscribe = (email, extra = '') => api.post('/subscribe', { email: email.trim(), extra })
 
 export const getPosts = () => api.get('/blogs').then((r) => r.data)
 

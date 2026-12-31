@@ -24,7 +24,9 @@ import Projects from './pages/Projects.jsx'
 import Blog from './pages/Blog.jsx'
 import BlogPost from './pages/BlogPost.jsx'
 import Contact from './pages/Contact.jsx'
+import Privacy from './pages/Privacy.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Broken from './pages/Broken.jsx'
 
 // Loaded only when someone opens /admin.
 const Admin = lazy(() => import('./admin/Admin.jsx'))
@@ -74,7 +76,7 @@ function WebsiteWhenReady() {
 }
 
 const router = createBrowserRouter(createRoutesFromElements(
-  <>
+  <Route errorElement={<Broken />}>
     <Route path="/admin/*" element={<Suspense fallback={<p role="status" className="p-10">Loading…</p>}><Admin /></Suspense>} />
     <Route element={<WebsiteWhenReady />}>
       <Route path="/" element={<Home />} />
@@ -98,9 +100,10 @@ const router = createBrowserRouter(createRoutesFromElements(
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="*" element={<NotFound />} />
     </Route>
-  </>,
+  </Route>,
 ))
 
 export default function App() {

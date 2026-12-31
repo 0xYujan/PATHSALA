@@ -2,8 +2,6 @@
 import hashlib
 import hmac
 import secrets
-import time
-from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 from fastapi import Cookie, Depends, Header, HTTPException, Request, Response, status
@@ -13,8 +11,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..database.models import AdminSession, AdminUser
 from ..database.session import get_db
 from .config import settings
+from .limits import Limit
 
 COOKIE = "pathshala_admin"
+COOKIE_PATH = f"{settings.api_path}/admin"
 SESSION_LENGTH = timedelta(days=7)
 SCRYPT = {"n": 2**14, "r": 8, "p": 5}
 
@@ -36,30 +36,8 @@ UNKNOWN_USER_HASH = hash_password(secrets.token_hex(16))
 
 
 # ── Sign-in attempts ─────────────────────────────────────────
-class AttemptLimit:
-    """Allows a few wrong passwords, then makes the visitor wait. Kept in memory."""
-
-    def __init__(self, limit: int, window: int):
-        self.limit, self.window = limit, window
-        self.failures: dict[str, list[float]] = defaultdict(list)
-
-    def blocked(self, key: str) -> bool:
-        recent = [t for t in self.failures.get(key, []) if t > time.monotonic() - self.window]
-        if recent:
-            self.failures[key] = recent
-        else:
-            self.failures.pop(key, None)
-        return len(recent) >= self.limit
-
-    def fail(self, key: str) -> None:
-        self.failures[key].append(time.monotonic())
-
-    def clear(self, key: str) -> None:
-        self.failures.pop(key, None)
-
-
-by_account = AttemptLimit(limit=8, window=15 * 60)
-by_address = AttemptLimit(limit=30, window=15 * 60)
+by_account = Limit(limit=8, window=15 * 60)
+by_address = Limit(limit=30, window=15 * 60)
 
 
 # ── Sessions ─────────────────────────────────────────────────
@@ -75,7 +53,7 @@ async def start_session(db: AsyncSession, response: Response, user: AdminUser) -
     user.last_login_at = now
     await db.commit()
     response.set_cookie(
-        COOKIE, token, max_age=int(SESSION_LENGTH.total_seconds()), path="/admin",
+        COOKIE, token, max_age=int(SESSION_LENGTH.total_seconds()), path=COOKIE_PATH,
         httponly=True, secure=settings.cookie_secure, samesite=settings.COOKIE_SAMESITE,
     )
 
@@ -84,7 +62,7 @@ async def end_session(db: AsyncSession, response: Response, token: str | None) -
     if token:
         await db.execute(delete(AdminSession).where(AdminSession.token_hash == token_hash(token)))
         await db.commit()
-    response.delete_cookie(COOKIE, path="/admin", secure=settings.cookie_secure, samesite=settings.COOKIE_SAMESITE)
+    response.delete_cookie(COOKIE, path=COOKIE_PATH, secure=settings.cookie_secure, samesite=settings.COOKIE_SAMESITE)
 
 
 async def from_admin_panel(request: Request, x_admin: str | None = Header(default=None)) -> None:

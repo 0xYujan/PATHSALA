@@ -9,10 +9,10 @@ import { Hills } from './Scene'
 import SEOHead from './SEOHead'
 
 // Top of every inner page. `nepali` is the same title in Nepali.
-export function PageHeader({ title, nepali, lead, path, crumbs = [], seo, description, children }) {
+export function PageHeader({ title, nepali, lead, path, crumbs = [], seo, description, image, children }) {
   return (
     <>
-      <SEOHead title={title} seoTitle={seo?.title} description={seo?.description || description || lead} path={path} crumbs={crumbs} />
+      <SEOHead title={title} seoTitle={seo?.title} description={seo?.description || description || lead} path={path} crumbs={crumbs} image={image} />
       <div className="relative overflow-hidden bg-sky pb-20 lg:pb-24">
         <Hills />
         <div className="wrap relative pb-8 pt-10 lg:pt-14">

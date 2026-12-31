@@ -2,31 +2,36 @@ import { useState } from 'react'
 import { subscribe } from '../lib/api'
 import { useCompany, usePage } from '../lib/content'
 import { Go } from './Go'
+import { Inline } from './Markdown'
+import Trap from './Trap'
 
 function Newsletter() {
   const text = usePage('footer').newsletter
   const [email, setEmail] = useState('')
+  const [extra, setExtra] = useState('')
   const [state, setState] = useState({ busy: false, ok: null, text: '' })
 
   const submit = async (e) => {
     e.preventDefault()
     setState({ busy: true, ok: null, text: '' })
     try {
-      const { data } = await subscribe(email)
-      setState({ busy: false, ok: true, text: data.message })
+      await subscribe(email, extra)
+      setState({ busy: false, ok: true, text: text.sent })
       setEmail('')
     } catch {
-      setState({ busy: false, ok: false, text: 'We could not sign you up. Check the address and try again.' })
+      setState({ busy: false, ok: false, text: text.failed })
     }
   }
 
   return (
-    <form onSubmit={submit} className="max-w-md">
+    <form onSubmit={submit} className="relative max-w-md">
+      <Trap value={extra} onChange={setExtra} />
       <label htmlFor="newsletter-email" className="font-display text-xl font-semibold text-white">{text.title}</label>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input id="newsletter-email" type="email" required autoComplete="email" placeholder={text.placeholder} value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
         <button className="btn btn-marigold shrink-0" disabled={state.busy}>{text.button}</button>
       </div>
+      {text.note && <p className="footer-note mt-3"><Inline text={text.note} /></p>}
       <p role="status" className={`mt-2 min-h-6 ${state.ok === false ? 'text-marigold' : 'text-sky'}`}>{state.text}</p>
     </form>
   )
@@ -35,7 +40,7 @@ function Newsletter() {
 export default function Footer() {
   const site = useCompany()
   const social = usePage('company').social.items
-  const { columns } = usePage('footer').links
+  const { links: { columns }, bottom } = usePage('footer')
   return (
     <footer className="bg-ink text-mist">
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:gap-20">
@@ -64,6 +69,7 @@ export default function Footer() {
       <div className="wrap"><div className="flex flex-col gap-3 border-t border-white/20 py-6 text-base sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} {site.name}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {bottom.links.map(({ to, label }) => <li key={to}><Go to={to} className="hover:text-white hover:underline">{label}</Go></li>)}
           {social.map((s) => (
             <li key={s.label}><a href={s.href} target="_blank" rel="noreferrer" className="hover:text-white hover:underline">{s.label}</a></li>
           ))}

@@ -97,7 +97,7 @@ SEO = section(
 )
 
 
-def cta(label="Red band at the bottom"):
+def cta(label="Band at the bottom"):
     return section("cta", label, [text("title", "Title"), area("text", "Text", optional=True), button("button", "Button")])
 
 
@@ -281,6 +281,14 @@ PAGES = {
         titled("form", "Contact form", ref("form", "Form", "forms")),
         SEO,
     ]),
+    "privacy": page("Privacy policy", "/privacy", [
+        header(),
+        section("policy", "Policy", [
+            text("updatedLabel", "Text before the date"), date("updated", "Last changed"),
+            field("markdown", "content", "Text", max=20000),
+        ]),
+        SEO,
+    ]),
     "notFound": page("Page not found", None, [
         header(button("primary", "Main button"), button("secondary", "Second button", optional=True)),
     ]),
@@ -296,6 +304,7 @@ PAGES = {
             link("map", "Map link", optional=True),
             text("replyTime", "How fast you reply"),
             link("url", "Website address"),
+            image("share", "Picture for sharing", hint="Facebook, LinkedIn and WhatsApp show it beside a link to the website. Leave empty to keep the current one. Best at 1200 by 630 pixels."),
         ], hint="Change a detail here and it changes everywhere on the website."),
         section("social", "Social links", [rows("items", "Links", [text("label", "Name"), link("href", "Address")], item="link", optional=True)]),
     ], group="Settings"),
@@ -323,7 +332,11 @@ PAGES = {
         section("links", "Links", [
             rows("columns", "Columns", [text("title", "Heading"), rows("links", "Links", [text("label", "Text"), link("to", "Goes to")], item="link")], item="column"),
         ]),
-        section("newsletter", "Newsletter sign-up", [text("title", "Title"), text("placeholder", "Example in the email box", optional=True), text("button", "Button")]),
+        section("newsletter", "Newsletter sign-up", [text("title", "Title"), text("placeholder", "Example in the email box", optional=True), text("button", "Button"),
+            text("note", "Below the box", optional=True, max=300, hint="To add a link, write [link text](address)."),
+            text("sent", "After signing up"), text("failed", "When signing up fails"),
+        ]),
+        section("bottom", "Last line", [rows("links", "Links", [text("label", "Text"), link("to", "Goes to")], item="link", optional=True)]),
     ], group="Settings"),
     "colors": page("Colors", "/", [
         section("colors", "Colors", [
@@ -340,6 +353,7 @@ PAGES = {
             text("name", "Name field"), text("email", "Email field"), text("optional", "After optional fields"), text("choose", "Empty choice in a list"),
             text("sending", "While sending"), text("sentTitle", "After sending: title"), text("again", "After sending: link"),
             text("failed", "When sending fails", max=300, hint="To add a link, write [link text](address)."),
+            text("consent", "Above the send button", optional=True, max=300, hint="To add a link, write [link text](address)."),
             text("talk", "Beside the form", max=300, hint="To add a link, write [link text](address)."),
         ]),
         section("errors", "Messages for wrong entries", [

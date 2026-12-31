@@ -5,8 +5,8 @@ import { usePanel } from './Admin'
 import api, { download, problem } from './api'
 import { Labeled, Pages, Tag, Title, Waiting, useLoad, useSay, when } from './parts'
 
-const STATUS = { new: ['New', 'yellow'], read: ['Read', 'gray'], replied: ['Replied', 'green'], archived: ['Archived', 'gray'] }
-const TABS = [['inbox', 'Inbox'], ['new', 'New'], ['replied', 'Replied'], ['archived', 'Archived']]
+const STATUS = { new: ['New', 'yellow'], read: ['Read', 'gray'], replied: ['Replied', 'green'], archived: ['Archived', 'gray'], spam: ['Spam', 'gray'] }
+const TABS = [['inbox', 'Inbox'], ['new', 'New'], ['replied', 'Replied'], ['archived', 'Archived'], ['spam', 'Spam']]
 const StatusTag = ({ status }) => <Tag color={STATUS[status][1]}>{STATUS[status][0]}</Tag>
 
 export function MessagesScreen() {
@@ -33,6 +33,10 @@ export function MessagesScreen() {
     } catch (err) { say.show(problem(err).message, true) }
   }
 
+  const testAlert = async () => {
+    try { await api.post('/messages/test-alert'); say.show(`Sent. Check ${data.email_alerts}.`) } catch (err) { say.show(problem(err).message, true) }
+  }
+
   return (
     <>
       <Title
@@ -41,7 +45,9 @@ export function MessagesScreen() {
       >
         Messages
       </Title>
-      {data && !data.email_alerts && <p className="card mb-5 px-5 py-3">Email alerts are off, so check here for new messages. To turn them on, fill in SMTP_USER, SMTP_PASS and NOTIFY_EMAIL in <code>Backend/.env</code>.</p>}
+      {data && !data.email_alerts && <p className="card mb-5 px-5 py-3">Email alerts are off, so check here for new messages. To turn them on, fill in SMTP_USER, SMTP_PASS and NOTIFY_EMAIL in the settings file of the backend. The README explains how.</p>}
+      {data?.email_alerts && <p className="mb-5">New messages are also sent to {data.email_alerts}. <button type="button" className="link" onClick={testAlert}>Send a test email</button></p>}
+      {show === 'spam' && <p className="mb-5">These came from programs that fill in forms. You get no email about them, and they are not in the download.</p>}
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4 border-b border-line">
         <div className="flex flex-wrap">
           {TABS.map(([key, label]) => (
@@ -59,8 +65,9 @@ export function MessagesScreen() {
       {chosen.length > 0 && (
         <div className="mb-3 flex flex-wrap items-center gap-2" role="region" aria-label="Chosen messages">
           <span className="mr-2 font-medium text-ink">{chosen.length} chosen</span>
-          <button type="button" className="btn btn-plain" onClick={() => act('read', 'marked as read')}>Mark as read</button>
-          {show !== 'archived' && <button type="button" className="btn btn-plain" onClick={() => act('archived', 'archived')}>Archive</button>}
+          <button type="button" className="btn btn-plain" onClick={() => act('read', show === 'spam' ? 'moved to the inbox' : 'marked as read')}>{show === 'spam' ? 'Not spam' : 'Mark as read'}</button>
+          {show !== 'archived' && show !== 'spam' && <button type="button" className="btn btn-plain" onClick={() => act('archived', 'archived')}>Archive</button>}
+          {show !== 'spam' && <button type="button" className="btn btn-plain" onClick={() => act('spam', 'marked as spam')}>Mark as spam</button>}
           <button type="button" className="btn btn-danger" onClick={() => act('delete', 'deleted')}>Delete</button>
         </div>
       )}
@@ -132,7 +139,7 @@ export function MessageScreen() {
       <div className="mt-4 flex flex-wrap gap-2">
         <a className="btn btn-primary" href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`}><Reply size={18} aria-hidden="true" />Reply by email</a>
         {m.status !== 'replied' && <button type="button" className="btn btn-plain" onClick={() => change({ status: 'replied' }, 'Marked as replied.')}>Mark as replied</button>}
-        {m.status === 'archived'
+        {['archived', 'spam'].includes(m.status)
           ? <button type="button" className="btn btn-plain" onClick={() => change({ status: 'read' }, 'Moved to the inbox.')}>Move to inbox</button>
           : <button type="button" className="btn btn-plain" onClick={() => change({ status: 'archived' }, 'Archived.')}>Archive</button>}
         <button type="button" className="btn btn-danger" onClick={remove}><Trash2 size={18} aria-hidden="true" />Delete</button>

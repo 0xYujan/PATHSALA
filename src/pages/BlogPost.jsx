@@ -37,7 +37,7 @@ export default function BlogPost() {
 
   return (
     <>
-      <PageHeader title={post.title} lead={post.excerpt} path={`/blog/${slug}`} crumbs={[['/blog', header.title]]} />
+      <PageHeader title={post.title} lead={post.excerpt} path={`/blog/${slug}`} image={post.cover} crumbs={[['/blog', header.title]]} />
       <article className="border-t border-line">
         <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-8 py-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:py-20">
           <div className="lg:border-t lg:border-line lg:pt-4">

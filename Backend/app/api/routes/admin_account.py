@@ -7,6 +7,7 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...core.config import settings
+from ...core.limits import address_of
 from ...core.security import (
     COOKIE, UNKNOWN_USER_HASH, by_account, by_address, check_password, current_admin, current_owner,
     end_session, hash_password, start_session, token_hash,
@@ -36,11 +37,11 @@ async def setup_state(db: AsyncSession = Depends(get_db)) -> dict:
 @router.post("/setup", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 async def setup(payload: FirstAdmin, request: Request, response: Response, db: AsyncSession = Depends(get_db)):
     if not settings.is_development:
-        address = request.client.host if request.client else "unknown"
-        if by_address.blocked(address):
+        address = address_of(request)
+        if by_address.reached(address):
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many attempts. Wait 15 minutes, then try again.")
         if not settings.SETUP_CODE or not hmac.compare_digest(payload.code.encode(), settings.SETUP_CODE.encode()):
-            by_address.fail(address)
+            by_address.add(address)
             raise HTTPException(status.HTTP_403_FORBIDDEN, "That is not the setup code. It is SETUP_CODE in the backend settings.")
     hashed = await run_in_threadpool(hash_password, payload.password)
     await db.execute(text("SELECT pg_advisory_xact_lock(7262)"))
@@ -57,14 +58,14 @@ async def setup(payload: FirstAdmin, request: Request, response: Response, db: A
 # ── Signing in and out ───────────────────────────────────────
 @router.post("/login", response_model=UserOut)
 async def login(payload: SignIn, request: Request, response: Response, db: AsyncSession = Depends(get_db)):
-    account, address = payload.email.lower(), request.client.host if request.client else "unknown"
-    if by_account.blocked(account) or by_address.blocked(address):
+    account, address = payload.email.lower(), address_of(request)
+    if by_account.reached(account) or by_address.reached(address):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many wrong passwords. Wait 15 minutes, then try again.")
     user = await find(db, payload.email)
     correct = await run_in_threadpool(check_password, payload.password, user.password_hash if user else UNKNOWN_USER_HASH)
     if not user or not correct or not user.is_active:
-        by_account.fail(account)
-        by_address.fail(address)
+        by_account.add(account)
+        by_address.add(address)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "That email and password do not match an account.")
     by_account.clear(account)
     await start_session(db, response, user)
@@ -86,10 +87,10 @@ async def change_password(
     payload: PasswordChange, user: AdminUser = Depends(current_admin), db: AsyncSession = Depends(get_db),
     token: str | None = Cookie(default=None, alias=COOKIE),
 ):
-    if by_account.blocked(user.email.lower()):
+    if by_account.reached(user.email.lower()):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Too many wrong passwords. Wait 15 minutes, then try again.")
     if not await run_in_threadpool(check_password, payload.current, user.password_hash):
-        by_account.fail(user.email.lower())
+        by_account.add(user.email.lower())
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Your current password is not correct.")
     user.password_hash = await run_in_threadpool(hash_password, payload.password)
     # Signs out every other browser.

@@ -21,13 +21,22 @@ REQUIRED = {("forms", "general")}
 
 # ── First start ──────────────────────────────────────────────
 async def add_first_content(db: AsyncSession) -> None:
-    """Fills in pages and lists that have never been saved. Never touches existing content."""
+    """Fills in pages, lists and fields that have never been saved. Never touches existing content."""
     await db.execute(text("SELECT pg_advisory_xact_lock(7261)"))
     first = json.loads(FIRST_CONTENT.read_text(encoding="utf-8"))
-    pages = set(await db.scalars(select(ContentPage.key)))
+    pages = {p.key: p for p in await db.scalars(select(ContentPage))}
     for key in PAGES:
         if key not in pages:
             db.add(ContentPage(key=key, data=first["pages"][key]))
+            continue
+        # A newer version of the website can have fields that this page was saved without.
+        page = pages[key]
+        for section, fields in first["pages"][key].items():
+            saved = page.data.setdefault(section, {})
+            missing = {k: v for k, v in fields.items() if k not in saved}
+            if missing:
+                saved.update(missing)
+                flag_modified(page, "data")
     seeded = set(await db.scalars(select(ContentSeed.collection)))
     for name in COLLECTIONS:
         if name not in seeded:
@@ -59,6 +68,11 @@ async def get_items(db: AsyncSession, name: str, published_only: bool = False) -
     if published_only:
         query = query.where(ContentItem.published)
     return in_order(name, list(await db.scalars(query)))
+
+
+async def website_address(db: AsyncSession) -> str:
+    company = await db.get(ContentPage, "company")
+    return company.data["company"]["url"].rstrip("/")
 
 
 async def website_content(db: AsyncSession) -> dict:

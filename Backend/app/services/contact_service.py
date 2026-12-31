@@ -12,6 +12,7 @@ async def save_contact(db: AsyncSession, payload: ContactCreate) -> ContactMessa
         name=payload.name,
         email=payload.email,
         message=payload.message,
+        status="spam" if payload.extra else "new",
     )
     db.add(record)
     await db.commit()

@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { sendMessage } from '../lib/api'
 import { useCompany, useLabels, useList } from '../lib/content'
 import { Inline } from './Markdown'
+import Trap from './Trap'
 
 const isEmail = (v) => /^\S+@\S+\.\S+$/.test(v)
 
@@ -15,6 +16,7 @@ export default function EnquiryForm({ kind = 'general', subject = '' }) {
   const [values, setValues] = useState({})
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [extra, setExtra] = useState('')
 
   const set = (name) => (e) => {
     const { value } = e.target
@@ -51,7 +53,7 @@ export default function EnquiryForm({ kind = 'general', subject = '' }) {
       values.message?.trim() && `\n${values.message.trim()}`,
     ].filter(Boolean)
     try {
-      await sendMessage({ name: values.name, email: values.email, message: lines.join('\n') })
+      await sendMessage({ name: values.name, email: values.email, message: lines.join('\n'), extra })
       setStatus('sent')
       setValues({})
     } catch {
@@ -100,7 +102,8 @@ export default function EnquiryForm({ kind = 'general', subject = '' }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="relative grid gap-x-5 gap-y-5 sm:grid-cols-2">
+      <Trap value={extra} onChange={setExtra} />
       {field({ name: 'name', label: labels.name, autoComplete: 'name' })}
       {field({ name: 'email', label: labels.email, type: 'email', autoComplete: 'email' })}
       {config.fields.map((f) => field({ ...f, wide: config.fields.length === 1 }))}
@@ -111,6 +114,7 @@ export default function EnquiryForm({ kind = 'general', subject = '' }) {
             <Inline text={labels.failed} />
           </p>
         )}
+        {labels.consent && <p className="mb-4 max-w-[60ch]"><Inline text={labels.consent} /></p>}
         <button className="btn btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
           {status === 'sending' ? labels.sending : config.button}
         </button>

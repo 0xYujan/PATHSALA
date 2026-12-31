@@ -2,19 +2,21 @@ import { useState } from 'react'
 import { mediaUrl, sendMessage } from '../lib/api'
 import { useLabels } from '../lib/content'
 import { Inline } from './Markdown'
+import Trap from './Trap'
 import { Dialog } from './ui'
 
 function RequestCopy({ paper, onClose }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle')
+  const [extra, setExtra] = useState('')
   const { forms, papers: labels } = useLabels()
 
   const submit = async (e) => {
     e.preventDefault()
     setStatus('sending')
     try {
-      await sendMessage({ name, email, message: `Subject: Paper request\nPaper: ${paper.title} (${paper.year})` })
+      await sendMessage({ name, email, message: `Subject: Paper request\nPaper: ${paper.title} (${paper.year})`, extra })
       setStatus('sent')
     } catch {
       setStatus('failed')
@@ -26,7 +28,8 @@ function RequestCopy({ paper, onClose }) {
       {status === 'sent' ? (
         <p role="status">{labels.sentText}</p>
       ) : (
-        <form onSubmit={submit} className="grid gap-4">
+        <form onSubmit={submit} className="relative grid gap-4">
+          <Trap value={extra} onChange={setExtra} />
           <p>{paper.title}</p>
           <div>
             <label htmlFor="paper-name" className="mb-1.5 block font-medium text-ink">{forms.name}</label>
@@ -37,6 +40,7 @@ function RequestCopy({ paper, onClose }) {
             <input id="paper-email" className="field" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           {status === 'failed' && <p role="alert" className="text-[#b3261e]"><Inline text={forms.failed} /></p>}
+          {forms.consent && <p><Inline text={forms.consent} /></p>}
           <button className="btn btn-primary" disabled={status === 'sending'}>{status === 'sending' ? forms.sending : labels.send}</button>
         </form>
       )}

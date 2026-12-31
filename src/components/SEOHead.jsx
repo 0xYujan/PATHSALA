@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { mediaUrl } from '../lib/api'
 import { useCompany, usePage } from '../lib/content'
 
 const setMeta = (attr, key, content) => {
@@ -12,10 +13,12 @@ const setMeta = (attr, key, content) => {
 }
 
 // Sets the title, description, canonical link and structured data for a page.
-// `seoTitle` replaces the title in search results.
-export default function SEOHead({ title, seoTitle, description, path = '/', crumbs = [] }) {
+// `seoTitle` replaces the title in search results. In production the server writes the same
+// title, description and picture into the page first (see Backend/app/website.py).
+export default function SEOHead({ title, seoTitle, description, path = '/', crumbs = [], image }) {
   const site = useCompany()
   const social = usePage('company').social.items
+  const picture = mediaUrl((image || site.share)?.src) || '/share.png'
   const crumbKey = JSON.stringify(crumbs)
 
   useEffect(() => {
@@ -29,7 +32,8 @@ export default function SEOHead({ title, seoTitle, description, path = '/', crum
     setMeta('property', 'og:url', url)
     setMeta('property', 'og:type', 'website')
     setMeta('property', 'og:site_name', site.name)
-    setMeta('name', 'twitter:card', 'summary')
+    setMeta('property', 'og:image', new URL(picture, `${base}/`).href)
+    setMeta('name', 'twitter:card', 'summary_large_image')
 
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (!canonical) {
@@ -61,7 +65,7 @@ export default function SEOHead({ title, seoTitle, description, path = '/', crum
     ])
     document.head.appendChild(script)
     return () => script.remove()
-  }, [title, seoTitle, description, path, crumbKey, site, social])
+  }, [title, seoTitle, description, path, crumbKey, site, social, picture])
 
   return null
 }

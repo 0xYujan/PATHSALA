@@ -21,7 +21,7 @@ class ContactMessage(Base):
     email:      Mapped[str]      = mapped_column(String(254), nullable=False, index=True)
     message:    Mapped[str]      = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = created()
-    # new, read, replied or archived
+    # new, read, replied, archived or spam
     status:     Mapped[str]      = mapped_column(String(20), server_default="new", nullable=False)
     notes:      Mapped[str]      = mapped_column(Text, server_default="", nullable=False)
 

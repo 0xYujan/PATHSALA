@@ -689,6 +689,22 @@
         "description": ""
       }
     },
+    "privacy": {
+      "header": {
+        "title": "Privacy policy",
+        "nepali": "गोपनीयता नीति",
+        "lead": "What we do with the details you send us, in plain words."
+      },
+      "policy": {
+        "updatedLabel": "Last changed",
+        "updated": "2026-12-31",
+        "content": "### Who we are\n\n{name} runs this website. Our office is in {address}. For any question about your details, write to [{email}](mailto:{email}) or call [{phone}](tel:{phone}).\n\n### What we collect\n\n- **When you send a form:** your name, your email address, your message and your answers to the other questions on that form.\n- **When you sign up for articles:** your email address.\n- **When you open a page:** our server notes your IP address, the time and the page you asked for. We use this only to keep the website safe and working.\n\nYou choose what to send us. Please leave out anything we do not need, such as ID numbers or health details.\n\n### What we use it for\n\nWe use your details to answer you, to arrange the course, project or event you asked about, and to send you articles if you signed up for them. We will ask you first if we want to use them for anything else.\n\nWe do not sell your details, and there is no advertising or visitor tracking on this website.\n\n### Who can see it\n\nOur own team can see what you send. The companies that run our website and email also store it, so that those services work. We give details to anyone else only if you agree or the law requires it.\n\n### How long we keep it\n\nWe keep your messages for as long as we need them to help you, and then delete them. We keep your address on the article list until you ask us to remove it.\n\n### Cookies\n\nVisitors do not get cookies from this website. Your browser keeps a copy of the website's text so that pages open faster. Members of our team get one cookie when they sign in to manage the website.\n\n### Your choices\n\nYou can ask us to show you the details we have about you, correct them or delete them. You can also ask us to stop sending you articles. Write to [{email}](mailto:{email}) from the address you used with us.\n\nIf you are under 18, please ask a parent or guardian before you send us your details.\n\n### Changes to this policy\n\nIf we change this policy, we will publish the new version here and change the date at the top."
+      },
+      "seo": {
+        "title": "",
+        "description": ""
+      }
+    },
     "notFound": {
       "header": {
         "title": "We could not find that page",
@@ -714,7 +730,8 @@
         "address": "Dhumbarahi, Kathmandu, Nepal",
         "map": "https://www.google.com/maps/search/?api=1&query=Dhumbarahi%2C%20Kathmandu%2C%20Nepal",
         "replyTime": "We reply within one business day.",
-        "url": "https://aipathshalaglobal.com"
+        "url": "https://aipathshalaglobal.com",
+        "share": null
       },
       "social": {
         "items": [
@@ -972,7 +989,18 @@
       "newsletter": {
         "title": "Get new articles by email",
         "placeholder": "you@example.com",
-        "button": "Sign up"
+        "button": "Sign up",
+        "note": "We use your address only to send you articles. [Privacy policy](/privacy)",
+        "sent": "Thank you. You will get our next articles by email.",
+        "failed": "We could not sign you up. Check the address and try again."
+      },
+      "bottom": {
+        "links": [
+          {
+            "to": "/privacy",
+            "label": "Privacy policy"
+          }
+        ]
       }
     },
     "colors": {
@@ -995,7 +1023,8 @@
         "sentTitle": "Thank you. We have your message.",
         "again": "Send another message",
         "failed": "Your message was not sent. Please try again, or email [{email}](mailto:{email}).",
-        "talk": "Prefer to talk? Call [{phone}](tel:{phone}) or see our [contact page](/contact)."
+        "talk": "Prefer to talk? Call [{phone}](tel:{phone}) or see our [contact page](/contact).",
+        "consent": "We use these details only to answer you. See our [privacy policy](/privacy)."
       },
       "errors": {
         "name": "Enter your name",

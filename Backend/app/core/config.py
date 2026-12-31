@@ -24,7 +24,15 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",")]
+        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+    # The folder with the built website. When it is set, the backend also serves the
+    # website, and the API moves to /api. The Dockerfile sets it.
+    WEBSITE_DIR: Path | None = None
+
+    @property
+    def api_path(self) -> str:
+        return "/api" if self.WEBSITE_DIR else ""
 
     # Admin panel
     # Needed to create the first account unless APP_ENV is "development".

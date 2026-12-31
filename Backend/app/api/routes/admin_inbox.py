@@ -3,11 +3,13 @@ import csv
 import io
 from typing import Literal, Optional
 
+from aiosmtplib import SMTPAuthenticationError, SMTPException
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...core.config import settings
+from ...core.email import send_email
 from ...database.models import ContactMessage, Subscriber
 from ...database.session import get_db
 from ...schemas.admin import Chosen, MessageChange, SubscriberChange, SubscriberCreate
@@ -45,24 +47,37 @@ def message_out(m: ContactMessage) -> dict:
 
 @router.get("/messages")
 async def list_messages(
-    show: Literal["inbox", "new", "read", "replied", "archived"] = "inbox", q: str = "", page: int = 1, db: AsyncSession = Depends(get_db),
+    show: Literal["inbox", "new", "read", "replied", "archived", "spam"] = "inbox", q: str = "", page: int = 1, db: AsyncSession = Depends(get_db),
 ) -> dict:
-    where = [ContactMessage.status != "archived"] if show == "inbox" else [ContactMessage.status == show]
+    where = [ContactMessage.status.not_in(("archived", "spam"))] if show == "inbox" else [ContactMessage.status == show]
     if q.strip():
         where.append(or_(*(c.ilike(like(q)) for c in (ContactMessage.name, ContactMessage.email, ContactMessage.message))))
     total = await db.scalar(select(func.count()).select_from(ContactMessage).where(*where))
     found = await db.scalars(select(ContactMessage).where(*where).order_by(ContactMessage.id.desc()).offset((max(page, 1) - 1) * PAGE).limit(PAGE))
     counts = dict((await db.execute(select(ContactMessage.status, func.count()).group_by(ContactMessage.status))).all())
-    return {"items": [message_out(m) for m in found], "total": total, "per_page": PAGE, "counts": counts, "email_alerts": settings.email_enabled}
+    return {"items": [message_out(m) for m in found], "total": total, "per_page": PAGE, "counts": counts, "email_alerts": settings.NOTIFY_EMAIL if settings.email_enabled else None}
 
 
 @router.get("/messages.csv")
 async def export_messages(db: AsyncSession = Depends(get_db)) -> Response:
-    found = [message_out(m) for m in await db.scalars(select(ContactMessage).order_by(ContactMessage.id.desc()))]
+    found = [message_out(m) for m in await db.scalars(select(ContactMessage).where(ContactMessage.status != "spam").order_by(ContactMessage.id.desc()))]
     return csv_file(
         "messages.csv", ["Date", "Name", "Email", "Subject", "Message", "Status", "Notes"],
         ([m["created_at"].isoformat(timespec="minutes"), m["name"], m["email"], m["subject"], m["body"], m["status"], m["notes"]] for m in found),
     )
+
+
+@router.post("/messages/test-alert", status_code=status.HTTP_204_NO_CONTENT)
+async def test_alert() -> None:
+    """Sends a test email to NOTIFY_EMAIL and says what went wrong if it does not work."""
+    if not settings.email_enabled:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Email alerts are off. Fill in the SMTP settings first.")
+    try:
+        await send_email("Test from your website", "Email alerts work. You will get an email like this for each new message.")
+    except SMTPAuthenticationError as problem:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "The email service refused SMTP_USER and SMTP_PASS. Gmail needs an app password here, not your normal password.") from problem
+    except (SMTPException, OSError) as problem:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"The email was not sent. The email service answered: {problem}") from problem
 
 
 @router.post("/messages/chosen", status_code=status.HTTP_204_NO_CONTENT)

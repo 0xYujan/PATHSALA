@@ -74,13 +74,13 @@ class Order(BaseModel):
 
 
 class MessageChange(BaseModel):
-    status: Optional[Literal["new", "read", "replied", "archived"]] = None
+    status: Optional[Literal["new", "read", "replied", "archived", "spam"]] = None
     notes: Optional[str] = Field(None, max_length=5000)
 
 
 class Chosen(BaseModel):
     ids: list[int] = Field(..., min_length=1, max_length=500)
-    action: Literal["read", "archived", "delete"]
+    action: Literal["read", "archived", "spam", "delete"]
 
 
 class SubscriberCreate(BaseModel):

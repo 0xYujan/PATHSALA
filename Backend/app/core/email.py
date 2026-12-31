@@ -1,40 +1,41 @@
+"""Emails to the company about new messages. Off until the SMTP settings are filled in."""
+import logging
+from email.message import EmailMessage
+
 import aiosmtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+
 from .config import settings
 
+log = logging.getLogger("uvicorn.error")
 
-async def send_contact_notification(name: str, email: str, message: str) -> None:
-    """
-    Sends an email to NOTIFY_EMAIL when a contact form is submitted.
-    Silently skips if SMTP credentials are not configured in .env
-    """
-    if not settings.email_enabled:
-        return
 
-    body = (
-        f"New contact form submission — A and I Pathshala Global\n\n"
-        f"Name:    {name}\n"
-        f"Email:   {email}\n"
-        f"Message:\n{message}\n\n"
-        f"---\nSent from aipathshalaglobal.com contact form."
+async def send_email(subject: str, text: str, reply_to: str | None = None) -> None:
+    mail = EmailMessage()
+    # A line break would start a new header.
+    mail["Subject"] = " ".join(subject.split())
+    mail["From"] = settings.SMTP_USER
+    mail["To"] = settings.NOTIFY_EMAIL
+    if reply_to:
+        mail["Reply-To"] = reply_to
+    mail.set_content(text)
+    await aiosmtplib.send(
+        mail,
+        hostname=settings.SMTP_HOST,
+        port=settings.SMTP_PORT,
+        username=settings.SMTP_USER,
+        password=settings.SMTP_PASS,
+        # Port 465 is encrypted from the start. Other ports switch to encryption first.
+        use_tls=settings.SMTP_PORT == 465,
+        start_tls=settings.SMTP_PORT != 465,
+        timeout=20,
     )
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"New Contact from {name}"
-    msg["From"]    = settings.SMTP_USER
-    msg["To"]      = settings.NOTIFY_EMAIL
-    msg.attach(MIMEText(body, "plain"))
 
+async def send_contact_alert(name: str, email: str, message: str, link: str) -> None:
+    """Runs after the visitor has their answer. The message is already saved if this fails."""
+    if not settings.email_enabled:
+        return
     try:
-        await aiosmtplib.send(
-            msg,
-            hostname=settings.SMTP_HOST,
-            port=settings.SMTP_PORT,
-            username=settings.SMTP_USER,
-            password=settings.SMTP_PASS,
-            start_tls=True,
-        )
-    except Exception:
-        # Never let email failure break the API response
-        pass
+        await send_email(f"New message from {name}", f"{message}\n\nFrom {name}, {email}\nOpen it in the admin panel: {link}", reply_to=email)
+    except Exception as problem:
+        log.error("The email alert for a new message was not sent: %s", problem)
